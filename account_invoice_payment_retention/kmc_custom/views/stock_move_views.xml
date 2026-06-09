@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="stock_analytic_view_picking_form_analytic_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">stock.analytic.view.picking.form.analytic.inherit.kmc.custom</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_analytic.view_picking_form_analytic"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='analytic_account_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='analytic_tag_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

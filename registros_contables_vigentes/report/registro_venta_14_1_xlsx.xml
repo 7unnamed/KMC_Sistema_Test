@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="lax_action_registro_venta_14_1_xlsx" model="ir.actions.report">
+        <field name="name">Formato 14.1 - XLSX</field>
+        <field name="model">registro_venta.14_1</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">registro_venta_14_1_xlsx</field>
+        <field name="report_file">registro_venta_14_1_xlsx</field>
+        <field name="print_report_name">'Formato 14.1 Registro Venta'</field>
+        <field name="binding_model_id" ref="registros_contables_vigentes.model_registro_venta_14_1"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

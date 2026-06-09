@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_payroll_community_salary_advance_adelanto_quincena_tree_view_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">hr.payroll.community.salary.advance.adelanto.quincena.tree.view.inherit.mosel.custom</field>
+        <field name="model">salary.advance</field>
+        <field name="inherit_id" ref="hr_payroll_community.salary_advance_adelanto_quincena_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bono_destaque']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='adelentos_mes']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='prestamos_mes']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="hr_payroll_community_view_salary_advance_form_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">hr.payroll.community.view.salary.advance.form.inherit.mosel.custom</field>
+        <field name="model">salary.advance</field>
+        <field name="inherit_id" ref="hr_payroll_community.view_salary_advance_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bono_destaque']" position="after">
+                <span attrs="{'invisible': [('renta_sunat', '=', 'RENTA_5TA')]}"> (100%)</span>
+                <span attrs="{'invisible': [('renta_sunat', '!=', 'RENTA_5TA')]}"> (88%)</span>
+            </xpath>
+            <xpath expr="//field[@name='asignacion_familiar']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='quinta_cat']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tot_ret']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='cci']" position="after">
+                <field name="venta_vacaciones"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

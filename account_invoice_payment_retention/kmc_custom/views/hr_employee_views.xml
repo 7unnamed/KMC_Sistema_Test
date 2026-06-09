@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_employee_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.employee.form.inherit.kmc.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='coach_id']" position="after">
+                <field name="ubicacion"/>
+                <field name="categoria_kmc"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_inherit_form_view_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">hr.employee.inherit.form.view.inherit.kmc.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="informacion_parientes.hr_employee_inherit_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='aportes_descuentos']" position="inside">
+                <field name="categoria_escala_salarial_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="escala_variable" options="{'no_create': True, 'no_open': True}"/>
+                <field name="retjudp"/>
+                <field name="retjudp_monto" attrs="{'invisible': [('retjudp', '=', False)]}"/>
+                <field name="retjudm"/>
+                <field name="retjudm_monto" attrs="{'invisible': [('retjudm', '=', False)]}"/>
+                <field name="bono_movilidad"/>
+                <field name="ocupacion_sunat"/>
+                <field name="nsfi"/>
+                <field name="canasta_navidena"/>
+                <field name="vale_alimentos"/>
+                <field name="por_ad_vac"/>
+                <field name="bono_regular"/>
+            </xpath>
+            <xpath expr="//field[@name='bono_destaque']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_payroll_community_hr_view_employee_tree_inherit_hr_payroll_community_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">hr.payroll.community.hr.view.employee.tree.inherit.hr.payroll.community.inherit.kmc.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_payroll_community.hr_view_employee_tree_inherit_hr_payroll_community"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sueldo']" position="before">
+                <field name="ubicacion"/>
+                <field name="categoria_kmc"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_stock_picking_guide_form" model="ir.ui.view">
+        <field name="name">stock.picking.guide.form</field>
+        <field name="model">stock.picking.guide</field>
+        <field name="arch" type="xml">
+            <form string="Gu&#xED;a de Remisi&#xF3;n Transportista">
+                <header>
+                    <button name="send_to_nubefact" type="object" string="Enviar a Nubefact" class="oe_highlight"/>
+                    <button name="consultar_guia" string="Consultar Guía" type="object" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="guide_number" readonly="1" nolabel="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="start_transport_date"/>
+                        </group>
+                        <group>
+                            <field name="transport_reason" widget="radio" options="{'horizontal': true}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Destinatario">
+                            <field name="recipient_name"/>
+                            <field name="recipient_document_type"/>
+                            <field name="recipient_document_number"/>
+                            <field name="arrival_address"/>
+                            <field name="arrival_ubigeo"/>
+                        </group>
+                        <group string="Remitente">
+                            <field name="transport_company"/>
+                            <field name="has_child_addresses" invisible="1"/>
+                            <field name="child_address" attrs="{'invisible': [('has_child_addresses', '=', False)]}"/>
+                            <field name="transport_ruc" attrs="{'invisible': [('transport_company', '=', False)]}"/>
+                            <field name="departure_address" attrs="{'invisible': [('transport_company', '=', False)]}"/>
+                            <field name="departure_ubigeo" attrs="{'invisible': [('transport_company', '=', False)]}"/>
+                            <field name="vehicle_plate"/>
+                        </group>
+                    </group>
+
+
+                    <group>
+                        <group string="Conductor">
+                            <field name="driver_name"/>
+                            <field name="driver_document_type"/>
+                            <field name="driver_document_number"/>
+                            <field name="driver_license_number"/>
+                        </group>
+                        <group string="Detalles del Envío">
+                            <field name="total_gross_weight"/>
+                            <field name="gross_weight_unit"/>
+                        </group>
+                    </group>
+                    <group >
+                        <field name="observations"/>
+                    </group>
+                    <notebook>
+                        <page string="Productos Transportados">
+                            <field name="move_lines">
+                                <tree editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="product_uom"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Nubefact">
+                            <group>
+                                <field name="send_json"/>
+                                <field name="received_json"/>
+                                <field name="link_document" widget="url" readonly="True"/>
+                                <field name="link_pdf" widget="url" readonly="True"/>
+                                <field name="link_xml" widget="url" readonly="True"/>
+                                <field name="link_cdr" widget="url" readonly="True"/>
+
+                            </group>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+
+        </field>
+    </record>
+
+    <record id="view_stock_picking_guide_tree" model="ir.ui.view">
+        <field name="name">stock.picking.guide.tree</field>
+        <field name="model">stock.picking.guide</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="guide_number"/>
+                <field name="transport_reason"/>
+                <field name="start_transport_date"/>
+                <field name="transport_company"/>
+                <field name="vehicle_plate"/>
+                <field name="total_gross_weight"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_stock_picking_guide" model="ir.actions.act_window">
+        <field name="name">Guías de Remisión Transportista</field>
+        <field name="res_model">stock.picking.guide</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_stock_picking_guide" name="Guías de Remisión Transportista"
+              parent="stock.menu_stock_warehouse_mgmt"
+              action="action_stock_picking_guide" sequence="120"/>
+</odoo>

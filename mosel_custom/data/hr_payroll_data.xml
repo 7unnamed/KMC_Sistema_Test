@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_rule_BONOUSOT" model="hr.salary.rule">
+        <field name="name">Bono por Uso de Telefono</field>
+        <field name="category_id" ref="hr_payroll_community.ALW"/>
+        <field name="code">BONOUSOT</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="True"/>
+        <field name="historico" eval="True"/>
+        <field name="tipo">bono</field>
+        <field name="sequence" eval="124"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+ <!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.bono_telefono > 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = employee.bono_telefono</field>
+        <field name="register_id" ref="hr_payroll_community.contrib_register_employees"/>
+    </record>
+
+    <record id="hr_rule_BUSOTPROM" model="hr.salary.rule">
+        <field name="name">B.USO TELEFONO PROM</field>
+        <field name="category_id" ref="hr_payroll_community.OTR"/>
+        <field name="code">BUSOTPROM</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="9029"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+ <!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = historicos.BONOUSOT</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = historicos.BONOUSOT.promedio</field>
+        <field name="register_id" ref="hr_payroll_community.contrib_register_employees"/>
+    </record>
+
+    <record id="hr_rule_ADEQ" model="hr.salary.rule">
+        <field name="name">Adelanto de Quincena</field>
+        <field name="sequence" eval="235"/>
+        <field name="active" eval="False"/>
+        <field name="code">ADEQ</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = (payslip.sueldo_nominal / 30) * 0.37 * payslip.dias_trabajados</field>
+        <field name="register_id" ref="hr_payroll_community.contrib_register_employees"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_BONOMOV" model="hr.salary.rule">
+<!--        <field name="renta_quinta_categoria" eval="True"/>-->
+        <field name="historico" eval="True"/>
+        <field name="tipo">bono</field>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="condition_python">result = inputs.BONOMOV</field>-->
+<!--        <field name="amount_python_compute">result = inputs.BONOMOV.amount</field>-->
+    </record>
+
+    <record id="hr_payroll_community.tipo_adelanto_qui" model="tipo.adelanto">
+        <field name="incluir_bono" eval="True"/>
+        <field name="incluir_adelanto" eval="True"/>
+        <field name="incluir_prestamo" eval="True"/>
+        <field name="por_bono">88</field>
+    </record>
+
+    <record id="hr_payroll_community.tipo_adelanto_vac" model="tipo.adelanto">
+        <field name="incluir_prestamo" eval="False"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_BONOFER" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_salary_rule_overtime_5" model="hr.salary.rule">
+        <field name="historico" eval="True"/>
+        <field name="tipo">bono</field>
+    </record>
+
+    <record id="hr_payroll_community.hr_salary_rule_overtime_4" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_BONOHEXT" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_BONOMDI" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_BONOPRD" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="usado_5ta" eval="False"/>
+    </record>
+
+     <record id="hr_payroll_community.hr_payslip_rule_CANNAV_I" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+     </record>
+
+    <record id="hr_payroll_community.hr_rule_HE001" model="hr.salary.rule">
+        <field name="usado_5ta" eval="False"/>
+    </record>
+
+    <record id="informacion_parientes.hr_rule_ONP" model="hr.salary.rule">
+        <field name="amount_python_compute">
+dato = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount
+
+if payslip.mes_numero == 7 or payslip.mes_numero == 12:
+   dato +=  - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I
+
+result = dato * 0.13
+        </field>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_ING09" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_VAC" model="hr.salary.rule">
+        <field name="usado_5ta" eval="False"/>
+        <field name="renta_quinta_categoria" eval="True"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_salary_rule_VACTRUN" model="hr.salary.rule">
+        <field name="plame_id" ref="hr_payroll_community.plame_0114"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_salary_rule_SUBSMATER" model="hr.salary.rule">
+        <field name="plame_id" ref="hr_payroll_community.plame_0915"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_salary_rule_LICGOCES" model="hr.salary.rule">
+        <field name="plame_id" ref="hr_payroll_community.plame_0907"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_salary_rule_VALALI_I" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_payslip_rule_REMCOMP" model="hr.salary.rule">
+        <field name="amount_python_compute">
+suma = 0
+
+if inputs.GRATRUN:
+    suma += inputs.GRATRUN.amount
+
+if inputs.BEXTLBS:
+    suma += inputs.BEXTLBS.amount
+
+if inputs.CTSLBS:
+    suma += inputs.CTSLBS.amount
+
+total_aporte = categories.BASIC + categories.ALW - suma
+result = total_aporte
+        </field>
+    </record>
+
+    <record id="hr_payroll_community.hr_salary_rule_SNOMINAL" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="True"/>
+        <field name="proyecta" eval="True"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_basic" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="proyecta" eval="False"/>
+    </record>
+
+    <record id="renta_quinta_categoria.hr_rule_RTA5TA" model="hr.salary.rule">
+        <field name="historico" eval="False"/>
+        <field name="tipo">bono</field>
+    </record>
+
+<!--    <record id="hr_rule_BRTA5TAPROM" model="hr.salary.rule">-->
+<!--        <field name="name">B.RTA5TA PROM</field>-->
+<!--        <field name="category_id" ref="hr_payroll_community.OTR"/>-->
+<!--        <field name="code">BRTA5TAPROM</field>-->
+<!--        <field name="active" eval="True"/>-->
+<!--        <field name="renta_quinta_categoria" eval="False"/>-->
+<!--        <field name="historico" eval="False"/>-->
+<!--        <field name="sequence" eval="9050"/>-->
+<!--        <field name="appears_on_payslip" eval="True"/>-->
+<!--        <field name="proyecta" eval="False"/>-->
+<!--&lt;!&ndash;        <field name="plame_id" ref="hr_payroll_community.plame_0605"/>&ndash;&gt;-->
+<!--        <field name="condition_select">python</field>-->
+<!--        <field name="condition_python">result = historicos.RTA5TA</field>-->
+<!--        <field name="amount_select">code</field>-->
+<!--        <field name="amount_python_compute">result = historicos.RTA5TA.promedio</field>-->
+<!--        <field name="renta_quinta_categoria" eval="False"/>-->
+<!--    </record>-->
+
+    <record id="renta_quinta_categoria.structure_renta_5_cat" model="hr.payroll.structure">
+        <field name="rule_ids" eval="[
+            (4, ref('mosel_custom.hr_rule_BONOUSOT')),
+            (4, ref('hr_payroll_community.hr_payslip_rule_ODSCTOS')),
+            (4, ref('informacion_parientes.hr_rule_EPS225')),
+            (4, ref('informacion_parientes.hr_rule_RPS675')),
+            (4, ref('hr_payroll_community.hr_salary_rule_SUBSMATERD')),
+            (4, ref('hr_payroll_community.hr_payslip_rule_DT_UTI')),
+            (4, ref('hr_payroll_community.hr_payslip_rule_REM_UTI')),
+        ]"/>
+    </record>
+
+    <record id="hr_payroll_community.structure_base" model="hr.payroll.structure">
+        <field name="rule_ids" eval="[
+            (4, ref('hr_payroll_community.hr_rule_basic')),
+            (3, ref('informacion_parientes.hr_rule_ASIG')),
+            (3, ref('hr_payroll_community.hr_rule_BONOPRD')),
+            (3, ref('hr_payroll_community.hr_rule_BONOMOV')),
+            (3, ref('hr_payroll_community.hr_rule_BONOMDI')),
+            (3, ref('hr_payroll_community.hr_rule_UTILIDAD')),
+            (3, ref('hr_payroll_community.hr_salary_rule_SDME')),
+            (3, ref('hr_payroll_community.hr_rule_VAC')),
+            (3, ref('hr_payroll_community.hr_rule_adev')),
+            (4, ref('hr_payroll_community.hr_rule_ADQUI')),
+            (4, ref('hr_payroll_community.hr_salary_rule_INASIST')),
+            (4, ref('hr_payroll_community.hr_payslip_rule_ODSCTOS')),
+            (3, ref('hr_payroll_community.hr_salary_rule_DMED')),
+            (3, ref('hr_payroll_community.hr_salary_rule_SDMED')),
+            (4, ref('hr_payroll_community.hr_salary_rule_INASISTD')),
+        ]"/>
+    </record>
+
+    <record id="hr_payroll_community.hr_rule_UTILIDAD" model="hr.salary.rule">
+        <field name="renta_quinta_categoria" eval="True"/>
+        <field name="usado_5ta" eval="False"/>
+        <field name="proyecta" eval="False"/>
+    </record>
+
+</odoo>

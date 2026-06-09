@@ -1,0 +1,937 @@
+<odoo>
+    <record id="employee_relationship_spouse" model="hr.employee.relation">
+            <field name="name">ESPOSO(A)</field>
+    </record>
+
+    <record id="employee_relationship_father" model="hr.employee.relation">
+            <field name="name">PADRE</field>
+    </record>
+
+    <record id="employee_relationship_mother" model="hr.employee.relation">
+            <field name="name">MADRE</field>
+    </record>
+
+    <record id="employee_relationship_hijo" model="hr.employee.relation">
+            <field name="name">HIJO(A)</field>
+    </record>
+
+    <record id="employee_relationship_hermano" model="hr.employee.relation">
+            <field name="name">HERMANO(A)</field>
+    </record>
+
+    <record id="hr_rule_ASIG" model="hr.salary.rule">
+        <field name="name">Asignación Familiar</field>
+        <field name="category_id" ref="hr_payroll_community.ALW"/>
+        <field name="code">ASIG</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="True"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="105"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="True"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0201"/>
+        <field name="condition_select">none</field>
+<!--        <field name="condition_python">result = employee.asignacion_familiar</field>-->
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--if employee.asignacion_familiar:-->
+<!--    dato = 0-->
+
+<!--    if worked_days.VAC and worked_days.VAC.number_of_days:-->
+<!--        dato += worked_days.VAC.number_of_days-->
+
+<!--    if worked_days.ANA and worked_days.ANA.number_of_days:-->
+<!--        dato += worked_days.ANA.number_of_days-->
+
+<!--    if worked_days.VACADI and worked_days.VACADI.number_of_days:-->
+<!--        dato += worked_days.VACADI.number_of_days-->
+
+<!--    if dato >= 30:-->
+<!--        dato1 = 0-->
+<!--    else:-->
+<!--        dato1 = 102.50-->
+<!--    result = dato1-->
+<!--else:-->
+<!--    result = 0-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_HABAOBL1" model="hr.salary.rule">
+        <field name="name">Habitat Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">HABAOBL1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="202"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'HABITAT' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.HABITAT.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.HABITAT.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_HABCVAR" model="hr.salary.rule">
+        <field name="name">Habitat Comis. (1.47%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">HABCVAR</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="203"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'HABITAT' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision_flujo = afp.HABITAT.comision_flujo / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.HABITAT.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision_flujo-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_HABAOBL" model="hr.salary.rule">
+        <field name="name">Habitat Mixta Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">HABAOBL</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="204"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'HABITAT' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.HABITAT.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.HABITAT.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_HABCVAR1" model="hr.salary.rule">
+        <field name="name">Habitat Mixta Comis. (0%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">HABCVAR1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="205"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension == 'afp' and employee.afp_id.name == 'HABITAT' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision = 0 / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.HABITAT.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_HABPSEG" model="hr.salary.rule">
+        <field name="name">Habitat Mixta Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">HABPSEG</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="206"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'HABITAT' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.HABITAT.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.HABITAT.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_HABPSEG1" model="hr.salary.rule">
+        <field name="name">Habitat Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">HABPSEG1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="207"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'HABITAT' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.HABITAT.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.HABITAT.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_INTAOBL" model="hr.salary.rule">
+        <field name="name">Integra Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">INTAOBL</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="208"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'INTEGRA' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.INTEGRA.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.INTEGRA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_INTCVAR1" model="hr.salary.rule">
+        <field name="name">Integra Comis. (1.55%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">INTCVAR1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="209"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'INTEGRA' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision_flujo = afp.INTEGRA.comision_flujo / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.INTEGRA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision_flujo-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_INTCVAR" model="hr.salary.rule">
+        <field name="name">Integra Mixta Comis. (0%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">INTCVAR</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="210"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'INTEGRA' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision = 0 / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.INTEGRA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_INTAOBL1" model="hr.salary.rule">
+        <field name="name">Integra Mixta Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">INTAOBL1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="211"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'INTEGRA' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.INTEGRA.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.INTEGRA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_INTPSEG1" model="hr.salary.rule">
+        <field name="name">Integra Mixta Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">INTPSEG1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="212"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension == 'afp' and employee.afp_id.name == 'INTEGRA' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.INTEGRA.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.INTEGRA.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_INTPSEG" model="hr.salary.rule">
+        <field name="name">Integra Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">INTPSEG</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="213"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'INTEGRA' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.INTEGRA.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.INTEGRA.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_ONP" model="hr.salary.rule">
+        <field name="name">ONP</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">ONP</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="214"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension == 'onp'</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--result = (categories.BASIC + categories.ALW - inputs.UTILIDAD.amount) * 0.13</field>-->
+    </record>
+
+    <record id="hr_rule_PRIAOBL" model="hr.salary.rule">
+        <field name="name">Prima Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PRIAOBL</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="215"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PRIMA' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.PRIMA.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PRIMA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PRICVAR" model="hr.salary.rule">
+        <field name="name">Prima Comis. (1.60%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PRICVAR</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="216"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PRIMA' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision_flujo = afp.PRIMA.comision_flujo / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PRIMA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision_flujo-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PRIAOBL1" model="hr.salary.rule">
+        <field name="name">Prima Mixta Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PRIAOBL1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="217"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PRIMA' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.PRIMA.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PRIMA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PRICVAR1" model="hr.salary.rule">
+        <field name="name">Prima Mixta Comis. (0%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PRICVAR1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="218"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PRIMA' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision = 0 / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PRIMA.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PRIPSEG1" model="hr.salary.rule">
+        <field name="name">Prima Mixta Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PRIPSEG1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="219"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PRIMA' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.PRIMA.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PRIMA.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PRIPSEG" model="hr.salary.rule">
+        <field name="name">Prima Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PRIPSEG</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="220"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PRIMA' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.PRIMA.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PRIMA.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PROAOBL" model="hr.salary.rule">
+        <field name="name">Profuturo Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PROAOBL</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="221"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PROFUTURO' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.PROFUTURO.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PROFUTURO.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PROCVAR" model="hr.salary.rule">
+        <field name="name">Profuturo Comis. (1.69%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PROCVAR</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="222"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PROFUTURO' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision_flujo = afp.PROFUTURO.comision_flujo / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PROFUTURO.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision_flujo-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PROAOBL1" model="hr.salary.rule">
+        <field name="name">Profuturo Mixta Aporte (10%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PROAOBL1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="223"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0608"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PROFUTURO' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--aporte_obligatorio = afp.PROFUTURO.aporte_obligatorio / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PROFUTURO.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * aporte_obligatorio-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PROCVAR1" model="hr.salary.rule">
+        <field name="name">Profuturo Mixta Comis. (0%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PROCVAR1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="224"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0601"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PROFUTURO' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--comision = 0 / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PROFUTURO.remu_max_asegurable-->
+<!--#importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+
+<!--importe_afp = total_aporte-->
+<!--result = importe_afp * comision-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PROPSEG1" model="hr.salary.rule">
+        <field name="name">Profuturo Mixta Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PROPSEG1</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="225"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PROFUTURO' and employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.PROFUTURO.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount - BONOMOV-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PROFUTURO.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_PROPSEG" model="hr.salary.rule">
+        <field name="name">Profuturo Seguro (1.70%)</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">PROPSEG</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="226"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0606"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sistema_pension== 'afp' and employee.afp_id.name == 'PROFUTURO' and not employee.mixta</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--prima_seguro = afp.PROFUTURO.prima_seguro / 100-->
+<!--total_aporte = categories.BASIC + categories.ALW - inputs.UTILIDAD.amount - BONOMOV-->
+<!--if payslip.mes_numero == 7 or payslip.mes_numero == 12:-->
+<!--    total_aporte += - GRATPROP - GRATBONIF - CANNAV_I - VALALI_I-->
+<!--remu_max_asegurable = afp.PROFUTURO.remu_max_asegurable-->
+<!--importe_afp = total_aporte if total_aporte &lt; remu_max_asegurable else remu_max_asegurable-->
+<!--result = importe_afp * prima_seguro-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_EPS" model="hr.salary.rule">
+        <field name="name">EPS</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">EPS</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="228"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0810"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.eps_monto > 0</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = employee.eps_monto</field>-->
+    </record>
+
+    <record id="hr_rule_TOTD" model="hr.salary.rule">
+        <field name="name">Total Descuentos</field>
+        <field name="category_id" ref="hr_payroll_community.DESC"/>
+        <field name="code">TOTD</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="299"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = categories.DED</field>-->
+    </record>
+
+    <record id="hr_rule_RPS" model="hr.salary.rule">
+        <field name="name">R.P.S 9%</field>
+        <field name="category_id" ref="hr_payroll_community.COMP"/>
+        <field name="code">RPS</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="301"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = not employee.eps</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--valor = (categories.BASIC + categories.ALW - inputs.UTILIDAD.amount) * 0.09-->
+
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--dato = valor1-->
+
+<!--if dato > 92.25:-->
+<!--	result = dato-->
+<!--else:-->
+<!--	result = 92.25-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_EPS225" model="hr.salary.rule">
+        <field name="name">EPS (2.25%)</field>
+        <field name="category_id" ref="hr_payroll_community.COMP"/>
+        <field name="code">EPS225</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="305"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.eps</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--valor = (categories.BASIC + categories.ALW) * 0.0225-->
+
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--dato = valor1-->
+
+<!--if dato > 92.25:-->
+<!--	result = dato-->
+<!--else:-->
+<!--	result = 92.25-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_RPS675" model="hr.salary.rule">
+        <field name="name">R.P.S (6.75%)</field>
+        <field name="category_id" ref="hr_payroll_community.COMP"/>
+        <field name="code">RPS675</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="306"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.eps</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">-->
+<!--valor = (categories.BASIC + categories.ALW) * 0.0675-->
+
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--dato = valor1-->
+
+<!--if dato > 92.25:-->
+<!--	result = dato-->
+<!--else:-->
+<!--	result = 92.25-->
+<!--        </field>-->
+    </record>
+
+    <record id="hr_rule_SCTRP" model="hr.salary.rule">
+        <field name="name">SCTR Pensión</field>
+        <field name="category_id" ref="hr_payroll_community.COMP"/>
+        <field name="code">SCTRP</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="302"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sctr_pension > 0</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = employee.sctr_pension</field>-->
+    </record>
+
+    <record id="hr_rule_SCTRS" model="hr.salary.rule">
+        <field name="name">SCTR Salud</field>
+        <field name="category_id" ref="hr_payroll_community.COMP"/>
+        <field name="code">SCTRS</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="303"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.sctr_salud > 0</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = employee.sctr_salud</field>-->
+    </record>
+
+    <record id="hr_rule_VDL" model="hr.salary.rule">
+        <field name="name">Seg. Vida Ley</field>
+        <field name="category_id" ref="hr_payroll_community.COMP"/>
+        <field name="code">VDL</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="304"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.vida_ley > 0</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = employee.vida_ley</field>-->
+    </record>
+
+    <record id="hr_rule_TOTA" model="hr.salary.rule">
+        <field name="name">Total Aportes</field>
+        <field name="category_id" ref="hr_payroll_community.TAPO"/>
+        <field name="code">TOTA</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="399"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+<!--        <field name="plame_id" ref="hr_payroll_community.plame_0607"/>-->
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = categories.COMP</field>-->
+    </record>
+
+    <record id="hr_rule_ade1qp" model="hr.salary.rule">
+        <field name="name">Ade. 1Q(%)</field>
+        <field name="sequence" eval="232"/>
+        <field name="active" eval="False"/>
+        <field name="code">ADE1QP</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.ade1qp</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = (payslip.sueldo_nominal / 30) * payslip.dias_trabajados * employee.ade1qp_monto / 100</field>-->
+        <field name="register_id" ref="hr_payroll_community.contrib_register_employees"/>
+    </record>
+
+    <record id="hr_rule_ade1qm" model="hr.salary.rule">
+        <field name="name">Ade. 1Q(Monto)</field>
+        <field name="active" eval="False"/>
+        <field name="sequence" eval="233"/>
+        <field name="code">ADE1QM</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = employee.ade1qm</field>
+        <field name="amount_select">code</field>
+<!--        <field name="amount_python_compute">result = (employee.ade1qm_monto / 30) * payslip.dias_trabajados</field>-->
+        <field name="register_id" ref="hr_payroll_community.contrib_register_employees"/>
+    </record>
+
+    <record id="hr_payroll_community.structure_base" model="hr.payroll.structure">
+        <field name="rule_ids" eval="[(4, ref('hr_rule_ASIG')), (4, ref('hr_rule_TOTD')), (4, ref('hr_rule_TOTA'))]"/>
+    </record>
+</odoo>

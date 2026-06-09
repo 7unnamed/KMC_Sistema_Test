@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="tiempo_despacho_open_action" model="ir.actions.act_window">
+        <field name="name">Tiempos de despacho</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="stock_picking_kmc_custom_tree_view"/>
+        <field name="domain">[('sale_id', '!=', False)]</field>
+    </record>
+
+    <record id="efectividad_despacho_open_action" model="ir.actions.act_window">
+        <field name="name">Efectividad de despacho</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="sale_order_line_kmc_custom_tree_view"/>
+        <field name="domain">[('state', 'in', ['sale', 'done'])]</field>
+    </record>
+
+    <record id="purchase_order_line_open_action" model="ir.actions.act_window">
+        <field name="name">Efectividad de recepción</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="purchase_order_line_kmc_custom_tree_view"/>
+        <field name="domain">[('state', 'in', ['purchase', 'done'])]</field>
+    </record>
+
+    <record id="filtro_quiebre_stock_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Quiebre de stock</field>
+        <field name="res_model">filtro.quiebre.stock.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="filtro_quiebre_stock_pedido_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Quiebre de stock x pedido</field>
+        <field name="res_model">filtro.quiebre.stock.pedido.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="filtro_mercaderia_retornada_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Mercadería retornada</field>
+        <field name="res_model">filtro.mercaderia.retornada.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="filtro_venta_cero_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Venta cero</field>
+        <field name="res_model">filtro.venta.cero.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="stock_move_line_open_action" model="ir.actions.act_window">
+        <field name="name">Carga de moviles</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="stock_move_line_kmc_custom_tree_view"/>
+        <field name="domain">[('state', '=', 'done'), ('picking_id', '!=', False)]</field>
+    </record>
+
+    <record id="wizard_registro_activo_fijo_open_action" model="ir.actions.act_window">
+        <field name="name">Registro de activos fijos</field>
+        <field name="res_model">wizard.registro.activo.fijo</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_propiedad_planta_equipo_open_action" model="ir.actions.act_window">
+        <field name="name">Propiedad, planta y equipo</field>
+        <field name="res_model">wizard.propiedad.planta.equipo</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="stock_move_line_kmc_open_action" model="ir.actions.act_window">
+        <field name="name">Movimientos de productos KMC</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_done': 1, 'search_default_groupby_product_id': 1, 'create': 0}</field>
+        <field name="view_id" ref="stock_move_line_kmc_custom_tree_view2"/>
+    </record>
+
+    <menuitem id="tiempo_despacho_menuitem"
+              name="Tiempos de despacho"
+              action="tiempo_despacho_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="160"/>
+
+    <menuitem id="efectividad_despacho_menuitem"
+              name="Efectividad de despacho"
+              action="efectividad_despacho_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="165"/>
+
+    <menuitem id="efectividad_recepcion_menuitem"
+              name="Efectividad de recepción"
+              action="purchase_order_line_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="170"/>
+
+    <menuitem id="quiebre_stock_menuitem"
+              name="Quiebre de stock"
+              action="filtro_quiebre_stock_wizard_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="175"/>
+
+    <menuitem id="quiebre_stock_pedido_menuitem"
+              name="Quiebre de stock x pedidos"
+              action="filtro_quiebre_stock_pedido_wizard_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="176"/>
+
+    <menuitem id="mercaderia_retornada_menuitem"
+              name="Mercadería retornada"
+              action="filtro_mercaderia_retornada_wizard_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="180"/>
+
+    <menuitem id="venta_cero_menuitem"
+              name="Venta cero"
+              action="filtro_venta_cero_wizard_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="185"/>
+
+    <menuitem id="carga_moviles_menuitem"
+              name="Carga de moviles"
+              action="stock_move_line_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="186"/>
+
+    <menuitem id="registro_activo_fijo_menuitem"
+              name="Registro de activos fijos"
+              action="wizard_registro_activo_fijo_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="187"/>
+
+    <menuitem id="propiedad_planta_equipo_menuitem"
+              name="Propiedad, planta y equipo"
+              action="wizard_propiedad_planta_equipo_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="188"/>
+
+    <menuitem id="stock_move_line_kmc_menuitem"
+              name="Movimientos productos KMC"
+              action="stock_move_line_kmc_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="150"/>
+
+</odoo>

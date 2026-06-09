@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_kmc_projected_flow,access_kmc_projected_flow,model_kmc_projected_flow,,1,1,1,1
+access_kmc_projected_flow_line,access_kmc_projected_flow_line,model_kmc_projected_flow_line,,1,1,1,1
+access_projected_flow_wizard,access_projected_flow_wizard,model_projected_flow_wizard,,1,1,1,1

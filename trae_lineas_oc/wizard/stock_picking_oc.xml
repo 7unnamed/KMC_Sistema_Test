@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_create_picking_wizard_form" model="ir.ui.view">
+            <field name="name">stock.picking.po.form</field>
+            <field name="model">stock.picking.po</field>
+            <field name="type">form</field>
+            <field name="arch" type="xml">
+                <form string="Generar Operación">
+                    <group>
+                        <field name="order_id"/>
+                    </group>
+                    <footer>
+                        <button string="Generar Operación" type="object" name="create_picking" class="btn-primary"/>
+                        <button string="Cancel" type="object" name="cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+    <record id="action_stock_picking_po" model="ir.actions.act_window">
+        <field name="name">Genera Picking desde OC</field>
+        <field name="res_model">stock.picking.po</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_create_picking_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="genera_picking_from_oc" name="Genera Operación desde OC "
+                 parent="stock.menu_stock_warehouse_mgmt"
+                  action="action_stock_picking_po"
+                  groups="base.group_user"/>
+    </data>
+</odoo>
+
+        

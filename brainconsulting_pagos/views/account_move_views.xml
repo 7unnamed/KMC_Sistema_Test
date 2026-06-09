@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="account_view_invoice_tree_pagos" model="ir.ui.view">
+        <field name="name">account.view.invoice.tree.pagos</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_date_due']" position="replace">
+                <field name="invoice_date_due"/>
+            </xpath>
+<!--            <xpath expr="//field[@name='invoice_date_due']" position="after">-->
+<!--                <field name="fecha_compra" string="Fecha Recepción"/>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+    <record id="account_payment_distribucion_pagos" model="ir.ui.view">
+        <field name="name">account.payment.distribucion.pagos</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <header>
+                    <button name="action_get_reconciled_move_number"
+                        type="object"
+                        string="Ver pagos relacionados"
+                        class="btn-primary"/>
+                </header>
+                <notebook>
+                    <page id="distribucion_movimientos" string="Facturas aplicadas" attrs="{'invisible': [('distribucion_move_count', '=', 0)]}">
+                        <field name="distribucion_move_ids" invisible="0"/>
+                        <field name="distribucion_move_count" invisible="1"/>
+                        <field name="reconciled_move_ids"/>
+                    </page>
+                </notebook>
+            </xpath>
+<!--            <xpath expr="//field[@name='invoice_date_due']" position="after">-->
+<!--                <field name="fecha_compra" string="Fecha Recepción"/>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+
+    <record id="crear_pago_server_action" model="ir.actions.server">
+        <field name="name">Crear pago</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.crear_pago()</field>
+    </record>
+
+</odoo>

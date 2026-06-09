@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="periodo_vacacional_cron" model="ir.cron">
+        <field name="name">Nómina: Actualización periodo vacacional</field>
+        <field name="model_id" ref="model_hr_periodo_vacacional"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_calcular_dias()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="True"/>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 05:01:00')"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="sueldo_hora_cron" model="ir.cron">
+        <field name="name">Contrato: Actualización sueldo por hora</field>
+        <field name="model_id" ref="model_hr_contract"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_actualizar_costo_horas_extra()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>days</field>
+        <field name="numbercall">1</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="afp_cron" model="ir.cron">
+        <field name="name">Empleado: Actualización AFP</field>
+        <field name="model_id" ref="model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_actualizar_afp()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>days</field>
+        <field name="numbercall">1</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="adelanto_grati_cron" model="ir.cron">
+        <field name="name">Adelanto de sueldo: Actualización gratificacion</field>
+        <field name="model_id" ref="model_salary_advance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_actualizar_grati()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name='interval_number'>1</field>
+        <field name='interval_type'>days</field>
+        <field name="numbercall">1</field>
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>

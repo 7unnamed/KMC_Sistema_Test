@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="venta_report_action" model="ir.actions.report">
+        <field name="name">Venta KMC</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kmc_custom.venta_template</field>
+        <field name="report_file">kmc_custom.venta_template</field>
+        <field name="print_report_name">(object.state in ('draft', 'sent') and 'Presupuesto - %s' % (object.name)) or 'Pedido - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="venta_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <div class="text-center" style="padding-bottom: 10px;">
+                            <h2>
+                                <t t-if="o.state in ['draft', 'sent']">
+                                    <div>
+                                        PRESUPUESTO
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div>
+                                        PEDIDO
+                                    </div>
+                                </t>
+                                <div>
+                                    <span t-field="o.name"/>
+                                </div>
+                            </h2>
+                        </div>
+
+                        <div style="border: 1px black solid; margin: 0; border-radius: 15px; font-size: 12px;">
+                            <div class="row" style="padding: 15px;">
+                                <div class="col-6">
+                                    <div style="padding-bottom: 5px;">
+                                        <strong>
+                                            <span style="text-decoration: underline; font-size: 14px;">DATOS DEL CLIENTE</span>
+                                        </strong>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>RUC</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.partner_id.vat"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>RAZÓN SOCIAL</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.partner_id.name"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>DOMICILIO FISCAL</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.partner_id.street"/>
+                                            <t t-if="o.partner_id.l10n_pe_district" t-esc="o.partner_id.l10n_pe_district.name.upper()"/>
+                                            <t t-if="o.partner_id.city_id" t-esc="o.partner_id.city_id.name.upper()"/>
+                                            <t t-if="o.partner_id.state_id" t-esc="o.partner_id.state_id.name.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>N. COMERCIAL</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.partner_id.nombre_comercial"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>ENTREGA</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.partner_shipping_id.street"/>
+                                            <t t-if="o.partner_shipping_id.l10n_pe_district" t-esc="o.partner_shipping_id.l10n_pe_district.name.upper()"/>
+                                            <t t-if="o.partner_shipping_id.city_id" t-esc="o.partner_shipping_id.city_id.name.upper()"/>
+                                            <t t-if="o.partner_shipping_id.state_id" t-esc="o.partner_shipping_id.state_id.name.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>REF. DIRECCION</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.partner_shipping_id.referencia"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>CONTACTO</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.contacto_cliente_id"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>T. CELULAR</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.contacto_cliente_id.mobile"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>T. FIJO</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.contacto_cliente_id.phone"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>EMAIL</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.contacto_cliente_id.email"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div style="padding-bottom: 5px;">
+                                        <strong>
+                                            <span style="text-decoration: underline; font-size: 14px;">DATOS DE LA VENTA</span>
+                                        </strong>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>MONEDA</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <t t-esc="o.currency_id.currency_unit_label.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div t-if="o.state in ['draft', 'sent']" class="row">
+                                        <div class="col-4">
+                                            <span>FCH. EXPIRACIÓN</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.validity_date"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>FECHA</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.date_order"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>FORMA DE PAGO</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-if="o.payment_term_id" t-esc="o.payment_term_id.name.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>ZONA</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-if="o.zona" t-esc="o.zona.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>LISTA DE PRECIOS</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-if="o.pricelist_id" t-esc="o.pricelist_id.name.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>FORMA ENTREGA</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-if="o.forma_entrega" t-esc="o.forma_entrega.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>E. TRANSPORTE</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-if="o.transporte_id" t-esc="o.transporte_id.name.upper()"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>RUC</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.transporte_id.vat"/>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span>DIRECCION</span>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.transporte_id.street"/>
+                                            <t t-if="o.transporte_id.l10n_pe_district" t-esc="o.transporte_id.l10n_pe_district.name.upper()"/>
+                                            <t t-if="o.transporte_id.city_id" t-esc="o.transporte_id.city_id.name.upper()"/>
+                                            <t t-if="o.transporte_id.state_id" t-esc="o.transporte_id.state_id.name.upper()"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 20px; font-size: 12px;">
+                            <table class="table table-sm">
+                                <thead style="text-align: center;">
+                                    <tr>
+                                        <th style="vertical-align: middle;">PRODUCTO</th>
+                                        <th style="vertical-align: middle;">DESCRIPCIÓN</th>
+                                        <th style="vertical-align: middle;">U. MEDIDA</th>
+                                        <th style="vertical-align: middle;">CANTIDAD</th>
+                                        <th style="vertical-align: middle;">PRECIO</th>
+                                        <th style="vertical-align: middle;">DESC. (%)</th>
+                                        <th style="vertical-align: middle;">SUBTOTAL</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.order_line" t-as="l">
+                                        <td><span t-field="l.product_id"/></td>
+                                        <td><span t-field="l.name"/></td>
+                                        <td><span t-field="l.product_uom"/></td>
+                                        <td class="text-right"><span t-field="l.product_uom_qty"/></td>
+                                        <td class="text-right"><span t-field="l.price_unit"/></td>
+                                        <td class="text-right"><span t-field="l.discount"/></td>
+                                        <td class="text-right"><span t-field="l.price_subtotal"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="clearfix" name="so_total_summary">
+                            <div id="total" class="row" name="total">
+                                <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ml-auto">
+                                    <table class="table table-sm">
+                                        <tr class="border-black o_subtotal" style="">
+                                            <td name="td_amount_untaxed_label"><strong>Subtotal</strong></td>
+                                            <td name="td_amount_untaxed" class="text-right">
+                                                <span t-field="o.amount_untaxed"/>
+                                            </td>
+                                        </tr>
+                                        <t t-foreach="o.amount_by_group" t-as="amount_by_group">
+                                            <tr style="">
+                                                <t t-if="amount_by_group[5] == 1 and o.amount_untaxed == amount_by_group[2]">
+                                                    <td name="td_amount_by_group_label_3">
+                                                        <span t-esc="amount_by_group[0]"/>
+                                                    </td>
+                                                    <td name="td_amount_by_group_3" class="text-right o_price_total">
+                                                        <span t-esc="amount_by_group[1]"
+                                                            t-options='{"widget": "monetary", "display_currency": o.pricelist_id.currency_id}'/>
+                                                    </td>
+                                                </t>
+                                                <t t-else ="">
+                                                    <td name="td_amount_by_group_label">
+                                                        <span t-esc="amount_by_group[0]"/>
+                                                    </td>
+                                                    <td name="td_amount_by_group" class="text-right o_price_total">
+                                                        <span t-esc="amount_by_group[1]"
+                                                            t-options='{"widget": "monetary", "display_currency": o.pricelist_id.currency_id}'/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                        <tr class="border-black o_total">
+                                            <td name="td_amount_total_label"><strong>Total</strong></td>
+                                            <td name="td_amount_total" class="text-right">
+                                                <span t-field="o.amount_total"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div t-if="o.signature" class="mt32 ml64 mr4" name="signature">
+                            <div class="offset-8">
+                                <strong>Signature</strong>
+                            </div>
+                            <div class="offset-8">
+                                <img t-att-src="image_data_uri(o.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                            </div>
+                            <div class="offset-8 text-center">
+                                <p t-field="o.signed_by"/>
+                            </div>
+                        </div>
+
+                        <div class="oe_structure"/>
+
+                        <p t-field="o.note" />
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

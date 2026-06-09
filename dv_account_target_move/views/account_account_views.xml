@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_form" model="ir.ui.view">
+        <field name="name">account.account.inherit.view.form</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='deprecated']" position="after">
+                <field name="has_target_account"/>
+                <field name="debit_target_account_id" attrs="{'invisible':[('has_target_account','=',False)],'required':[('has_target_account','=',True)]}" domain="[('company_id','=',company_id)]"/>
+                <field name="credit_target_account_id" attrs="{'invisible':[('has_target_account','=',False)],'required':[('has_target_account','=',True)]}" domain="[('company_id','=',company_id)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

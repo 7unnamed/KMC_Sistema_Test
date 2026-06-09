@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="orden_importacion_pdf_report_action" model="ir.actions.report">
+        <field name="name">Purchase Orders (PDF)</field>
+        <field name="model">orden.importacion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">kmc_custom.orden_importacion_template</field>
+        <field name="report_file">kmc_custom.orden_importacion_template</field>
+        <field name="print_report_name">'Presupuesto - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="kmc_custom.model_orden_importacion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="orden_importacion_xlsx_report_action" model="ir.actions.report">
+        <field name="name">Purchase Orders (Excel)</field>
+        <field name="model">orden.importacion</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">orden_importacion_xlsx</field>
+        <field name="report_file">orden_importacion_xlsx</field>
+        <field name="print_report_name">'Presupuesto - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="kmc_custom.model_orden_importacion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="orden_importacion_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <div class="text-center" style="padding-bottom: 10px;">
+                            <h2>
+                                Purchase Orders
+                            </h2>
+                        </div>
+
+                        <div style="padding-top: 20px; font-size: 12px;">
+                            <table class="table table-sm">
+                                <thead style="text-align: center;">
+                                    <tr>
+                                        <th style="vertical-align: middle;">PRODUCTO</th>
+                                        <th style="vertical-align: middle;">CANTIDAD</th>
+                                        <th style="vertical-align: middle;">PRECIO UNIT.</th>
+                                        <th style="vertical-align: middle;">TOTAL LAYERS</th>
+                                        <th style="vertical-align: middle;">TOTAL PALLETS</th>
+                                        <th style="vertical-align: middle;">TOTAL CUBICAJE</th>
+                                        <th style="vertical-align: middle;">TOTAL PESO</th>
+                                        <th style="vertical-align: middle;">TOTAL MONTO</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="tot_cantidad" t-value="0"/>
+                                    <t t-set="precio_unitario" t-value="0"/>
+                                    <t t-set="total_layers" t-value="0"/>
+                                    <t t-set="total_pallets" t-value="0"/>
+                                    <t t-set="total_cubicaje" t-value="0"/>
+                                    <t t-set="total_peso" t-value="0"/>
+                                    <t t-set="total_monto" t-value="0"/>
+                                    <tr t-foreach="o.orden_compra_ids" t-as="l">
+                                        <td><span t-field="l.product_id"/></td>
+                                        <td class="text-right"><span t-field="l.cantidad"/></td>
+                                        <td class="text-right"><span t-field="l.precio_unitario"/></td>
+                                        <td class="text-right"><span t-field="l.total_layers"/></td>
+                                        <td class="text-right"><span t-field="l.total_pallets"/></td>
+                                        <td class="text-right"><span t-field="l.total_cubicaje"/></td>
+                                        <td class="text-right"><span t-field="l.total_peso"/></td>
+                                        <td class="text-right"><span t-field="l.total_monto"/></td>
+
+                                        <t t-set="tot_cantidad" t-value="tot_cantidad + l.cantidad"/>
+                                        <t t-set="precio_unitario" t-value="precio_unitario + l.precio_unitario"/>
+                                        <t t-set="total_layers" t-value="total_layers + l.total_layers"/>
+                                        <t t-set="total_pallets" t-value="total_pallets + l.total_pallets"/>
+                                        <t t-set="total_cubicaje" t-value="total_cubicaje + l.total_cubicaje"/>
+                                        <t t-set="total_peso" t-value="total_peso + l.total_peso"/>
+                                        <t t-set="total_monto" t-value="total_monto + l.total_monto"/>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-right"><span>TOTAL</span></td>
+                                        <td class="text-right"><t t-esc="tot_cantidad"/></td>
+                                        <td class="text-right"><t t-esc="precio_unitario"/></td>
+                                        <td class="text-right"><t t-esc="total_layers"/></td>
+                                        <td class="text-right"><t t-esc="total_pallets"/></td>
+                                        <td class="text-right"><t t-esc="total_cubicaje"/></td>
+                                        <td class="text-right"><t t-esc="total_peso"/></td>
+                                        <td class="text-right"><t t-esc="total_monto"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_salary_advance_form" model="ir.ui.view">
+        <field name="name">salary.advance.form</field>
+        <field name="model">salary.advance</field>
+        <field name="arch" type="xml">
+            <form string="Adelantos">
+                <header>
+                    <button name="submit_to_manager" string="Registrar" type="object" states="draft" class="oe_highlight"/>
+                    <button name="approve_request" string="Aprobar RRHH" type="object" states="submit" class="oe_highlight" groups="hr.group_hr_manager,hr.group_hr_user"/>
+                    <button name="cancel" string="Cancelado" type="object" states="draft,submit"/>
+                    <button name="reject" string="Rechazar" type="object" states="waiting_approval"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title oe_left">
+                        <h2>
+                            <field name="name" class="oe_inline" readonly="1"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly':[('state', '!=', 'draft')]}"
+                                   required="1" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="contract_id" invisible="1"/>
+                            <field name="date" attrs="{'readonly':[('state','in',['approve','cancel','reject'])]}" required="1"/>
+                            <field name="periodo" readonly="1" force_save="1"/>
+                            <field name="adelanto_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="dias_ausencias" readonly="1" force_save="1"/>
+                            <field name="horas_ausencias" readonly="1" force_save="1"/>
+                        </group>
+                        <group>
+                            <field name="tipo_importe" required="1"/>
+                            <field name="importe_por" attrs="{'readonly':[('state', '!=', 'draft')], 'invisible': [('tipo_importe', '!=', 'porcentaje')]}"/>
+                            <field name="importe_fijo" force_save="1"
+                                   attrs="{'readonly':['|', ('state', '!=', 'draft'), ('tipo_importe', '!=', 'fijo')], 'invisible': [('tipo_importe', '!=', 'fijo'), ('importe_fijo', '=', 0)]}"/>
+                            <field name="bono_destaque" readonly="1" force_save="1"/>
+                            <field name="total" readonly="1" force_save="1"/>
+                            <field name="currency_id"  invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_salary_advance_tree">
+        <field name="name">salary.advance.tree</field>
+        <field name="model">salary.advance</field>
+        <field name="arch" type="xml">
+            <tree string="Adelanto de Sueldo">
+                <button type="object" string="Aprobar RRHH" icon="fa-refresh" class="btn btn-success" name="approve_request" confirm="Desea Aprobar?"/>
+                <field name="employee_id"/>
+                <field name="adelanto_id"/>
+                <field name="date"/>
+                <field name="importe_fijo"/>
+                <field name="bono_destaque"/>
+                <field name="total"/>
+                <field name="reason"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id"  invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_salary_advance_filter" model="ir.ui.view">
+        <field name="name">salary.advance.select</field>
+        <field name="model">salary.advance</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="name" string="Adelanto de Sueldo" filter_domain="['|',('name','ilike',self)]"/>
+                <field name="employee_id"/>
+                <field name="state"/>
+                <filter string="Mis Registros" domain="[('employee_id.user_id.id','=',uid)]" name="my_requests_filter"/>
+                 <filter domain="[('state', '=', 'draft')]" string="Enviados a RRHH" name="to_report" help="New Requests"/>
+                <filter domain="[('state','=',('submit'))]" string="Pendiente por RRHH" name="submitted" help="Submitted Requests"/>
+                <filter domain="[('state', '=', 'approve')]" string="Aprobado por RRHH" name="approved" help="Approved Requests"/>
+                <separator/>
+                    <filter string="Colaborador" name="employee_id" domain="[]" context="{'group_by':'employee_id'}"/>
+                    <filter name="State" string="Estados" domain="[]" context="{'group_by':'state'}"/>
+                    <filter string="Fechas" domain="[]" name="date" context="{'group_by':'date'}"/>
+           </search>
+        </field>
+    </record>
+
+    <record id="action_my_salary_advance" model="ir.actions.act_window">
+        <field name="name">Adelanto de Sueldo</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_salary_advance_filter"/>
+        <field name="context">{'search_default_my_requests_filter':1}</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Create Requests.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_my_salary_advance_request_approved" model="ir.actions.act_window">
+        <field name="name">Adelantos de Sueldos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_salary_advance_filter"/>
+        <field name="context"></field>
+        <field name="domain"></field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Create Requests.
+            </p>
+        </field>
+    </record>
+
+     <record id="action_salary_advance_to_approve" model="ir.actions.act_window">
+        <field name="name">Adelantos de Sueldos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_salary_advance_filter"/>
+        <field name="context">{'search_default_submitted': 1}</field>
+        <field name="domain"></field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Create Requests.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="parent_menu_salary_advance" name="Adelantos" parent="hr_payroll_community.menu_hr_loans_and_advances" sequence="7"/>
+    <menuitem id="menu_my_salary_advance_approved" action="action_my_salary_advance_request_approved" parent="parent_menu_salary_advance" name="Mis Adelanto aprobados" sequence="2" />
+
+    <record id="salary_advance_aprobar_action" model="ir.actions.server">
+        <field name="name">Aprobar</field>
+        <field name="model_id" ref="ohrms_salary_advance.model_salary_advance"/>
+        <field name="binding_model_id" ref="ohrms_salary_advance.model_salary_advance"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.approve_request()</field>
+    </record>
+
+</odoo>

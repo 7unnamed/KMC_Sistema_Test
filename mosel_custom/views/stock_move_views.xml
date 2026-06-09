@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_move_tree_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">stock.move.tree</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_tree"/>
+        <field name="arch" type="xml">
+<!--            <xpath expr="//field[@name='date']" position="attributes">-->
+<!--                <attribute name="groups"></attribute>-->
+<!--                <attribute name="string">Fecha</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="categ_id"/>
+                <field name="solicitante_oc"/>
+                <field name="solicitante"/>
+                <field name="budget_post_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_search_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">view.move.search.inherit.mosel.custom</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="categ_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_line_tree_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">view.move.line.tree.inherit.mosel.custom</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_dest_id']" position="after">
+                <field name="analytic_account_id"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="mosel_descripcion"/>
+                <field name="categ_id"/>
+                <field name="logistica_categ_id"/>
+                <field name="aprobado_por"/>
+                <field name="solicitante_oc" string="Aprobado por"/>
+                <field name="budget_post_id"/>
+            </xpath>
+            <xpath expr="//field[@name='qty_done']" position="after">
+                <field name="standard_price"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="mosel_note"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

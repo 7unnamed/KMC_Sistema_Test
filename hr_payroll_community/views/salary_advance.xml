@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_salary_advance_form" model="ir.ui.view">
+        <field name="name">salary.advance.form</field>
+        <field name="model">salary.advance</field>
+        <field name="arch" type="xml">
+            <form string="Adelantos">
+                <header>
+                    <button name="submit_to_manager" string="Registrar" type="object" states="draft" class="oe_highlight"/>
+                    <button name="approve_request" string="Aprobar RRHH" type="object" states="submit" class="oe_highlight" groups="hr.group_hr_manager,hr.group_hr_user"/>
+                    <button name="cancel" string="Cancelado" type="object" states="draft,submit"/>
+                    <button name="reject" string="Rechazar" type="object" states="waiting_approval"/>
+                    <button name="generar_pago" string="Generar pago" type="object" states="approve" class="oe_highlight"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submit,approve"/>
+                </header>
+                <sheet>
+                    <div class="oe_title oe_left">
+                        <h2>
+                            <field name="name" class="oe_inline" readonly="1"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" attrs="{'readonly':[('state', '!=', 'draft')]}"
+                                   required="1" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="date" attrs="{'readonly':[('state','in',['approve','cancel','reject'])]}" required="1"/>
+                            <field name="periodo" readonly="1" force_save="1"/>
+                            <field name="adelanto_id" options="{'no_open': True, 'no_create': True}" attrs="{'readonly':['|', ('state', '!=', 'draft'), ('es_adelanto_quincena', '=', True)]}"/>
+                            <field name="dias_ausencias" readonly="1" force_save="1"/>
+                            <field name="es_adelanto_quincena" invisible="1"/>
+                            <field name="contract_id" invisible="1"/>
+                            <field name="identification_id" invisible="1"/>
+                            <field name="banco" readonly="1" force_save="1"/>
+                            <field name="cuenta" readonly="1" force_save="1"/>
+                            <field name="cci" readonly="1" force_save="1"/>
+                            <field name="mostrar_bono_destaque" invisible="1"/>
+                            <field name="mostrar_adelentos_mes" invisible="1"/>
+                            <field name="mostrar_prestamos_mes" invisible="1"/>
+                            <field name="es_adelanto_vacaciones" invisible="1"/>
+                            <field name="es_adelanto_gratificacion" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="tipo_importe" force_save="1" required="1" attrs="{'invisible':['|', ('es_adelanto_vacaciones', '=', True), ('es_adelanto_gratificacion', '=', True)]}"/>
+                            <field name="importe_por" force_save="1" attrs="{'readonly':[('state', '!=', 'draft')], 'invisible': ['|', '|', ('es_adelanto_vacaciones', '=', True), ('es_adelanto_gratificacion', '=', True), ('tipo_importe', '!=', 'porcentaje')]}"/>
+                            <field name="importe_fijo" force_save="1"
+                                   attrs="{'readonly':['|', ('state', '!=', 'draft'), ('tipo_importe', '!=', 'fijo')], 'invisible': ['|', '|', ('es_adelanto_vacaciones', '=', True), ('es_adelanto_gratificacion', '=', True), '&amp;', ('tipo_importe', '!=', 'fijo'), ('importe_fijo', '=', 0)]}"/>
+                            <field name="subtotal" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_quincena', '=', False)]}"/>
+                            <label for="bono_destaque" attrs="{'invisible':[('mostrar_bono_destaque', '=', False)]}"/>
+                            <div attrs="{'invisible':[('mostrar_bono_destaque', '=', False)]}">
+                                <field name="bono_destaque" readonly="1" force_save="1" class="oe_inline"/>
+                            </div>
+                            <field name="sueldo_basico" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False), ('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="asignacion_familiar" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False), ('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="rem_variable" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False)]}"/>
+                            <field name="rem_vacacional" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False)]}"/>
+                            <field name="onp_afp" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False)]}"/>
+                            <field name="quinta_cat" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False)]}"/>
+                            <field name="adelentos_mes" readonly="1" force_save="1" attrs="{'invisible':[('mostrar_adelentos_mes', '=', False)]}"/>
+                            <field name="prestamos_mes" readonly="1" force_save="1" attrs="{'invisible':[('mostrar_prestamos_mes', '=', False)]}"/>
+                            <field name="ret_judicial" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False)]}"/>
+                            <field name="tot_ret" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_vacaciones', '=', False)]}"/>
+                            <field name="prom_ho_ext" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="prom_bon" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="base_imponible" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="mes" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="fraccion" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="base_imponible_f" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="dias_ausencias" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="factor_dia" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="monto_descontar" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="nueva_base_imp" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="bonif_ext" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="ret_judicial" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="ade_grat" readonly="1" force_save="1" attrs="{'invisible':[('es_adelanto_gratificacion', '=', False)]}"/>
+                            <field name="total" readonly="1" force_save="1"/>
+                            <field name="currency_id"  invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="renta_sunat" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" attrs="{'readonly':[('state', '!=', 'draft')]}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_salary_advance_tree">
+        <field name="name">salary.advance.tree</field>
+        <field name="model">salary.advance</field>
+        <field name="arch" type="xml">
+            <tree string="Adelanto de Sueldo">
+                <button type="object" string="Aprobar RRHH" icon="fa-refresh" class="btn btn-success" name="approve_request" confirm="Desea Aprobar?"/>
+                <field name="employee_id"/>
+                <field name="adelanto_id"/>
+                <field name="date"/>
+                <field name="importe_fijo" optional="hide"/>
+                <field name="bono_destaque" optional="hide"/>
+                <field name="adelentos_mes" optional="hide"/>
+                <field name="prestamos_mes" optional="hide"/>
+                <field name="total"/>
+                <field name="reason" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id"  invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="salary_advance_adelanto_quincena_tree_view" model="ir.ui.view">
+        <field name="name">salary.advance.tree</field>
+        <field name="model">salary.advance</field>
+        <field name="arch" type="xml">
+            <tree>
+                <button type="object" string="Aprobar RRHH" icon="fa-refresh" class="btn btn-success" name="approve_request" confirm="Desea Aprobar?"/>
+                <field name="identification_id"/>
+                <field name="employee_id"/>
+                <field name="renta_sunat"/>
+                <field name="date"/>
+                <field name="banco"/>
+                <field name="cuenta"/>
+                <field name="cci"/>
+                <field name="importe_fijo" optional="show"/>
+                <field name="dias_ausencias" optional="show"/>
+                <field name="subtotal" optional="show"/>
+                <field name="bono_destaque" optional="hide"/>
+                <field name="adelentos_mes" optional="hide"/>
+                <field name="prestamos_mes" optional="hide"/>
+                <field name="total"/>
+                <field name="reason" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id"  invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_salary_advance_filter" model="ir.ui.view">
+        <field name="name">salary.advance.select</field>
+        <field name="model">salary.advance</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="name" string="Adelanto de Sueldo" filter_domain="['|',('name','ilike',self)]"/>
+                <field name="employee_id"/>
+                <field name="state"/>
+                <filter string="Mis Registros" domain="[('employee_id.user_id.id','=',uid)]" name="my_requests_filter"/>
+                 <filter domain="[('state', '=', 'draft')]" string="Enviados a RRHH" name="to_report" help="New Requests"/>
+                <filter domain="[('state','=',('submit'))]" string="Pendiente por RRHH" name="submitted" help="Submitted Requests"/>
+                <filter domain="[('state', '=', 'approve')]" string="Aprobado por RRHH" name="approved" help="Approved Requests"/>
+                <separator/>
+                    <filter string="Colaborador" name="employee_id" domain="[]" context="{'group_by':'employee_id'}"/>
+                    <filter name="State" string="Estados" domain="[]" context="{'group_by':'state'}"/>
+                    <filter string="Fechas" domain="[]" name="date" context="{'group_by':'date'}"/>
+           </search>
+        </field>
+    </record>
+
+    <record id="action_my_salary_advance" model="ir.actions.act_window">
+        <field name="name">Adelanto de Sueldo</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_salary_advance_filter"/>
+        <field name="context">{'search_default_my_requests_filter':1}</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Create Requests.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_my_salary_advance_request_approved" model="ir.actions.act_window">
+        <field name="name">Adelantos de sueldos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_salary_advance_filter"/>
+        <field name="domain" eval="[('adelanto_id', '!=', ref('hr_payroll_community.tipo_adelanto_qui'))]"/>
+        <field name="target">main</field>
+    </record>
+
+    <record id="adelanto_quincena_open_action" model="ir.actions.act_window">
+        <field name="name">Adelantos de quincena</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_salary_advance_filter"/>
+        <field name="view_id" ref="salary_advance_adelanto_quincena_tree_view"/>
+        <field name="domain" eval="[('adelanto_id', '=', ref('hr_payroll_community.tipo_adelanto_qui'))]"/>
+        <field name="context">{
+                'default_es_adelanto_quincena': True,
+                'adelanto_quincena': True,
+            }
+        </field>
+        <field name="target">main</field>
+    </record>
+
+     <record id="action_salary_advance_to_approve" model="ir.actions.act_window">
+        <field name="name">Adelantos de Sueldos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_salary_advance_filter"/>
+        <field name="context">{'search_default_submitted': 1}</field>
+        <field name="domain"></field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Create Requests.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_my_salary_advance_approved"
+              name="Adelantos de sueldos"
+              action="action_my_salary_advance_request_approved"
+              parent="parent_menu_salary_advance"
+              sequence="2"/>
+
+    <menuitem id="adelanto_quincena_menuitem"
+              name="Adelantos de quincena"
+              action="adelanto_quincena_open_action"
+              parent="parent_menu_salary_advance"
+              sequence="3"/>
+
+    <record id="salary_advance_aprobar_action" model="ir.actions.server">
+        <field name="name">Aprobar</field>
+        <field name="model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.approve_request()</field>
+    </record>
+
+    <record id="salary_advance_interbank_action" model="ir.actions.server">
+        <field name="name">Exportar Interbank</field>
+        <field name="model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.exportar_interbank()</field>
+    </record>
+
+    <record id="salary_advance_bcp_action" model="ir.actions.server">
+        <field name="name">Exportar BCP</field>
+        <field name="model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.exportar_bcp()</field>
+    </record>
+
+    <record id="generar_pago_adelanto_action_server" model="ir.actions.server">
+        <field name="name">Generar pago</field>
+        <field name="model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.generar_pago()</field>
+    </record>
+
+    <record id="salary_advance_resumen_banco_action" model="ir.actions.server">
+        <field name="name">Resumen bancos</field>
+        <field name="model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_salary_advance"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.resumen_banco()</field>
+    </record>
+
+</odoo>

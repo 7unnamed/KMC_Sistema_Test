@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="categoria_escala_salarial_tree_view" model="ir.ui.view">
+        <field name="name">categoria.escala.salarial.tree.view</field>
+        <field name="model">categoria.escala.salarial</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="escala"/>
+                <field name="rango_inicial"/>
+                <field name="rango_final"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="categoria_escala_salarial_form_view" model="ir.ui.view">
+        <field name="name">categoria.escala.salarial.form.view</field>
+        <field name="model">categoria.escala.salarial</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="escala"/>
+                        </group>
+                        <group>
+                            <field name="rango_inicial"/>
+                            <field name="rango_final"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_projected_flow_wizard_form" model="ir.ui.view">
+        <field name="name">projected.flow.wizard.form</field>
+        <field name="model">projected.flow.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reporte de Flujo de Caja">
+                <group>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                </group>
+                <footer>
+                    <button name="generate_report" type="object" string="Generar Reporte" class="oe_highlight"/>
+                    <button string="Cancelar" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_projected_flow_wizard" model="ir.actions.act_window">
+        <field name="name">Asistente de Reporte de Flujo de Caja</field>
+        <field name="res_model">projected.flow.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

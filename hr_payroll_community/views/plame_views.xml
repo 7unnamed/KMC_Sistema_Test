@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="plame_tree_view" model="ir.ui.view">
+        <field name="name">plame.tree.view</field>
+        <field name="model">plame</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="code"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="plame_form_view" model="ir.ui.view">
+        <field name="name">plame.form.view</field>
+        <field name="model">plame</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="code" required="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="name" required="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="plame_open_action" model="ir.actions.act_window">
+        <field name="name">Plame</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">plame</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="plame_menuitem"
+              name="Plame"
+              parent="menu_hr_payroll_community_configuration"
+              action="plame_open_action"
+              sequence="300"/>
+
+</odoo>

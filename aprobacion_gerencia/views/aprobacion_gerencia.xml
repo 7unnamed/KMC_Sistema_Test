@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Aprobación Gerencia -->
+        <record id="view_aprobacion_gerencia_tree" model="ir.ui.view">
+            <field name="name">Aprobación Gerencia</field>
+            <field name="model">account.payment</field>
+            <field name="arch" type="xml">
+            <tree edit="false" sample="1">
+                    <header>
+                         <button name="button_payment_post_second"  class="oe_highlight" string="Aprobar" type="object"/>  
+                    </header>
+                    <field name ="partner_type" invisible="1"/>
+                    <field name ="state" invisible="1"/>
+                    <field name="partner_id" string="Proveedor / empleado"/>
+                    <field name="account_analytic_id" string="Proyecto"/>
+                    <field name="deuda_oc" string="Total OC" optional="show"/>
+                    <field name="currency_id"/>
+                    <field name="tipo_oc" optional="hide"/>
+                    <field name="monto_porcentaje" optional="show"/>
+                    <field name="amount" sum="Amount" string="Monto"/>
+                    <field name="date" string="Fecha programada"/>
+                    <field name="observacion"/>
+                    <field name="nota" optional="show"/>
+                    <field name="company_id" groups="base.group_multi_company" invisible="1"/>
+                    <field name="payment_method_id" invisible="1"/>
+                    <field name="estado_pago" widget="badge"  decoration-danger="estado_pago == 'pre_aprobado'" decoration-warning="estado_pago == 'aprobado'" decoration-success="estado_pago == 'conciliado'"/>
+               </tree>
+            </field>
+        </record>
+
+        <record id="view_pivot_aprobacion_task" model="ir.ui.view">
+            <field name="name">aprobacion_gerencia.pivot.view16</field>
+            <field name="model">account.payment</field>
+            <field name="arch" type="xml">
+                <pivot>
+                    <field name="account_analytic_id" type="row"/>
+                    <field name="date" type="col" interval="week"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="id_aprobacion_view">
+            <field name="name">aprobacion_gerencia.graph.view16</field>
+            <field name="model">account.payment</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Aprobaciones de Gerencia" type="bar">
+                    <field name="account_analytic_id" type="row"/>
+                    <field name="date" type="col" interval="week"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- FIN REPORTES DE APROBACIÓN -->
+ 		<!-- REPORTES DE KANBAN -->
+		<record id="aprobacion_pago_kanban_view" model="ir.ui.view">
+            <field name="name">Kanban Aprobación Gerencia</field>
+            <field name="model">account.payment</field>
+			<field name="arch" type="xml">
+				<kanban class="o_kanban_small_column" create="false">
+					<field name="partner_id" />
+					<templates>
+						<t t-name="kanban-box">
+							<div t-attf-class="o_kanban_card_header">
+								<div class="o_kanban_card_header_title">
+									<strong>
+										Proveedor:
+										<field name="partner_id" />
+									</strong>
+								</div>
+								<div class="o_primary">
+									<strong>
+										Proyecto:
+										<field name="account_analytic_id" />
+									</strong>
+								</div>
+								<div class="o_kanban_card_manage_title">
+									<strong>
+										Total OC:
+										<field name="deuda_oc" />
+									</strong>
+									<br />
+									<strong>
+										Moneda:
+										<field name="currency_id" />
+									</strong>
+									<br />
+									<strong>
+										Tipo OC:
+										<field name="tipo_oc" />
+									</strong>
+									<br />
+									<strong>
+										Importe %:
+										<field name="monto_porcentaje" />
+									</strong>
+									<br />
+									<strong>
+										Importe a Pagar:
+										<field name="amount" />
+									</strong>
+									<br />
+									<strong>
+										Comentario:
+										<field name="nota" />
+									</strong>
+									<br />
+								</div>
+								<div class="col-6 o_kanban_primary_left">
+                                    <field name="estado_pago" invisible="1"/>
+									<button class="btn btn-primary" name="button_payment_post_second" type="object" attrs="{'invisible': [('estado_pago', '==', 'aprobado')]}" >
+										Aprobar
+									</button>
+								</div>
+							</div>
+						</t>
+					</templates>
+				</kanban>
+			</field>
+		</record>
+
+        <record model="ir.actions.act_window" id="aprobacion_gerencia_action">
+            <field name="name">Aprobación Gerencia</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.payment</field>
+            <field name="view_mode">kanban,tree,graph,pivot</field>
+            <field name="view_id" ref="aprobacion_gerencia.aprobacion_pago_kanban_view"/>
+            <field name="domain">[('estado_pago','=','pre-aprobado'),('aprobador_pago', '=', uid)]</field>
+        </record>
+
+  </data>
+</odoo>

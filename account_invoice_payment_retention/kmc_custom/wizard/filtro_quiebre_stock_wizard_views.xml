@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="filtro_quiebre_stock_wizard_form_view" model="ir.ui.view">
+        <field name="name">filtro.quiebre.stock.wizard.form.view</field>
+        <field name="model">filtro.quiebre.stock.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group string="Filtros">
+                    <group>
+                        <field name="tipo_producto" required="1"/>
+                        <field name="product_ids" widget="many2many_tags"
+                               domain="[('type', '=', 'product')]"
+                               options="{'no_open': True, 'no_create': True}"
+                               attrs="{'invisible': [('tipo_producto', '!=', 'especifico')], 'required': [('tipo_producto', '=', 'especifico')]}"/>
+                    </group>
+                    <group>
+                        <field name="tipo_categoria" required="1"/>
+                        <field name="categoria_ids" widget="many2many_tags"
+                               options="{'no_open': True, 'no_create': True}"
+                               attrs="{'invisible': [('tipo_categoria', '!=', 'especifico')], 'required': [('tipo_categoria', '=', 'especifico')]}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Aceptar" name="generar_reporte" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

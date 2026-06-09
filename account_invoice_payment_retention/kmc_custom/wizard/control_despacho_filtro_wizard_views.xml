@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="control_despacho_filtro_wizard_form_view" model="ir.ui.view">
+        <field name="name">control.despacho.filtro.wizard.form.view</field>
+        <field name="model">control.despacho.filtro.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="fch_inicio" required="1"/>
+                            <field name="fch_fin" required="1"/>
+                        </group>
+                        <group>
+                            <field name="movil"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Aceptar" name="crear_control_despacho" class="oe_highlight" type="object"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

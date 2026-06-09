@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="config_formato_comparativo_form_view" model="ir.ui.view">
+        <field name="name">config.formato.comparativo.form.view</field>
+        <field name="model">config.formato.comparativo</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <sheet>
+                    <group>
+                        <field name="name" invisible="1"/>
+                        <field name="ingresos_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="costo_venta_id" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="gastos_personal_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="gastos_servicios_terceros_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="gastos_diversos_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="gastos_tributos_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="gastos_proviciones_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="ingresos_diversos_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="gastos_financieros_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="ingresos_financieros_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" required="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

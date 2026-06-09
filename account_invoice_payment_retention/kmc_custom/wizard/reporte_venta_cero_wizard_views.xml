@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="reporte_venta_cero_wizard_tree_view" model="ir.ui.view">
+        <field name="name">reporte.venta.cero.wizard.tree.view</field>
+        <field name="model">reporte.venta.cero.wizard</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="fecha"/>
+                <field name="marca_id"/>
+                <field name="cod_kmc"/>
+                <field name="product_id"/>
+                <field name="cantidad"/>
+                <field name="partner_id"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

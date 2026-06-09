@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_programacion_pago_cabecera,programacion.pago.cabecera,model_programacion_pago_cabecera,base.group_user,1,1,0,0
+access_programacion_pago_line,programacion.pago.line,model_programacion_pago_line,base.group_user,1,0,0,0
+access_programacion_pago_editable,programacion.pago.editable,model_programacion_pago_editable,base.group_user,1,1,1,1

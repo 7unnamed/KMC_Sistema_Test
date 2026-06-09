@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="make_invisible" model="res.groups">
+        <field name="name">Invisible</field>
+    </record>
+
+<!--    <record id="hr_expense.menu_hr_expense_account_employee_expenses" model="ir.ui.menu">-->
+<!--        <field name="groups_id" eval="[(6, 0, [ref('brainconsulting_pagos.make_invisible')])]" />-->
+<!--    </record>-->
+
+</odoo>

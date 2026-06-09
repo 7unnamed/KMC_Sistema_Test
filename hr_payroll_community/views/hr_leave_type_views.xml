@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="edit_holiday_status_form_inherit_om_hr_payroll" model="ir.ui.view">
+        <field name="name">edit.holiday.status.form.inherit.om.hr.payroll</field>
+        <field name="model">hr.leave.type</field>
+        <field name="inherit_id" ref="hr_holidays.edit_holiday_status_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='request_unit']" position="after">
+                <field name="unpaid" string="¿No pagada?"/>
+                <field name="vacaciones" string="¿Es vacaciones?"/>
+                <field name="considerar_adelanto_quincena"/>
+                <field name="ignorar_dias_trabajados"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

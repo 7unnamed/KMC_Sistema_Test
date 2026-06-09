@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="hr_payslip_rule_advance" model="hr.salary.rule">
+            <field name="name">Adelanto de Quincena</field>
+            <field name="sequence" eval="226"/>
+            <field name="code">ADE</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.ADE</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = inputs.ADE.amount</field>
+        </record>
+
+        <record id="hr_rule_input_advance" model="hr.rule.input">
+            <field name="code">ADE</field>
+            <field name="name">Adelanto de Sueldo</field>
+            <field name="input_id" ref="hr_payslip_rule_advance"/>
+        </record>
+    </data>
+</odoo>

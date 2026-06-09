@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<odoo>
+	<record id="mosel_project" model="ir.ui.view">
+		<field name="name">project.project.inherit</field>
+		<field name="model">project.project</field>
+		<field name="inherit_id" ref="project.edit_project"/>
+		<field name="arch" type="xml">
+		
+			<xpath expr="//field[@name='label_tasks']" position="replace">
+				<field name="label_tasks" invisible="1"/>
+			</xpath>
+			<xpath expr="//field[@name='label_tasks']" position="after">
+				<group>
+					<group>
+					<div>
+						<label for="partner_id" class="oe_inline" string="Cliente:"/>
+						<field name="partner_id" string="Customer" class="oe_inline oe_input_align" widget="res_partner_many2one"/>
+					</div>
+					<div>
+						<label for="analytic_account_id" class="oe_inline" string="Centro de Costo:"/>
+						<field name="analytic_account_id" class="oe_inline oe_input_align" domain="['|', ('company_id', '=', company_id), ('company_id', '=', False)]" context="{'default_partner_id': partner_id}" groups="analytic.group_analytic_accounting"/>
+					</div>
+
+					<div>
+						<label for="date_start" class="oe_inline"/>
+						<field name="date_start"/>
+					</div>
+					<div>
+						<label for="date" string="Fecha Fin" class="oe_inline"/>
+						<field name="date"/>
+					</div>
+					</group>
+					<group>
+					<div>
+						<label for="moneda" class="oe_inline" string="Moneda:"/>
+						<field name="moneda" widget='selection' options="{'no_open':True,'no_create': True}"/>
+					</div>
+					<div>
+						<label for="rate_pe" class="oe_inline" string="T/C:"/>
+						<field name="rate_pe"/>
+					</div>
+				
+					</group>
+				</group>
+				<group>
+				<div>
+					<label for="prj_presupuesto" class="oe_inline" string="Presupuesto:"/>
+					<field name="prj_presupuesto" widget="monetary"/>
+				</div>
+				<div>
+					<label for="prj_marge" class="oe_inline" string="Margen %:"/>
+					<field name="prj_marge" widget="monetary"/>
+				</div>
+				<div>
+					<label for="prj_total" class="oe_inline" string="Costo Presupuestado:"/>
+					<field name="prj_total" widget="monetary"/>
+				</div>
+				</group>
+			</xpath>
+			<xpath expr="//page[@name='description_page']" position="before">
+				<page name="project_line" string="Presupuesto">
+					<group>
+						<field name="ids_project_line" nolabel="1" position="after" mode="tree" widget="section_and_note_one2many">
+							<tree editable="bottom">
+								<field name="partida"/>
+								<field name="nombre_partida"/>
+								<field name="account_analytic_id" optional="show"/>
+								<field name="presupuesto" widget="monetary"  sum="presupuesto"/>
+								<field name="presupuesto_soles" optional="hide" sum="presupuesto_soles"/>
+								<field name="presupuesto_adicional" sum="presupuesto_adicional"/>
+								<field name="presupuesto_adicional_soles" optional="hide" sum="presupuesto_adicional_soles"/>
+								<field name="margen_esperado" widget="monetary" agv="margen_esperado"/>
+								<field name="margen_monto" sum="margen_monto"/>
+								<field name="margen_costo" sum="margen_costo"/>
+								<field name="total" sum="total"/>
+								<field name="observacion"/>
+							</tree>
+						</field>
+					</group>
+				</page>
+			</xpath>
+		</field>
+	</record>
+</odoo>

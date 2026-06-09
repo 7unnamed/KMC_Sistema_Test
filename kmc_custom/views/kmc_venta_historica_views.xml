@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="kmc_venta_historica_tree_view" model="ir.ui.view">
+        <field name="name">kmc.venta.historica.tree.view</field>
+        <field name="model">kmc.venta.historica</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="comprobante"/>
+                <field name="fecha" optional="show"/>
+                <field name="fecha_vencimiento" optional="hide"/>
+                <field name="tipo_comprobante" optional="hide"/>
+                <field name="serie_comprobante" optional="hide"/>
+                <field name="numero_comprobante" optional="hide"/>
+                <field name="tipo_documento" optional="hide"/>
+                <field name="numero_documento"/>
+                <field name="nombre"/>
+                <field name="base_imponible"/>
+                <field name="exonerada"/>
+                <field name="inafecta"/>
+                <field name="isc" optional="hide"/>
+                <field name="igv"/>
+                <field name="icbp" optional="hide"/>
+                <field name="otro_tributo" optional="hide"/>
+                <field name="total"/>
+                <field name="base_ref"/>
+                <field name="tipo_cambio"/>
+                <field name="t_extranjera"/>
+                <field name="fch_original"/>
+                <field name="tipo_original"/>
+                <field name="serie_original"/>
+                <field name="pago_original"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

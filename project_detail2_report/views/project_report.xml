@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+<template id="project_detail2_qweb_report" name="project_detail2_report">
+    <t t-call="web.html_container">
+    <t t-foreach="docs" t-as="e">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <form>
+                    <div class="container"> 
+                    <tr style="font-size:12;font-family:Arial;" class="text-center">
+                            <th>  <t t-if="e.name">
+                                <h2  class="text-center"> <b>PROYECTO PRESUPUESTADO</b></h2>
+                                <h2 ><b><span t-field="e.name"/></b></h2>
+                                </t>
+                            </th>
+                            <th>  <t t-if="e.partner_id.name">
+                                <h5> <b>CLIENTE:  <span t-field="e.partner_id.name"/>  </b>  </h5>
+                                </t>
+                            </th>
+                        </tr>
+                         <table style="font-size:12px;font-family:Arial; border: 1px solid;" >
+                            <tbody>
+                             <tr>
+                            <td colspan="2" width="60%" style="background-color: #5295D2; color: #ffffff"> RESUMEN:</td> 
+                            </tr>
+                            <tr>
+                            <td>MONEDA </td>
+                            <td colspan="2" class="text-center"><span t-esc="e.moneda.name" /> </td>
+                            </tr>
+                            <tr>
+                            <td>PRESUPUESTO </td>
+                            <td colspan="2" class="text-center"><span t-esc="e.prj_presupuesto" t-options='{"widget": "float", "precision": 2}'/> </td>
+                            </tr>
+                            <tr>
+                            <td >MARGEN </td>
+                            <td colspan="2" class="text-center"><span t-esc="e.prj_marge"  t-options='{"widget": "float", "precision": 2}'/>% </td>
+
+                            </tr>
+                            <tr>
+                            <td >COSTO TOTAL</td>
+                            <td colspan="2"  class="text-center"><span t-esc="e.prj_total"  t-options='{"widget": "float", "precision": 2}'/> </td>
+                            </tr>
+
+                            </tbody>
+                            </table>
+                             <br/> 
+                            
+                            
+                          <table width="100%" style="font-size:9;font-family:Arial;" class="text-center">
+                           <thead>
+                              <tr>
+                              <th colspan="3" style="background-color: #5295D2; color: #ffffff; width: 30%;">FECHA DE REPORTE: <span t-esc="datetime.datetime.now().strftime('%d-%m-%Y %H:%M:%S')"></span> </th>
+                              <th colspan="6" style="background-color: #5295D2; color: #ffffff; width: 70%;">INGRESOS </th>
+                             </tr>
+                          </thead>
+                           <thead style="font-size:9;font-family:Arial">
+                              <tr style="font-size:9;font-family:Arial">
+                                  <th style="background-color: #5295D2; color: #ffffff">COD</th>
+                                  <th style="background-color: #5295D2; color: #ffffff">PARTIDA</th>
+                                  <!--INGRESOS-->
+                                  <th style="background-color: #5295D2; color: #ffffff">PRESUPUESTO</th> 
+                                  <th style="background-color: #5295D2; color: #ffffff">PPTO ADIC</th>
+                                  <th style="background-color: #5295D2; color: #ffffff">MARGEN x PART</th>
+                                  <th style="background-color: #5295D2; color: #ffffff">MARGEN MONTO</th>
+                                  <th style="background-color: #5295D2; color: #ffffff">TOTAL</th>
+                              </tr>
+                          </thead>
+                          <tbody style="font-size:11px;font-family:Arial Black;" class="text-center">
+                              <t t-foreach="e.ids_project_line" t-as="doc">
+                                  <tr>
+                                      <td width="5%">
+                                          <span  t-esc="doc.partida.code" class="text-left"/>
+                                      </td>
+                                      <td width="15%">
+                                          <span  t-esc="doc['nombre_partida']" class="text-left"/>
+                                      </td>
+                                       <!--INGRESOS-->
+                                      <td>
+                                         <span t-esc="doc['presupuesto']" t-options='{"widget": "float", "precision": 2}'/>
+                                      </td>
+                                       <td>
+                                         <span t-esc="doc['presupuesto_adicional']" t-options='{"widget": "float", "precision": 2}'/>
+                                      </td>
+                                     <td>
+                                         <span t-esc="doc['margen_esperado']" t-options='{"widget": "float", "precision": 2}'/>%
+                                      </td>
+                                      <td>
+                                         <span t-esc="doc['margen_monto']" t-options='{"widget": "float", "precision": 2}'/>
+                                      </td>
+
+                                     <td>
+                                         <span t-esc="doc['total']" t-options='{"widget": "float", "precision": 2}'/>
+                                      </td>
+                                      
+                                  </tr>
+                              </t>
+                          </tbody>
+                            <tbody style="font-size:11px;font-family:Arial Black;" class="text-center">
+                                
+                                    <tr>
+                                        <td colspan="2" style="background-color: #5295D2; color: #ffffff">
+                                            <span  class="text-left"> TOTALES :</span> 
+                                        </td> 
+    
+                                        <!--INGRESOS-->
+                                        <!--TOTAL PRESUPUESTO-->
+                                        <td style="background-color: #5295D2; color: #ffffff">
+                                        <t t-set="l_presupuesto" t-value="0"/>
+                                        <t t-foreach="e.ids_project_line" t-as="line">
+                                            <t t-set="l_presupuesto" t-value="l_presupuesto + line.presupuesto"/>
+                                        </t>
+                                        <span t-esc="l_presupuesto" t-options='{"widget": "float", "precision": 2}'/>
+                                        </td>
+                                        <!--TOTAL PRESUPUESTO ADICIONAL-->
+                                        <td style="background-color: #5295D2; color: #ffffff">
+                                            <t t-set="l_presupuesto_adicional" t-value="0"/>
+                                        <t t-foreach="e.ids_project_line" t-as="line">
+                                            <t t-set="l_presupuesto_adicional" t-value="l_presupuesto_adicional + line.presupuesto_adicional"/>
+                                        </t>
+                                        <span t-esc="l_presupuesto_adicional" t-options='{"widget": "float", "precision": 2}'/>
+                                        <!--TOTAL MARGEN  -->
+                                        </td>
+                                        <td style="background-color: #5295D2; color: #ffffff">
+                                        </td>
+                                        <!--TOTAL PRESUPUESTO  -->
+                                       
+                                        <td style="background-color: #5295D2; color: #ffffff">
+                                            <t t-set="l_margen_monto" t-value="0"/>
+                                        <t t-foreach="e.ids_project_line" t-as="line">
+                                            <t t-set="l_margen_monto" t-value="l_margen_monto + line.margen_monto"/>
+                                        </t>
+                                        <span t-esc="l_margen_monto" t-options='{"widget": "float", "precision": 2}'/>
+                                        </td>
+                                        <!--TOTAL -->
+                                        <td style="background-color: #5295D2; color: #ffffff">
+                                            <t t-set="l_total" t-value="0"/>
+                                            <t t-foreach="e.ids_project_line" t-as="line">
+                                            <t t-set="l_total" t-value="l_total + line.total"/>
+                                        </t>
+                                        <span t-esc="l_total" t-options='{"widget": "float", "precision": 2}'/>
+                                        </td>
+                                    </tr>
+                            </tbody>
+                    </table>
+                    <br/> 
+                    <br/> 
+                    <br/> 
+                    <br/> 
+
+                    <table width="100%" style="font-size:11px;font-family:Arial; border: 0px" >
+                            <tbody width="100%" style="font-size:11px;font-family:Arial; border: 0px" >
+                                <tr style="font-size:11px;font-family:Arial; border: 0px" >
+                                    <td width="40%" style="font-size:11px;font-family:Arial; border: 0px" >FIRMA: ELABORADO POR___________________</td>
+                                    <td width="20%" style="font-size:11px;font-family:Arial; border: 0px" >  </td>
+                                    <td width="40%" style="font-size:11px;font-family:Arial; border: 0px" >FIRMA: APROBADO POR___________________</td>
+                                </tr>
+                            </tbody>
+                    </table>
+                    </div>
+                </form>
+            </div>
+        </t>
+    </t>
+    </t>
+</template>
+</odoo>

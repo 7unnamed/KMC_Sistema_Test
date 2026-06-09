@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="purchase_order_form" model="ir.ui.view">
+        <field name="name">purchase.order.form</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="account_analytic_id" options="{'no_create': True}"/>
+                <field name ="tipo_compra" widget="radio" options="{'horizontal': true}"/>
+                <field name ="tipo_gasto" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="replace">
+                        <field name ="currency_id" widget="radio" options="{'horizontal': true}"/>
+                        <field name="oc_cerrada" />
+                        <field name="write_date" string="Fecha Cierre"/>
+                        <field name="entrega_en_obra" invisible="1"/>
+                        <field name="qty_to_receive" invisible="1"/>
+                        <field name="recibido_almacen" readonly="True"/>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                        <field name="payment_term_id" attrs="{'readonly': ['|', ('invoice_status','=', 'invoiced'), ('state', '=', 'done')]}" options="{'no_create': True}"/>
+                        <field name="solicitante_oc"/>
+                        <field name="rate_pe"/>
+            </xpath>
+       
+            <field name="order_line" position="attributes">
+                <attribute
+                    name="context"
+                >{'default_account_analytic_id': account_analytic_id}</attribute>
+            </field>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position="after">
+                        <field name="tipo_producto" optional="show"/> 
+            </xpath>      
+            <xpath expr="//field[@name='order_line']/tree/field[@name='account_analytic_id']" position="after">
+                        <field name="tipo_gasto" optional="hide"/>
+                        <field name="sub_partida" optional="show" required="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_subtotal']" position="after">
+                        <field name="precio_total_soles" optional="hide"/> 
+            </xpath>
+
+            
+        </field>
+    </record>
+
+        <record id="lista_cotizacion_compras" model="ir.ui.view">
+            <field name="name">Centro de Costo</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="account_analytic_id" string="Centro de Costo" optional="show" />
+                    <field name="solicitante_oc"/>
+                    <field name="oc_cerrada" invisible="1"/>
+                    <field name="write_date" string="Fecha Cierre"/>
+                    <field name="entrega_en_obra" invisible="1"/>
+                     <field name="qty_to_receive" invisible="1"/>
+                     <field name="recibido_almacen" readonly="True"/>
+                     <field name ="tipo_compra"/>
+                    <field name ="tipo_gasto" />
+                </field>
+            </field>
+        </record>
+
+        <record id="lista_pedidos_compras" model="ir.ui.view">
+            <field name="name">Centro de Costo</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="account_analytic_id" string="Centro de Costo" optional="show"/>
+                    <field name="solicitante_oc"/>
+                    <field name="oc_cerrada" />
+                    <field name="write_date" string="Fecha Cierre"/>
+                    <field name="entrega_en_obra" invisible="1"/>
+                     <field name="qty_to_receive" invisible="1"/>
+                     <field name="recibido_almacen" readonly="True"/>
+                    <field name ="tipo_compra"/>
+                    <field name ="tipo_gasto" />
+                    
+                </field>
+            </field>
+        </record>
+
+</odoo>

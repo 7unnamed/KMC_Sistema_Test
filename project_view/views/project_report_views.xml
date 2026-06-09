@@ -1,0 +1,188 @@
+<odoo>
+    <data>
+
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="proyecto_estado_action">
+            <field name="name">Reporte de estado de proyecto</field>
+            <field name="res_model">project.project.view</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_estado_proyecto_tree" model="ir.ui.view">
+            <field name="name">Reporte de estado de proyecto</field>
+            <field name="model">project.project.view</field>
+            <field name="arch" type="xml">
+            <tree string="Reporte de estado de proyecto" delete="0"  create="false" edit="false">
+                    <field name="name" string="Proyecto" class="font-weight-bold"/>
+                    <field name="partner_id" optional="show" string="Cliente"/>
+                    <field name="analytic_account_id" optional="show"/>
+                    <field name="moneda" optional="show"/>
+                    <field name="prj_presupuesto" optional="show"/>
+                    <field name="prj_margen_esperada" optional="show"/>
+                    <field name="prj_ppto_costo_base" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- FORMULARIO -->
+
+        <record id="view_estado_proyecto_form" model="ir.ui.view">
+            <field name="name">Reporte de estado de proyecto</field>
+            <field name="model">project.project.view</field>
+            <field name="arch" type="xml">
+                <form string="Reporte de estado de proyecto" create="false" edit="false">
+                <sheet string="Project">
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                          <div> <label for="prj_date_start" class="oe_inline" />
+                               <field name="prj_date_start" class="oe_inline oe_input_align"/>
+                            </div>
+                            <div> <label for="prj_date" class="oe_inline" />
+                               <field name="prj_date" class="oe_inline oe_input_align"/>
+                            </div>
+                        <div name="options_active">
+                        <group>
+                            <div> <label for="partner_id" class="oe_inline" string="Cliente:"/>
+                               <field name="partner_id" string="Customer" class="oe_inline oe_input_align" widget="res_partner_many2one"/>
+                            </div>
+                            
+                            <div><label for="analytic_account_id" class="oe_inline oe_input_align" string="Cuenta Analítica:"/> 
+                                 <field name="analytic_account_id"  />                       
+                            </div>     
+                            <div><label for="moneda" class="oe_inline oe_input_align" string="Moneda:"/> 
+                               <field name="moneda" />
+                            </div>
+                        </group>
+                        <group>
+                             <div><label for="prj_presupuesto" class="oe_inline oe_input_align" /> 
+                               <field name="prj_presupuesto" widget="monetary"/>
+                             </div>
+                            <div><label for="prj_margen_esperada" class="oe_inline oe_input_align" /> 
+                                <field name="prj_margen_esperada" widget="monetary"/>
+                             </div>
+                            <div><label for="prj_utilidad_esperada" class="oe_inline oe_input_align" /> 
+                                <field name="prj_utilidad_esperada" widget="monetary"/>
+                             </div>
+                              <div><label for="prj_costo_esperado_proyectados" class="oe_inline oe_input_align" /> 
+                                <field name="prj_costo_esperado_proyectados" widget="monetary"/>
+                             </div>
+                            <div><label for="prj_ppto_costo_base" class="oe_inline oe_input_align" /> 
+                                <field name="prj_ppto_costo_base" widget="monetary"/>
+                             </div>
+                        </group>
+                        </div>
+                    </div>
+                    <notebook>
+                         <page name="project_line0_view" string="Presupuesto">
+                            <group>
+                                <field name="ids_project_line0"  nolabel="1" position="after" mode="tree"  >
+                                    <tree editable="bottom" >
+                                        <field name = "partida" />
+                                        <field name = "partida_name" />
+                                        <field name = "presupuesto" sum = "presupuesto"/>
+                                        <field name = "presupuesto_adicional"/> 
+                                        <field name = "total_ppto" sum = "total_ppto"/>
+                                        <field name = "margen_esperado" avg = "margen_esperado"/>
+                                        <field name = "ppto_costo_base" sum = "ppto_costo_base"/>
+                                      
+                                    </tree>
+                                </field>
+                            </group>
+                         </page>
+                         <page name="project_line1_view" string="Costos">
+                            <group>
+                                <field name="ids_project_line1"  nolabel="1" position="after" mode="tree"  >
+                                    <tree editable="bottom" >
+                                        <field name = "partida" />
+                                        <field name = "partida_name" />
+                                        <field name = "costo_adicional_reproceso" sum = "costo_adicional_reproceso" invisible="1"/>
+                                        <field name = "costo_acumulado_regular" sum = "costo_acumulado_regular"/>
+                                        <field name = "costo_acumulado_adicional" sum = "costo_acumulado_adicional"/>
+                                        <field name = "costo_acumulado_reproceso" sum = "costo_acumulado_reproceso"/>
+                                        <field name = "total_costos_ejecutados" sum = "total_costos_ejecutados"/>
+                                        <field name = "costo_proyectado_ejecutado" sum = "costo_proyectado_ejecutado" invisible="1"/>
+
+                                    </tree>
+                                </field>
+                            </group>
+                         </page>
+                        <page name="project_line2_view" string="Totales">
+                            <group>
+                                <field name="ids_project_line2"  nolabel="1" position="after" mode="tree"  >
+                                    <tree editable="bottom" >
+                                        <field name = "partida" />
+                                        <field name = "partida_name" />
+                                        <field name = "utilidad_por_partida" sum = "utilidad_por_partida"/>
+                                        <field name = "margen_ejecutado" sum = "margen_ejecutado"/>
+                                        <field name = "margen_proy_ejecutado" avg = "margen_proy_ejecutado" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </group>
+                         </page>
+                    </notebook>
+                    <!--<notebook>
+                            <group name="materiales" string="Total Materiales">
+                                <field name="x_ids_materiales" nolabel="1" position="after" mode="tree" widget="section_and_note_one2many">
+                                    <tree editable="bottom">
+                                        <field name="date"/>
+                                        <field name="reference"/>
+                                        <field name="picking_type_id" invisible="1"/>
+                                        <field name="product_id"/>
+                                        <field name="product_uom_category_id"  invisible="1"/>
+                                        <field name="location_id" />
+                                        <field name="location_dest_id"/>
+                                        <field name="product_uom_qty" sum="product_uom_qty"/>
+                                        <field name="product_uom" options="{'no_open': True, 'no_create': True}" string="Unit of Measure" groups="uom.group_uom"/>
+                                        <field name="company_id" groups="base.group_multi_company"/>
+                                        <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state not in ('done', 'cancel')"/>
+                                
+                                    </tree>
+                                </field>                   
+                            </group>
+                    </notebook>
+                     Totales 
+                     <group class="oe_subtotal_footer oe_right">
+                             <field name="total_costos_ejecutados" />
+                     </group>-->
+                </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_proyecto" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">project.project.view</field>
+            <field name="arch" type="xml">
+                <search string="Buscar proyecto">
+                    <field name="name" string="Proyecto"/>
+                    <field name="partner_id" string="Cliente"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                    <filter name="partner_id" string="Cliente" context="{'group_by':'partner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- PIVOT -->
+ 
+
+
+        <!-- GRAPHICS -->
+
+                <!-- MENU -->
+        <menuitem id="menu_project_estado1"
+                  name="Reporte de estado de proyecto"
+                  action="proyecto_estado_action"
+                  parent="project.menu_main_pm"
+                  sequence="1"/>
+
+
+    </data>
+</odoo>

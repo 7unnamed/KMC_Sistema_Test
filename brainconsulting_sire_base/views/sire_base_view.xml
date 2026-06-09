@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+
+		<record id="sire_base_view_form" model="ir.ui.view">
+			<field name="name">sire.base.form</field>
+            <field name="model">sire.base</field>
+            <field name="arch" type="xml">
+            	
+                <form>
+
+                    <header>
+
+                        <button name="action_token" 
+                            string="Generar Token"
+                            type="object"
+                            states='draft'
+                            icon="fa-arrow-right"
+                            />
+                        
+                        <button name="action_ticket" 
+                            string="Generar Ticket"
+                            type="object"
+                            states='token'
+                            icon="fa-arrow-right"
+                            />
+
+                        <button name="action_consultar_archivos" 
+                            string="Consultar Archivos"
+                            type="object"
+                            states='ticket'
+                            icon="fa-arrow-right"
+                            />
+
+
+                        <button name="action_open_sire_sunat"
+                            string="Generar Propuesta"
+                            states='name_archivos'
+                            type="object"
+                            icon="fa-arrow-right"
+                            />
+
+
+                        <button name="action_open"
+                            string="Generar Reemplazo"
+                            states='propuesta_generada,reemplazo_generado'
+                            type="object"
+                            icon="fa-file-text-o"
+                            />
+                        
+
+                        <button name="generate_comparation"
+                            string="Generar Comparación"
+                            states='reemplazo_generado'
+                            type="object"
+                            icon="fa-check-square-o"
+                            />
+
+
+                        <button name="action_print" 
+                            string="Descargar txt Propuesta"
+                            type="object"
+                            states='propuesta_generada,reemplazo_generado,send'
+                            icon="fa-print"
+                            />
+
+                        <button name="action_print_zip_reemplazo" 
+                            string="Generar ZIP Reemplazo"
+                            type="object"
+                            states='reemplazo_generado,send'
+                            icon="fa-arrow-circle-o-down"
+                            />
+
+                        <button name="action_draft"
+                            string="Borrador"
+                            states='propuesta_generada,reemplazo_generado'
+                            type="object"
+                            />
+
+
+                        <button name="action_send"
+                            string="Declarar Libro"
+                            confirm="Una vez confirmado no volvera a generar y/o editar el SIRE"
+                            states='reemplazo_generado'
+                            type="object"
+                            />
+
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,token,ticket,name_archivos,propuesta_generada,reemplazo_generado,send"/>
+
+                    </header>
+
+                    <group>
+
+                        <group name="grupo_base" string="Periodo Fiscal">
+
+                            <label for="fiscal_year"/>
+                            <div>
+                    		    <field name="fiscal_year" placeholder="Año" class="oe_inline"/>
+                        		<field name="fiscal_month" placeholder="Mes" class="oe_inline"/>
+                            </div>
+                            <field name="company_id" options="{'no_create': True, 'no_create_edit':True}" groups="base.group_multi_company"/>
+
+                        </group>
+
+                    </group>
+
+                </form>
+
+            </field>
+		</record>
+
+
+		<record id="sire_base_view_tree" model="ir.ui.view">
+			<field name="name">sire.base.tree</field>
+            <field name="model">sire.base</field>
+            <field name="arch" type="xml">
+            	<tree>
+                    <field name="fiscal_year"/>
+                    <field name="fiscal_month"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+		</record>
+
+
+        <record id="action_sire_base" model="ir.actions.act_window">
+            <field name="name">sire.base</field>
+   		    <field name="res_model">sire.base</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        
+        <menuitem id="menu_sire_root" name="SIRE-SUNAT" web_icon="brainconsulting_sire_base,static/description/SUNAT.png"/>
+
+        <menuitem id="menu_registro" name="SIRE-SUNAT" parent="menu_sire_root"/>
+
+            <!--################################################################-->
+	</data>
+</odoo>

@@ -1,0 +1,20 @@
+{
+    'name': 'Brain Consulting Financiamiento',
+    'version': '14.0',
+    'author': 'Mayra Mendoza - mayrasthepany@gmail.com' ,
+    'summary': 'Gestión de financiamientos bancarios en compras',
+    'depends': ['account', 'purchase', 'product','l10n_pe_edi_catalog_new'],
+    'data': [
+        'data/products_data.xml',
+        'views/product_template_views.xml',
+        'data/data.xml',
+        'views/financing_document.xml',
+        'security/ir.model.access.csv',
+        'data/secuencia.xml',
+        'views/account_move_views.xml',
+        'data/cron.xml',
+        'views/res_config_settings.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

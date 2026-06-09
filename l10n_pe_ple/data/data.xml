@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <function name="action_create_ple_config" model="report.ple.1.1"/>
+    <function name="action_create_ple_config" model="report.ple.1.2"/>
+
+    <data noupdate="1">
+
+        <record id="ple_1_1_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE 1.1</field>
+            <field name="code">report.ple.1.1</field>
+            <field name="prefix">PLE 1.1 - </field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="ple_1_2_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE 1.2</field>
+            <field name="code">report.ple.1.2</field>
+            <field name="prefix">PLE 1.2 - </field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="ple_5_1_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE 5.1</field>
+            <field name="code">report.ple.5.1</field>
+            <field name="prefix">PLE 5.1 - </field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="ple_8_1_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE 8.1</field>
+            <field name="code">report.ple.8.1</field>
+            <field name="prefix">PLE 8.1 - </field>
+            <field name="padding">5</field>
+        </record>
+
+       <record id="ple_8_2_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE 8.2</field>
+            <field name="code">report.ple.8.2</field>
+            <field name="prefix">PLE 8.2 - </field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="ple_13_1_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE 13.1</field>
+            <field name="code">report.ple.13.1</field>
+            <field name="prefix">PLE 13.1 - </field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="ple_14_1_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE 14.1</field>
+            <field name="code">report.ple.14.1</field>
+            <field name="prefix">PLE 14.1 - </field>
+            <field name="padding">5</field>
+        </record>
+
+        <record id="ple_balance_sequence" model="ir.sequence">
+            <field name="name">Secuencia PLE Balance</field>
+            <field name="code">report.ple.balance</field>
+            <field name="prefix">BALANCE - </field>
+            <field name="padding">5</field>
+        </record>
+
+    </data>
+
+</odoo>

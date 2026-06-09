@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <template id="cts_template_inherit_mosel_custom" inherit_id="hr_payroll_community.cts_template">
+        <xpath expr="//div[hasclass('page')]" position="attributes">
+            <attribute name="style">font-size: 14px;</attribute>
+        </xpath>
+        <xpath expr="//span[@id='titulo']" position="attributes">
+            <attribute name="style">font-size: 20px;</attribute>
+        </xpath>
+        <xpath expr="//span[@id='subtitulo']" position="attributes">
+            <attribute name="style">font-size: 17px;</attribute>
+        </xpath>
+        <xpath expr="//div[@id='div_titulo']" position="attributes">
+            <attribute name="style">margin-top: -50px;</attribute>
+        </xpath>
+    </template>
+
+</odoo>

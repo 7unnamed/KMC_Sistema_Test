@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="otro_descuento_open_action" model="ir.actions.act_window">
+        <field name="name">Otros descuentos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">otro.descuento</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="tipo_adelanto_open_action" model="ir.actions.act_window">
+        <field name="name">Tipo adelanto</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">tipo.adelanto</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="salary_advance_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Asistente de Adelanto de Salario</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="liquidacion_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Liquidación beneficios sociales</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">liquidacion.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="certificado_trabajo_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Certificado de Trabajo</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">certificado.trabajo</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="utilidad_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Liquidación utilidades (PDF)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">utilidad.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="utilidad_excel_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Liquidación utilidades (Excel)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">utilidad.excel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="cuadro_utilidad_open_action" model="ir.actions.act_window">
+        <field name="name">Cuadro de utilidades</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">utilidad.cuadro</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="feriado_open_action" model="ir.actions.act_window">
+        <field name="name">Feriados</field>
+        <field name="res_model">feriado</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_groupby_date': 1}</field>
+    </record>
+
+    <record id="descanso_feriado_trabajado_open_action" model="ir.actions.act_window">
+        <field name="name">Descansos y feriados trabajados</field>
+        <field name="res_model">descanso.feriado.trabajado</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="afp_open_action" model="ir.actions.act_window">
+        <field name="name">AFP</field>
+        <field name="res_model">afp</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="comision_prima_afp_open_action" model="ir.actions.act_window">
+        <field name="name">Comisiones y Prima AFP</field>
+        <field name="res_model">comision.prima.afp</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="gasto_personal_area_open_action" model="ir.actions.act_window">
+        <field name="name">Gasto de personal por área</field>
+        <field name="res_model">wizard.gasto.personal.area</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_hr_loans_and_advances"
+              name="Compensaciones y Beneficios"
+              groups="hr_payroll_community.group_hr_payroll_community_user"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"
+              sequence="20"/>
+
+    <menuitem id="menu_base_hr_loan_request"
+              name="Préstamos"
+              parent = "menu_hr_loans_and_advances"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_loan_request"
+              name="Registro de Préstamos"
+              parent="menu_base_hr_loan_request"
+              action="action_hr_loan_request"/>
+
+    <menuitem id="parent_menu_salary_advance"
+              name="Adelantos"
+              parent="menu_hr_loans_and_advances"
+              sequence="2"/>
+
+    <menuitem id="menu_salary_advance_wizard"
+              action="salary_advance_wizard_open_action"
+              parent="parent_menu_salary_advance"
+              name="Generar Adelantos de Salario"
+              sequence="22" />
+
+    <menuitem id="dias_extra_trabajado_menuitem"
+              name="Días extra trabajados"
+              parent="menu_hr_loans_and_advances"
+              sequence="3"/>
+
+    <menuitem id="descanso_feriado_trabajado_menuitem"
+              name="Descansos y feriados trabajados"
+              parent="dias_extra_trabajado_menuitem"
+              action="descanso_feriado_trabajado_open_action"
+              sequence="1"/>
+
+    <menuitem id="otro_descuento_menuitem"
+              name="Otros descuentos"
+              action="otro_descuento_open_action"
+              parent="hr_payroll_community.menu_hr_payroll_community_configuration"
+              sequence="105"/>
+
+    <menuitem id="tipo_adelanto_menuitem"
+              name="Tipo adelanto"
+              parent="hr_payroll_community.menu_hr_payroll_community_configuration"
+              action="tipo_adelanto_open_action"
+              sequence="280"/>
+
+    <menuitem id="liquidaciones_menuitem"
+              name="Liquidaciones"
+              parent="hr.menu_hr_root"
+              sequence="97"/>
+
+    <menuitem id="beneficios_sociales_wizard_menuitem"
+              name="Beneficios sociales"
+              parent="liquidaciones_menuitem"
+              action="liquidacion_wizard_open_action"
+              sequence="1"/>
+
+    <menuitem id="utilidades_wizard_menuitem"
+              name="Utilidades (PDF)"
+              parent="liquidaciones_menuitem"
+              action="utilidad_wizard_open_action"
+              sequence="2"/>
+
+    <menuitem id="utilidades_excel_wizard_menuitem"
+              name="Utilidades (Excel)"
+              parent="liquidaciones_menuitem"
+              action="utilidad_excel_wizard_open_action"
+              sequence="3"/>
+
+    <menuitem id="cuadro_utilidades_menuitem"
+              name="Cuadro de utilidades"
+              parent="liquidaciones_menuitem"
+              action="cuadro_utilidad_open_action"
+              sequence="4"/>
+
+    <menuitem id="certificado_trabajo"
+              name="Certificado de Trabajo"
+              parent="liquidaciones_menuitem"
+              action="certificado_trabajo_wizard_open_action"
+              sequence="8"/>
+
+    <menuitem id="feriado_menuitem"
+              name="Feriados"
+              action="feriado_open_action"
+              parent="menu_hr_payroll_community_configuration"/>
+
+    <menuitem id="afp_menuitem"
+              name="AFP"
+              action="afp_open_action"
+              parent="menu_hr_payroll_community_configuration"
+              sequence="305"/>
+
+    <menuitem id="comision_prima_afp_menuitem"
+              name="Comisiones y Prima AFP"
+              action="comision_prima_afp_open_action"
+              parent="menu_hr_payroll_community_configuration"
+              sequence="310"/>
+
+    <menuitem id="informe_menuitem"
+              name="Informes"
+              parent="menu_hr_payroll_community_root"
+              sequence="99"
+              groups="hr_payroll_community.group_hr_payroll_community_manager"/>
+
+    <menuitem id="gasto_personal_area_menuitem"
+              name="Gasto de personal por área"
+              parent="informe_menuitem"
+              action="gasto_personal_area_open_action"
+              sequence="1"/>
+
+</odoo>

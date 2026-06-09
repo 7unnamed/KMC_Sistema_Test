@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="detalle_pedidos_open_action" model="ir.actions.act_window">
+        <field name="name">Detalles de pedidos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="detalle_pedidos_kmc_tree_view"/>
+        <field name="domain">[('state', 'in', ('sale', 'done'))]</field>
+    </record>
+
+    <record id="riqra_sale_order_open_action" model="ir.actions.act_window">
+        <field name="name">Pedidos Riqra</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">riqra.sale.order</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="cuota_venta_mensual_open_action" model="ir.actions.act_window">
+        <field name="name">Cuotas de venta mensual</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cuota.venta.mensual</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="cargar_orden_open_action" model="ir.actions.act_window">
+        <field name="name">Cargar orden (excel)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.cargar.orden</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="riqra_sale_order_server_action" model="ir.actions.server">
+        <field name="name">Riqra: Traer ordenes de venta</field>
+        <field name="model_id" ref="kmc_custom.model_riqra_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">action = model.traer_riqra_sale_order()</field>
+    </record>
+
+    <record id="riqra_convertir_orden_server_action" model="ir.actions.server">
+        <field name="name">Riqra: Convertir a venta</field>
+        <field name="model_id" ref="kmc_custom.model_riqra_sale_order"/>
+        <field name="binding_model_id" ref="kmc_custom.model_riqra_sale_order"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.convertir_orden_venta()</field>
+    </record>
+
+    <record id="match_producto_riqra_server_action" model="ir.actions.server">
+        <field name="name">Riqra: Match productos Riqra</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="state">code</field>
+        <field name="code">model.match_producto_riqra()</field>
+    </record>
+
+    <record id="cumplimiento_cuotas_open_action" model="ir.actions.act_window">
+        <field name="name">Cumplimiento de cuotas de venta</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.cumplimiento.cuota</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="comparativo_historico_open_action" model="ir.actions.act_window">
+        <field name="name">Comparativo histórico</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.comparativo.historico</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="comparativo_venta_open_action" model="ir.actions.act_window">
+        <field name="name">Comparativo de venta</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.comparativo.venta</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="top_cliente_open_action" model="ir.actions.act_window">
+        <field name="name">TOP Clientes</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.top.cliente</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="cuota_venta_mensual_menuitem"
+              name="Cuotas de venta mensual"
+              parent="sale.menu_sale_config"
+              action="cuota_venta_mensual_open_action"
+              sequence="1"/>
+
+    <menuitem id="orden_riqra_menuitem"
+              name="Pedidos Riqra"
+              parent="sale.sale_order_menu"
+              action="riqra_sale_order_open_action"
+              sequence="2"/>
+
+    <menuitem id="cargar_orden_menuitem"
+              name="Cargar orden (excel)"
+              parent="sale.sale_order_menu"
+              action="cargar_orden_open_action"
+              sequence="10"/>
+
+    <menuitem id="cargar_orden_riqra_menuitem"
+              name="Cargar ordenes Riqra"
+              parent="sale.sale_order_menu"
+              action="riqra_sale_order_server_action"
+              sequence="11"/>
+
+    <menuitem id="kmc_custom_analisis_facturas_menuitem"
+              name="Análisis de facturas"
+              parent="sale.menu_sale_report"
+              action="account.action_account_invoice_report_all"
+              sequence="2"/>
+
+    <menuitem id="cumplimiento_cuotas_menuitem"
+              name="Cumplimiento de cuotas"
+              parent="sale.menu_sale_report"
+              action="cumplimiento_cuotas_open_action"
+              sequence="10"/>
+
+    <menuitem id="detalle_pedidos_menuitem"
+              name="Detalles de pedidos"
+              parent="sale.menu_sale_report"
+              action="detalle_pedidos_open_action"
+              sequence="11"/>
+
+    <menuitem id="sale_linea_credito_menuitem"
+              name="Líneas de Crédito"
+              parent="sale.menu_sale_report"
+              action="linea_credito_server_action"
+              sequence="12"/>
+
+    <menuitem id="comparativo_venta_menuitem"
+              name="Comparativo de ventas"
+              parent="sale.menu_sale_report"
+              action="comparativo_venta_open_action"
+              sequence="13"/>
+
+    <menuitem id="comparativo_historico_menuitem"
+              name="Comparativo histórico"
+              parent="sale.menu_sale_report"
+              action="comparativo_historico_open_action"
+              sequence="13"/>
+
+    <menuitem id="top_cliente_menuitem"
+              name="TOP Clientes"
+              parent="sale.menu_sale_report"
+              action="top_cliente_open_action"
+              sequence="14"/>
+
+    <menuitem id="kmc_menu_valuation"
+              name="Informe de inventario"
+              parent="sale.menu_sale_report"
+              sequence="15"
+              action="stock.action_view_quants"/>
+
+    <menuitem id="kmc_tiempo_despacho_menuitem"
+              name="Tiempos de despacho"
+              action="tiempo_despacho_open_action"
+              parent="sale.menu_sale_report"
+              sequence="16"/>
+
+    <menuitem id="kmc_efectividad_despacho_menuitem"
+              name="Efectividad de despacho"
+              action="efectividad_despacho_open_action"
+              parent="sale.menu_sale_report"
+              sequence="165"/>
+
+    <menuitem id="kmc_quiebre_stock_pedido_menuitem"
+              name="Quiebre de stock x pedidos"
+              action="filtro_quiebre_stock_pedido_wizard_open_action"
+              parent="sale.menu_sale_report"
+              sequence="176"/>
+
+    <menuitem id="kmc_mercaderia_retornada_menuitem"
+              name="Mercadería retornada"
+              action="filtro_mercaderia_retornada_wizard_open_action"
+              parent="sale.menu_sale_report"
+              sequence="180"/>
+
+    <menuitem id="kmc_venta_cero_menuitem"
+              name="Venta cero"
+              action="filtro_venta_cero_wizard_open_action"
+              parent="sale.menu_sale_report"
+              sequence="185"/>
+
+    <menuitem id="match_producto_riqra_menuitem"
+              name="Match productos Riqra"
+              action="match_producto_riqra_server_action"
+              parent="stock.menu_stock_inventory_control"
+              sequence="120"/>
+
+</odoo>

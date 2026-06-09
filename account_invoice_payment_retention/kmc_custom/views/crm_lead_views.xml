@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="crm_crm_case_tree_view_oppor_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">crm.crm.case.tree.view.oppor.inherit.kmc.custom</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="avance"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

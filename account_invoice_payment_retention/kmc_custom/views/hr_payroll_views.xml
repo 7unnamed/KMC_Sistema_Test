@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="categoria_escala_salarial_open_action" model="ir.actions.act_window">
+        <field name="name">Categoría de escala salarial</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">categoria.escala.salarial</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="escala_variable_open_action" model="ir.actions.act_window">
+        <field name="name">Escalas variables</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">escala.variable</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="carga_masiva_hora_extra_open_action" model="ir.actions.act_window">
+        <field name="name">Carga masiva de horas extras</field>
+        <field name="res_model">wizard.carga.masiva.hora.extra</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="categoria_escala_salarial_menuitem"
+              name="Categoría de escala salarial"
+              action="categoria_escala_salarial_open_action"
+              parent="hr_payroll_community.menu_hr_payroll_community_configuration"
+              sequence="100"/>
+
+    <menuitem id="escala_variable_menuitem"
+              name="Escalas variables"
+              action="escala_variable_open_action"
+              parent="hr_payroll_community.menu_hr_payroll_community_configuration"
+              sequence="101"/>
+
+    <menuitem id="carga_masiva_hora_extra_menuitem"
+              name="Carga masiva KMC (Excel)"
+              action="carga_masiva_hora_extra_open_action"
+              parent="hr_payroll_community.overtime_submenu"
+              groups="hr_holidays.group_hr_holidays_user"
+              sequence="25"/>
+
+</odoo>

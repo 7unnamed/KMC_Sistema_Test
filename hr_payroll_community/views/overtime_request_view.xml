@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_overtime_type_action" model="ir.actions.act_window">
+        <field name="name">Tipo HE</field>
+        <field name="res_model">overtime.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Click to create new Approval Type.
+            </p>
+        </field>
+    </record>
+
+    <record id="carga_masiva_hhee_open_action" model="ir.actions.act_window">
+        <field name="name">Carga masiva de horas extras</field>
+        <field name="res_model">wizard.hhee</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="hr_overtime_form_view" model="ir.ui.view">
+        <field name="name">Tiempo en Lugar</field>
+        <field name="model">hr.overtime</field>
+        <field name="arch" type="xml">
+            <form string="Lista Horas Extras">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="f_approve,approved,done"/>
+                    <button name="submit_to_f" string="Enviar Contabilidad"
+                            type="object" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="approve" string="Aprobado" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'f_approve')]}"
+                            groups="hr_holidays.group_hr_holidays_user"/>
+                    <button name="reject" string="Rechazado" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': ['|',('state', 'not in', ['f_approve']),('current_user_boolean', '=', True)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" required="0"
+                                   placeholder="Referencia ...."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name='employee_id'
+                                   options="{'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name='department_id'/>
+                            <field name='job_id'/>
+                            <field name='manager_id'/>
+                            <field name="duration_type" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="current_user_boolean"
+                                   invisible="1"/>
+                        </group>
+                        <group>
+                            <field name='current_user' invisible="1"/>
+                            <field name="contract_id"/>
+                            <field name="account_analytic_id"/>
+                            <field name='attchd_copy'
+                                   filename="attchd_copy_name"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name='type'  attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="cash_hrs_amount" force_save="1" attrs="{'invisible': ['|','|',('state', '=', 'draft'),('type','!=', 'cash'),('duration_type','!=','hours')]}"/>
+                            <field name="cash_day_amount" force_save="1" attrs="{'invisible': ['|','|',('state', '=', 'draft'),('type','!=', 'cash'),('duration_type','!=','days')]}"/>
+                            <field name="attchd_copy_name" invisible="1"/>
+                            <field name="leave_id"
+                                   attrs="{'invisible': [('leave_id', '=', False)],'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="horas_extras_bonifacion" groups="hr.group_hr_manager"/>
+                            <field name="date_from" required="1"
+                                   class="oe_inline"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="date_to" required="1"
+                                   class="oe_inline"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+
+                            <field name="sexagesimal_extra"/>
+                            <field name="centesimal_extra"/>
+                            <field name="payslip_paid"  readonly="1" attrs="{'invisible': [('type','!=', 'cash')]}" widget="toggle_button" groups="hr.group_hr_manager"/>
+
+                            <field name="days_no" readonly="1"
+                                   invisible="1"/>
+
+                            <field name="horas_al_100" />
+                            <field name="tasa_hora" readonly="1"/>
+                            <field name="tasa_25" readonly="1"/>
+                            <field name="tasa_35"  readonly="1"/>
+                            <field name="tasa_100" readonly="1"/>
+
+                            <field name="hrs_25" />
+                            <field name="hrs_35" />
+                            <field name="hrs_100"/>
+
+
+                            <separator string="Horas Extras / Bonificaciones Extras"/>
+                            <field name="importe_he"  readonly="1"/>
+                            <field name="importe_bonifaciones"  readonly="1" attrs="{'invisible': [('horas_extras_bonifacion', '=', False)]}"/>
+
+                        </group>
+                        <group attrs="{'invisible': [('horas_extras_bonifacion', '=', False)]}">
+                                <separator string="Bonificaciones Extras"/>
+
+                                <field name="bonifacion_extra_1"/>
+                                <field name="bonifacion_extra_2"/>
+                                <field name="bonifacion_extra_3"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción de Trabajo" name="work_description">
+                            <field name="desc"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </page>
+                        <page string="Attendance">
+                            <field name="attendance_ids" readonly="1"/>
+                        </page>
+                        <page string="Programación">
+                            <field name="work_schedule" readonly="1"/>
+                        </page>
+                        <page string="Global">
+                            <field name="global_leaves"/>
+                        </page>
+                    </notebook>
+
+<!--                        <group string="Refuse Reason"-->
+<!--                               attrs="{'invisible': [('cancel_reason', '=', False)]}">-->
+<!--                            <field name="cancel_reason" readonly="1"/>-->
+<!--                        </group>-->
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"
+                           widget="mail_followers"
+                           groups="base.group_user"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="hr_overtime_tree_view" model="ir.ui.view">
+        <field name="name">Horas Extras</field>
+        <field name="model">hr.overtime</field>
+        <field name="arch" type="xml">
+            <tree string="Solicitud Horas Extras">
+                <field name="employee_id"/>
+                <field name="account_analytic_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="sexagesimal_extra"/>
+                <field name="centesimal_extra"/>
+                <field name ='sueldo_basico'/>
+                <field name="tasa_hora" readonly="1"/>
+                <field name="tasa_25" sum="Tasa 25%" readonly="1"/>
+                <field name="tasa_35" sum="Tasa 25%" readonly="1"/>
+                <field name="tasa_100" sum="Tasa 25%" readonly="1"/>
+                <field name="hrs_25" sum="hrs_25"/>
+                <field name="hrs_35" sum="hrs_35"/>
+                <field name="hrs_100" sum="hrs_100"/>
+                <field name="importe_he" sum="Importe H.E." readonly="1"/>
+                <field name="state"/>
+                <field name="type" invisible="1"/>
+                <field name="payslip_paid" groups="hr.group_hr_manager" readonly="1" attrs="{'invisible': [('type','!=', 'cash')]}" widget="toggle_button"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <!-- overtime -->
+    <record id="hr_overtime_action" model="ir.actions.act_window">
+        <field name="name">Lista Horas Extras</field>
+        <field name="res_model">hr.overtime</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+            Haga clic para crear una nueva solicitud de horas extra de aprobación previa.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- MenuItems -->
+    <menuitem id="overtime_submenu"
+              name="Horas Extras"
+              groups="hr_payroll_community.group_hr_payroll_community_user"
+              parent="hr_payroll_community.menu_hr_payroll_community_root"/>
+
+    <menuitem id="overtime"
+              name="Solicitud Horas Extras"
+              parent="overtime_submenu"
+              action="hr_overtime_action"
+              sequence="5"
+              groups="base.group_user"/>
+
+    <menuitem id="overtime_type_submenu"
+              name="Tipo HE"
+              parent="overtime_submenu"
+              groups="hr_holidays.group_hr_holidays_user"
+              sequence="10"
+              action="hr_overtime_type_action"/>
+
+    <menuitem id="carga_masiva_hhee"
+              name="Carga masiva (Excel)"
+              action="carga_masiva_hhee_open_action"
+              parent="hr_payroll_community.overtime_submenu"
+              groups="hr_holidays.group_hr_holidays_user"
+              sequence="15"/>
+
+    <record id="enviar_contabilidad_action" model="ir.actions.server">
+        <field name="name">Enviar contabilidad</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.submit_to_f()</field>
+    </record>
+
+    <record id="enviar_contabilidad_action" model="ir.actions.server">
+        <field name="name">Enviar contabilidad</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.submit_to_f()</field>
+    </record>
+
+    <record id="aprobar_action" model="ir.actions.server">
+        <field name="name">Aprobar</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.approve()</field>
+    </record>
+
+    <record id="rechazar_action" model="ir.actions.server">
+        <field name="name">Rechazar</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.reject()</field>
+    </record>
+
+    <record id="overtime_volver_borrador_server_action" model="ir.actions.server">
+        <field name="name">Volver a borrador</field>
+        <field name="model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_model_id" ref="hr_payroll_community.model_hr_overtime"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">records.volver_borrador()</field>
+    </record>
+
+</odoo>

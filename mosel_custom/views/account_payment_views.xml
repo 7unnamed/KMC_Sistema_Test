@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="account_view_account_payment_form_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">account.view.account.payment.form.inherit.mosel.custom</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="button_open_distribuciones" type="object" class="oe_stat_button" icon="fa-money" attrs="{'invisible': [('distribucion_move_count', '=', 0)]}">
+                    <field name="distribucion_move_count"/>
+                    <span attrs="{'invisible': [('distribucion_move_count','&gt;', 1)]}">Distribución</span>
+                    <span attrs="{'invisible': [('distribucion_move_count','&lt;=', 1)]}">Distribuciones</span>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='group1']" position="inside">
+                <field name="amount_utilizado" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_view_account_payment_tree_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">account.view.account.payment.tree.inherit.mosel.custom</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <field name="currency_id" position="after">
+                <field name="retencion_serie" invisible="context.get('default_payment_type', False) not in ['inbound', 'outbound']"/>
+                <field name="retencion_correlativo" invisible="context.get('default_payment_type', False) not in ['inbound', 'outbound']"/>
+                <field name="retencion_fecha" invisible="context.get('default_payment_type', False) not in ['inbound', 'outbound']"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

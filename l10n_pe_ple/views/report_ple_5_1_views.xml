@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="report_ple_5_1_tree_view" model="ir.ui.view">
+        <field name="name">report.ple.5.1.tree.view</field>
+        <field name="model">report.ple.5.1</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+<!--                <field name="company_id"/>-->
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="currency_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_report_ple_5_1_form_view" model="ir.ui.view">
+        <field name="name">report.ple.5.1.form.view</field>
+        <field name="model">report.ple.5.1</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="generar" string="Generar" type="object" class="oe_highlight"/>
+                    <button name="descargar_excel" string="Descargar Excel" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" force_save="1" attrs="{'invisible': [('name', '=', '/')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" required="1" invisible="1"/>
+                            <field name="date_from" required="1"/>
+                            <field name="date_to"/>
+                            <field name="currency_id" required="1" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                    </group>
+                    <separator string="Detalle"/>
+                    <field name="line_ids" readonly="1" force_save="1">
+                        <tree>
+                            <field name="correlativo"/>
+                            <field name="fecha"/>
+                            <field name="name"/>
+                            <field name="codigo_libro"/>
+                            <field name="num_correlativo"/>
+                            <field name="num_documento"/>
+                            <field name="account_id" options="{'no_open': True}"/>
+                            <field name="currency_id" options="{'no_open': True}"/>
+                            <field name="debe"/>
+                            <field name="haber"/>
+                            <field name="sequence" invisible="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

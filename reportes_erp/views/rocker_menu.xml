@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_rocker_report" model="ir.actions.act_window">
+        <field name="name">Reportes</field>
+        <field name="res_model">rocker.report</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_type_group': 1}</field>
+    </record>
+
+
+    <record id="action_rocker_archive" model="ir.actions.act_window">
+        <field name="name">Almacenados</field>
+        <field name="res_model">rocker.archive</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <record id="action_rocker_database" model="ir.actions.act_window">
+        <field name="name">Instancia</field>
+        <field name="res_model">rocker.database</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="rocker_executor_act" model="ir.actions.act_window">
+        <field name="name">Programador</field>
+        <field name="res_model">ir.cron</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="reportes_erp.rocker_cron_report_executor"/>
+        <field name="view_id" ref="rocker_executor_view_form"/>
+    </record>
+
+
+    <menuitem id="rocker_menu"
+              name="Reportes"
+              web_icon="reportes_erp,static/description/logo.png"
+              groups="reportes_erp.rocker_group_user"/>
+
+    <menuitem id="menu_rocker_report"
+              name="General"
+              action="action_rocker_report"
+              parent="rocker_menu"
+              sequence="10"/>
+    <menuitem id="menu_rocker_archive"
+              name="Almacenados"
+              action="action_rocker_archive"
+              parent="rocker_menu"
+              sequence="20"/>
+    <menuitem id="menu_rocker_database"
+              name="Instancia"
+              action="action_rocker_database"
+              parent="rocker_menu"
+              sequence="30"
+              groups="reportes_erp.rocker_group_manager"/>
+    <menuitem id="menu_rocker_executor"
+              name="Programador"
+              action="rocker_executor_act"
+              parent="rocker_menu"
+              sequence="40"
+              groups="reportes_erp.rocker_group_manager"/>
+</odoo>

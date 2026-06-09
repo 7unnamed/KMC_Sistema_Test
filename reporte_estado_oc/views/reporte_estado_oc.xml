@@ -1,0 +1,99 @@
+<odoo>
+    <data>
+
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="reporte_estado_oc_action">
+            <field name="name">Reporte Estado OC</field>
+            <field name="res_model">reporte.estado.oc</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_estado_estado_oc_tree" model="ir.ui.view">
+            <field name="name">Reporte Estado OC</field>
+            <field name="model">reporte.estado.oc</field>
+            <field name="arch" type="xml">
+            <tree string="Reporte Estado OC" delete="0"  create="false" edit="false">
+                    <field name="fecha_oc" />
+                    <field name="nro_oc" />
+                    <field name="tipo_oc" />
+                    <field name="nombre_proveedor" />
+                    <field name="centro_de_costo" />
+                    <field name="moneda" />
+                    <field name="total_oc" />
+                    <field name="total_pagos" />
+                    <field name="detraccion" />
+                    <field name="porcentaje_pagado" />
+                    <field name="saldo" />
+                    <field name="usuario_solicitante" />
+                    
+
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_estado_oc" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">reporte.estado.oc</field>
+            <field name="arch" type="xml">
+                <search string="Buscar OC">
+                    <field name="nro_oc" />
+                    <field name="fecha_oc"/>
+                    <field name="nombre_proveedor"/>
+                     <filter name="filter_date" date="fecha_oc"/>
+
+                    <separator/>
+                <group expand="0" string="Group By...">
+                    <filter name="fecha" string="Fecha" context="{'group_by':'fecha_oc'}"/>
+                    <filter name="proveedor" string="Proveedor" context="{'group_by':'nombre_proveedor'}"/>
+                </group>
+                </search>
+            </field>
+        </record>
+
+
+
+        <!-- ACCION ORDENES EXCLUIDOS-->
+
+        <record model="ir.actions.act_window" id="list_excluded_action">
+            <field name="name">Lista OC Excluidas</field>
+            <field name="res_model">reporte.excluded.oc</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA ORDENES EXCLUIDOS-->
+        <record id="view_list_excluded_tree" model="ir.ui.view">
+            <field name="name">Lista de OC Excluidos</field>
+            <field name="model">reporte.excluded.oc</field>
+            <field name="arch" type="xml">
+            <tree string="Lista de OC Excluidos" delete="0"  create="1" edit="false">
+                    <field name="nro_oc" />
+                </tree>
+            </field>
+        </record>
+
+        <menuitem id="reporte_estado_oc"
+                  name="Reporte Estado OC"
+                  action="reporte_estado_oc_action"
+                  parent="reporte_partidas.menu_reportes_mosel"
+                  sequence="5"/>
+
+        <menuitem id="consumo_material_menuitem"
+                  name="Consumo de materiales"
+                  action="mosel_custom.consumo_materiales_open_action"
+                  groups="mosel_custom.consumo_materiales_compras_group"
+                  parent="reporte_partidas.menu_reportes_mosel"
+                  sequence="10"/>
+
+        <menuitem id="list_oc_exlcuided_menuitem"
+                  name="Oc excluidos"
+                  action="list_excluded_action"
+                  parent="reporte_partidas.menu_reportes_mosel"
+                  sequence="11"/>
+
+    </data>
+</odoo>

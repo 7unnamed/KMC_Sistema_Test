@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="venta_por_cobrar_server_action" model="ir.actions.server">
+        <field name="name">Venta por cobrar</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+<!--        <field name="binding_view_types">form,list</field>-->
+        <field name="state">code</field>
+        <field name="code">action = model.reporte_venta_por_cobrar()</field>
+    </record>
+
+    <record id="cuenta_por_pagar_server_action" model="ir.actions.server">
+        <field name="name">Cuenta por pagar</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+<!--        <field name="binding_view_types">form,list</field>-->
+        <field name="state">code</field>
+        <field name="code">action = model.reporte_cuenta_por_pagar()</field>
+    </record>
+
+    <menuitem id="venta_por_cobrar_menuitem"
+              action="venta_por_cobrar_server_action"
+              name="Venta por cobrar"
+              sequence="25"
+              parent="account.account_reports_management_menu"/>
+
+    <menuitem id="cuenta_por_pagar_menuitem"
+              action="cuenta_por_pagar_server_action"
+              name="Cuenta por pagar"
+              sequence="30"
+              parent="account.account_reports_management_menu"/>
+
+</odoo>

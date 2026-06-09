@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_invoice_tree_custom" model="ir.ui.view">
+        <field name="name">account.move.tree.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total_signed']" position="after">
+                <field name="percent_paid"/>
+                <field name="currency_amounts"/>
+            </xpath>
+
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="state_display" string="Estado" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'posted'"/>
+            </xpath>
+
+            <xpath expr="//field[@name='invoice_date_due']" position="after">
+                <field name="dias_por_vencer"/>
+                <field name="status_vencimiento" widget="badge" decoration-danger="status_vencimiento == 'vencido'"/>
+            </xpath>
+
+
+
+<!--            <xpath expr="//field[@name='invoice_payment_state']" position="replace">-->
+<!--                <field name="invoice_payment_state" invisible="context.get('state') == 'cancel'"/>-->
+<!--            </xpath>-->
+
+        </field>
+    </record>
+
+    <record id="view_invoice_search_custom_brain" model="ir.ui.view">
+        <field name="name">view.invoice.search.custom.brain</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='late']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='to_check']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='in_payment']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//filter[@name='salesperson']" position="after">
+                <filter name="cliente" string="Cliente/Proveedor" context="{'group_by':'partner_id'}"/>
+            </xpath>
+
+            <xpath expr="//filter[@name='late']" position="after">
+                <filter name="vencido" string="Vencido" domain="[('status_vencimiento','in',['vencido'])]"/>
+                <filter name="no_vencido" string="No Vencido" domain="[('status_vencimiento','in',['no_vencido'])]"/>
+            </xpath>
+
+
+
+<!--            <xpath expr="//field[@name='invoice_payment_state']" position="replace">-->
+<!--                <field name="invoice_payment_state" invisible="context.get('state') == 'cancel'"/>-->
+<!--            </xpath>-->
+
+        </field>
+    </record>
+
+<!--    <record id="view_supplier_invoice_tree_custom" model="ir.ui.view">-->
+<!--        <field name="name">account.move.tree.supplier.custom</field>-->
+<!--        <field name="model">account.move</field>-->
+<!--        <field name="inherit_id" ref="account.view_in_invoice_tree"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--&lt;!&ndash;            <xpath expr="//field[@name='amount_total']" position="after">&ndash;&gt;-->
+<!--&lt;!&ndash;                <field name="currency_amounts"/>&ndash;&gt;-->
+<!--&lt;!&ndash;            </xpath>&ndash;&gt;-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

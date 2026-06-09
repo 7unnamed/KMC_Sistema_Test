@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="resumen_importar_asistencia_form_view" model="ir.ui.view">
+        <field name="name">resumen.importar.asistencia.form.view</field>
+        <field name="model">resumen.importar.asistencia</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" decoration-danger="tipo == 'error'">
+                <field name="tipo"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

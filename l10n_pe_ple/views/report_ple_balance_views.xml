@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="report_ple_balance_tree_view" model="ir.ui.view">
+        <field name="name">report.ple.balance.tree.view</field>
+        <field name="model">report.ple.balance</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+<!--                <field name="company_id"/>-->
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_report_ple_balance_form_view" model="ir.ui.view">
+        <field name="name">report.ple.balance.form.view</field>
+        <field name="model">report.ple.balance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="generar" string="Generar" type="object" class="oe_highlight"/>
+                    <button name="descargar_excel" string="Descargar Excel" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" force_save="1" attrs="{'invisible': [('name', '=', '/')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" required="1" invisible="1"/>
+                            <field name="date_from" required="1"/>
+                            <field name="date_to"/>
+                            <field name="currency_id" invisible="1" required="0" options="{'no_open': True, 'no_create': True}"/>
+                        </group>
+                    </group>
+                    <separator string="Detalle"/>
+                    <field name="line_ids" readonly="1" force_save="1">
+                        <tree>
+                            <field name="account_id" options="{'no_open': True}"/>
+                            <field name="currency_id" invisible="1" options="{'no_open': True}"/>
+                            <field name="suma_debe"/>
+                            <field name="suma_haber"/>
+                            <field name="saldo_deudor"/>
+                            <field name="saldo_acreedor"/>
+                            <field name="transferencia_debe"/>
+                            <field name="transferencia_haber"/>
+                            <field name="inventario_activo"/>
+                            <field name="inventario_pasivo"/>
+                            <field name="resultado_perdida"/>
+                            <field name="resultado_ganancia"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

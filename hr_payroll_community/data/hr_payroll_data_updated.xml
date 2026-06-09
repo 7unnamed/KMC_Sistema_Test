@@ -1,0 +1,214 @@
+<odoo>
+
+    <data>
+        <record id="hr_salary_rule_essalud" model="hr.salary.rule">
+            <field name="name">ESSALUD 9% /</field>
+            <field name="category_id" ref="hr_payroll_community.COMP"/>
+            <field name="code">RPS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="301"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = not employee.eps</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute"><![CDATA[-->
+
+<!--mov = employee.bono_movilidad or 0  # Asegúrate de que 'mov' tenga un valor numérico-->
+<!--suma = 0-->
+
+<!--if mov >= 0:-->
+
+<!--    if inputs.UTILIDAD:-->
+<!--        suma += inputs.UTILIDAD.amount or 0-->
+
+<!--    if inputs.CTS_LBS:-->
+<!--        suma += inputs.CTS_LBS.amount or 0-->
+
+<!--    if inputs.GRAT_LBS:-->
+<!--        suma += inputs.GRAT_LBS.amount or 0-->
+<!--        suma += BEXTLBS or 0-->
+
+<!--    if inputs.NBI:-->
+<!--        suma += inputs.NBI.amount or 0-->
+<!--        suma += inputs.BONGRAT.amount or 0-->
+
+<!--    if worked_days.ANA:-->
+<!--        suma += SUBSMATER or 0-->
+
+<!--    valor = (categories.BASIC + categories.ALW - BONOMOV - suma) * 0.09-->
+
+<!--    part = valor * 10 ** 2-->
+<!--    delta = part - int(part)-->
+<!--    if delta >= 0.5 or (-0.5 < delta and delta < 0):-->
+<!--        part = int(part) + 1-->
+<!--    else:-->
+<!--        part = int(part)-->
+<!--    valor1 = part / (10 ** 2)-->
+<!--    dato = valor1-->
+<!--else:-->
+<!--    dato = 0-->
+
+<!--if payslip.planilla_cese:-->
+<!--    result = dato-->
+<!--else:-->
+<!--    acumula = 0-->
+<!--    if BASIC == 0:-->
+<!--        if worked_days.ANA:-->
+<!--            acumula += 0-->
+<!--        if worked_days.VAC:-->
+<!--            acumula += dato-->
+<!--    result = acumula or 92.25-->
+
+<!--]]></field>-->
+        </record>
+
+        <record id="hr_rule_BONOMOV" model="hr.salary.rule">
+            <field name="name">Bono por Movilidad /</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOMOV</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="109"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="True"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_1001"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if employee.bono_movilidad > 0 and BASIC > 0:-->
+<!--    dt1 = (payslip.dias_enteros_trabajados + payslip.paid_leave_days)-->
+
+<!--    if worked_days.VAC:-->
+<!--        dt1 -= worked_days.VAC.number_of_days-->
+
+<!--    if worked_days.VACADI:-->
+<!--        dt1 -= worked_days.VACADI.number_of_days-->
+
+<!--    if worked_days.ANA:-->
+<!--        dt1 -= worked_days.ANA.number_of_days-->
+
+<!--    if worked_days.DME:-->
+<!--        dt1 -= worked_days.DME.number_of_days-->
+
+<!--    if dt1 >= 30:-->
+<!--        dt = 30-->
+<!--    else:-->
+<!--        dt = dt1-->
+
+<!--&lt;!&ndash;    if worked_days.LCG and worked_days.LCG.number_of_days > 0:&ndash;&gt;-->
+<!--&lt;!&ndash;        dt += worked_days.LCG.number_of_days&ndash;&gt;-->
+<!--&lt;!&ndash;    else:&ndash;&gt;-->
+<!--&lt;!&ndash;        dt += 0&ndash;&gt;-->
+
+<!--            </field>-->
+        </record>
+
+
+        <record id="hr_salary_rule_provisiongrati" model="hr.salary.rule">
+            <field name="name">Provisión Gratif. /</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">PROVGRA</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9054"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+
+<!--valor = REMCOMP *1.09 / 6-->
+
+<!--resultado = valor-->
+
+<!--            </field>-->
+        </record>
+        <record id="hr_salary_rule_provisioncts" model="hr.salary.rule">
+            <field name="name">Provisión CTS /</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">PROVCTS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9052"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+
+<!--valor = REMCOMP / 12-->
+
+<!--resultado = valor-->
+
+<!--            </field>-->
+        </record>
+        <record id="hr_payslip_rule_BONOVTA" model="hr.salary.rule">
+            <field name="name">Bono por Ventas /</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOVTA</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="106"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOVTA</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOVTA:-->
+<!--    result = inputs.BONOVTA.amount-->
+<!--else:-->
+<!--    result = 0-->
+
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONOCAMP" model="hr.salary.rule">
+            <field name="name">Bono por Campaña /</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOCAMP</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="106"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOVTA</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOCAMP:-->
+<!--    result = inputs.BONOCAMP.amount-->
+<!--else:-->
+<!--    result = 0-->
+
+<!--            </field>-->
+        </record>
+
+        <record id="structure_base" model="hr.payroll.structure">
+            <field name="code">BASE</field>
+            <field name="name">TOTALES /</field>
+            <field name="rule_ids" eval="[(6, 0, [
+                ref('hr_rule_taxable'), ref('hr_rule_net'), ref('hr_rule_BONOPRD'),
+                ref('hr_rule_BONOHEXT'), ref('hr_rule_BONOMOV'), ref('hr_rule_BONOFER'), ref('hr_rule_BONOMDI'),
+                ref('hr_rule_UTILIDAD'), ref('hr_rule_ING09'), ref('hr_rule_VAC'), ref('hr_salary_rule_overtime_1'),
+                ref('hr_salary_rule_overtime_2'), ref('hr_salary_rule_overtime_3'), ref('hr_salary_rule_overtime_4'),
+                ref('hr_salary_rule_overtime_5'), ref('hr_payslip_rule_advance'),
+                ref('hr_rule_adev'), ref('hr_salary_rule_DMED'),
+                ref('hr_salary_rule_SDME'), ref('hr_salary_rule_SDMED'),ref('hr_payslip_rule_BONOCAMP'), ref('hr_salary_rule_provisioncts'), ref('hr_salary_rule_provisiongrati')
+            ])]"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+    </data>
+</odoo>

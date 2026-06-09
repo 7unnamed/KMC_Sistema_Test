@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_rule_RTA5TA" model="hr.salary.rule">
+        <field name="name">Renta 5ta Categoria</field>
+        <field name="category_id" ref="hr_payroll_community.DED"/>
+        <field name="code">RTA5TA</field>
+        <field name="active" eval="True"/>
+        <field name="renta_quinta_categoria" eval="False"/>
+        <field name="historico" eval="False"/>
+        <field name="sequence" eval="227"/>
+        <field name="appears_on_payslip" eval="True"/>
+        <field name="proyecta" eval="False"/>
+        <field name="plame_id" ref="hr_payroll_community.plame_0605"/>
+        <field name="condition_select">none</field>
+<!--        <field name="condition_python">result = payslip.renta_quinta_retencion_mensual</field>-->
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payslip.renta_quinta_retencion_mensual</field>
+        <field name="renta_quinta_categoria" eval="False"/>
+    </record>
+
+    <record id="structure_renta_5_cat" model="hr.payroll.structure">
+        <field name="code">RENTA 5TA CATEGORIA</field>
+        <field name="name">COLABORADOR EN PLANILLA</field>
+        <field name="parent_id" eval="ref('hr_payroll_community.structure_base')"/>
+        <field name="rule_ids" eval="[(6, 0, [
+            ref('hr_payroll_community.hr_rule_basic'), ref('hr_payroll_community.hr_salary_rule_DFT'),
+            ref('hr_payroll_community.hr_payslip_rule_HHEEPROM'), ref('hr_payroll_community.hr_salary_rule_HE25HRSC'),
+            ref('hr_payroll_community.hr_salary_rule_HE35HRSC'), ref('hr_payroll_community.hr_salary_rule_HE100HRSC'),
+            ref('hr_payroll_community.hr_salary_rule_DMED'), ref('hr_payroll_community.hr_salary_rule_SDMED'),
+            ref('hr_payroll_community.hr_salary_rule_JORMINE'), ref('hr_payroll_community.hr_salary_rule_LICGOCED'),
+            ref('hr_payroll_community.hr_salary_rule_JORMINE'),
+            ref('hr_payroll_community.hr_payslip_rule_REMCOMP'),
+            ref('hr_payroll_community.hr_salary_rule_overtime_1'), ref('hr_payroll_community.hr_salary_rule_overtime_2'),
+            ref('hr_payroll_community.hr_salary_rule_overtime_3'), ref('hr_payroll_community.hr_salary_rule_overtime_4'),
+            ref('hr_payroll_community.hr_salary_rule_overtime_5'), ref('informacion_parientes.hr_rule_ASIG'),
+            ref('hr_payroll_community.hr_payslip_rule_BONOVTA'),
+            ref('hr_payroll_community.hr_rule_BONOPRD'), ref('hr_payroll_community.hr_rule_BONOHEXT'),
+            ref('hr_payroll_community.hr_rule_BONOMOV'), ref('hr_payroll_community.hr_rule_BONOFER'),
+            ref('hr_payroll_community.hr_rule_BONOMDI'), ref('hr_payroll_community.hr_rule_UTILIDAD'),
+            ref('hr_payroll_community.hr_payslip_rule_DME'),
+            ref('hr_payroll_community.hr_salary_rule_SDME'),
+            ref('hr_payroll_community.hr_salary_rule_CTSDCTA'),
+            ref('hr_payroll_community.hr_salary_rule_VACTRUN'),
+            ref('hr_payroll_community.hr_payslip_rule_CTSLBS'),
+            ref('hr_payroll_community.hr_payslip_rule_GRATRUN'),
+            ref('hr_payroll_community.hr_payslip_rule_BEXTLBS'),
+            ref('hr_payroll_community.hr_salary_rule_GRATBONIF'),
+            ref('hr_payroll_community.hr_salary_rule_GRATPROP'),
+            ref('hr_payroll_community.hr_salary_rule_TARDANZ'),
+            ref('hr_payroll_community.hr_salary_rule_PERMISO'),
+            ref('hr_payroll_community.hr_salary_rule_LICGOCES'),
+            ref('hr_payroll_community.hr_salary_rule_REINT'),
+            ref('hr_payroll_community.hr_salary_rule_BONOPROSP'),
+            ref('hr_payroll_community.hr_salary_rule_BONOVTAD'),
+            ref('hr_payroll_community.hr_payslip_rule_BONPEN'),
+            ref('hr_payroll_community.hr_payslip_rule_BONCIE'),
+            ref('hr_payroll_community.hr_payslip_rule_BONCON'),
+            ref('hr_payroll_community.hr_payslip_rule_BONOVAR'),
+            ref('hr_payroll_community.hr_payslip_rule_BONOTRI'),
+            ref('hr_payroll_community.hr_payslip_rule_BONOCUM'),
+            ref('hr_payroll_community.hr_rule_loan'), ref('hr_payroll_community.hr_rule_ING09'),
+            ref('hr_payroll_community.hr_rule_VAC'), ref('informacion_parientes.hr_rule_HABAOBL1'),
+            ref('informacion_parientes.hr_rule_HABCVAR'), ref('informacion_parientes.hr_rule_HABAOBL'),
+            ref('informacion_parientes.hr_rule_HABCVAR1'), ref('informacion_parientes.hr_rule_HABPSEG'),
+            ref('informacion_parientes.hr_rule_HABPSEG1'), ref('informacion_parientes.hr_rule_INTAOBL'),
+            ref('informacion_parientes.hr_rule_INTCVAR1'), ref('informacion_parientes.hr_rule_INTCVAR'),
+            ref('informacion_parientes.hr_rule_INTAOBL1'), ref('informacion_parientes.hr_rule_INTPSEG1'),
+            ref('informacion_parientes.hr_rule_INTPSEG'), ref('informacion_parientes.hr_rule_ONP'),
+            ref('informacion_parientes.hr_rule_PRIAOBL'), ref('informacion_parientes.hr_rule_PRICVAR'),
+            ref('informacion_parientes.hr_rule_PRIAOBL1'), ref('informacion_parientes.hr_rule_PRICVAR1'),
+            ref('informacion_parientes.hr_rule_PRIPSEG1'), ref('informacion_parientes.hr_rule_PRIPSEG'),
+            ref('informacion_parientes.hr_rule_PROAOBL'), ref('informacion_parientes.hr_rule_PROCVAR'),
+            ref('informacion_parientes.hr_rule_PROAOBL1'), ref('informacion_parientes.hr_rule_PROCVAR1'),
+            ref('informacion_parientes.hr_rule_PROPSEG1'), ref('hr_payroll_community.hr_payslip_rule_advance'),
+            ref('informacion_parientes.hr_rule_PROPSEG'), ref('hr_rule_RTA5TA'), ref('informacion_parientes.hr_rule_EPS'),
+            ref('hr_payroll_community.hr_rule_ADQUI'),
+            ref('hr_payroll_community.hr_payslip_rule_ADGRA'),
+            ref('hr_payroll_community.hr_payslip_rule_ADSUE'),
+            ref('hr_payroll_community.hr_rule_adev'),
+            ref('hr_payroll_community.hr_salary_rule_INASIST'),
+            ref('hr_payroll_community.hr_salary_rule_MERCAD'),
+            ref('hr_payroll_community.hr_salary_rule_ADEUTI'),
+            ref('hr_payroll_community.hr_rule_CTSDCTAD'),
+            ref('hr_payroll_community.hr_salary_rule_RIMAC'),
+            ref('hr_payroll_community.hr_salary_rule_RETJUDP'),
+            ref('hr_payroll_community.hr_payslip_rule_RETJUDM'),
+            ref('hr_payroll_community.hr_salary_rule_COMPHE'),
+            ref('hr_payroll_community.hr_rule_HE001'),
+            ref('hr_payroll_community.hr_salary_rule_SNOMINAL'),
+            ref('hr_payroll_community.hr_salary_rule_INASISTD'),
+            ref('hr_payroll_community.hr_salary_rule_PERMISOH'),
+            ref('hr_payroll_community.hr_salary_rule_TARDANZH'),
+            ref('hr_payroll_community.hr_salary_rule_JORHRS'),
+            ref('hr_payroll_community.hr_salary_rule_JORHRSE'),
+            ref('hr_payroll_community.hr_salary_rule_VACD'),
+            ref('hr_payroll_community.hr_salary_rule_TARDANZM'),
+            ref('hr_payroll_community.hr_salary_rule_JORDIAS'),
+            ref('informacion_parientes.hr_rule_RPS'), ref('informacion_parientes.hr_rule_SCTRP'),
+            ref('informacion_parientes.hr_rule_SCTRS'), ref('informacion_parientes.hr_rule_VDL'),
+            ref('hr_payroll_community.hr_rule_HE001'),
+            ref('hr_payroll_community.hr_payslip_rule_CANNAV_I'),
+            ref('hr_payroll_community.hr_salary_rule_VALALI_I'),
+            ref('hr_payroll_community.hr_payslip_rule_CANNAV_D'),
+            ref('hr_payroll_community.hr_salary_rule_VALALI_D'),
+            ref('hr_payroll_community.hr_payslip_rule_ADBEXT'),
+            ref('hr_payroll_community.hr_salary_rule_JORMIN'),
+            ref('hr_payroll_community.hr_salary_rule_SUBSMATER'),
+            ref('hr_payroll_community.hr_payslip_rule_BONOANUAL'),
+            ref('hr_payroll_community.hr_payslip_rule_ODSCTOS'),
+            ref('hr_payroll_community.hr_salary_rule_SUBSMATERD'),
+            ref('hr_payroll_community.hr_payslip_rule_DT_UTI'),
+            ref('hr_payroll_community.hr_payslip_rule_REM_UTI'),
+            ref('hr_payroll_community.hr_payslip_rule_ONODED'),
+            ref('hr_payroll_community.hr_payslip_rule_ONODED'),
+            ref('hr_payroll_community.hr_payslip_rule_TOTADELA'),
+            ref('hr_payroll_community.hr_rule_basic_plame'),
+            ref('hr_payroll_community.hr_payslip_rule_AUSPLAME'),
+            ref('hr_payroll_community.hr_payslip_rule_DF_UTI'),
+            ref('hr_payroll_community.hr_payslip_rule_DD_UTI'),
+            ref('hr_payroll_community.hr_payslip_rule_DS_UTI'),
+            ref('hr_payroll_community.hr_payslip_rule_VACADIC'),
+            ref('hr_payroll_community.hr_salary_rule_BONREG'),
+            ref('hr_payroll_community.hr_payslip_rule_LICSGOCES'),
+            ref('hr_payroll_community.hr_payslip_rule_LICSGOCED'),
+            ref('hr_payroll_community.hr_payslip_rule_TOTRET'),
+            ref('hr_payroll_community.hr_payslip_rule_JORHRSB'),
+            ref('hr_payroll_community.hr_payslip_rule_BONOCAMP'),
+            ref('hr_payroll_community.hr_salary_rule_provisioncts'),
+            ref('hr_payroll_community.hr_salary_rule_provisiongrati'),
+        ])]"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="year_peru_1992" model="year.peru">
+        <field name="year">1992</field>
+        <field name="uit">1040</field>
+        <field name="name">Año de César Vallejo y del encuentro de dos mundos</field>
+    </record>
+
+    <record id="year_peru_1993" model="year.peru">
+        <field name="year">1993</field>
+        <field name="uit">1700</field>
+        <field name="name">Año de la modernización educativa</field>
+    </record>
+
+    <record id="year_peru_1994" model="year.peru">
+        <field name="year">1994</field>
+        <field name="uit">1700</field>
+        <field name="name">Año de la modernización educativa y del deporte</field>
+    </record>
+
+    <record id="year_peru_1995" model="year.peru">
+        <field name="year">1995</field>
+        <field name="uit">2000</field>
+        <field name="name">Año de las inversiones productivas</field>
+    </record>
+
+    <record id="year_peru_1996" model="year.peru">
+        <field name="year">1996</field>
+        <field name="uit">2200</field>
+        <field name="name">Año de los seiscientos mil turistas</field>
+    </record>
+
+    <record id="year_peru_1997" model="year.peru">
+        <field name="year">1997</field>
+        <field name="uit">2400</field>
+        <field name="name">Año de la reforestación</field>
+    </record>
+
+    <record id="year_peru_1998" model="year.peru">
+        <field name="year">1998</field>
+        <field name="uit">2600</field>
+        <field name="name">No hubo nombre</field>
+    </record>
+
+    <record id="year_peru_1999" model="year.peru">
+        <field name="year">1999</field>
+        <field name="uit">2800</field>
+        <field name="name">Año de la actividad turística interna</field>
+    </record>
+
+    <record id="year_peru_2000" model="year.peru">
+        <field name="year">2000</field>
+        <field name="uit">2900</field>
+        <field name="name">Año de la lucha contra la violencia familiar</field>
+    </record>
+
+    <record id="year_peru_2001" model="year.peru">
+        <field name="year">2001</field>
+        <field name="uit">3000</field>
+        <field name="name">Año de la Conmemoración de los 450 años de la Universidad Nacional Mayor de San Marcos</field>
+    </record>
+
+    <record id="year_peru_2002" model="year.peru">
+        <field name="year">2002</field>
+        <field name="uit">3100</field>
+        <field name="name">Año de la Verdad y la Reconciliación Nacional</field>
+    </record>
+
+    <record id="year_peru_2003" model="year.peru">
+        <field name="year">2003</field>
+        <field name="uit">3100</field>
+        <field name="name">Año de los Derechos de la persona con discapacidad. / Año del Centenario de Jorge Basadre Grohmann</field>
+    </record>
+
+    <record id="year_peru_2004" model="year.peru">
+        <field name="year">2004</field>
+        <field name="uit">3200</field>
+        <field name="name">Año del Estado de Derecho y de la Gobernabilidad Democrática</field>
+    </record>
+
+    <record id="year_peru_2005" model="year.peru">
+        <field name="year">2005</field>
+        <field name="uit">3300</field>
+        <field name="name">Año de la Infraestructura para la Integración</field>
+    </record>
+
+    <record id="year_peru_2006" model="year.peru">
+        <field name="year">2006</field>
+        <field name="uit">3400</field>
+        <field name="name">Año de la Consolidación Democrática</field>
+    </record>
+
+    <record id="year_peru_2007" model="year.peru">
+        <field name="year">2007</field>
+        <field name="uit">3450</field>
+        <field name="name">Año del Deber Ciudadano</field>
+    </record>
+
+    <record id="year_peru_2008" model="year.peru">
+        <field name="year">2008</field>
+        <field name="uit">3500</field>
+        <field name="name">Año de las Cumbres Mundiales en el Perú</field>
+    </record>
+
+    <record id="year_peru_2009" model="year.peru">
+        <field name="year">2009</field>
+        <field name="uit">3550</field>
+        <field name="name">Año de la Unión Nacional frente a la Crisis Externa</field>
+    </record>
+
+    <record id="year_peru_2010" model="year.peru">
+        <field name="year">2010</field>
+        <field name="uit">3600</field>
+        <field name="name">Año de la Consolidación Económica y Social del Perú</field>
+    </record>
+
+    <record id="year_peru_2011" model="year.peru">
+        <field name="year">2011</field>
+        <field name="uit">3600</field>
+        <field name="name">Año del Centenario de Machu Picchu para el Mundo</field>
+    </record>
+
+    <record id="year_peru_2012" model="year.peru">
+        <field name="year">2012</field>
+        <field name="uit">3650</field>
+        <field name="name">Año de la Integración nacional y el reconocimiento de nuestra diversidad</field>
+    </record>
+
+    <record id="year_peru_2013" model="year.peru">
+        <field name="year">2013</field>
+        <field name="uit">3700</field>
+        <field name="name">Año de la Inversión para el desarrollo rural y la seguridad alimentaria</field>
+    </record>
+
+    <record id="year_peru_2014" model="year.peru">
+        <field name="year">2014</field>
+        <field name="uit">3800</field>
+        <field name="name">Año de la Promoción de la industria responsable y del compromiso climático</field>
+    </record>
+
+    <record id="year_peru_2015" model="year.peru">
+        <field name="year">2015</field>
+        <field name="uit">3850</field>
+        <field name="name">Año de la Diversificación productiva y del fortalecimiento de la educación</field>
+    </record>
+
+    <record id="year_peru_2016" model="year.peru">
+        <field name="year">2016</field>
+        <field name="uit">3950</field>
+        <field name="name">Año de la Consolidación del Mar de Grau</field>
+    </record>
+
+    <record id="year_peru_2017" model="year.peru">
+        <field name="year">2017</field>
+        <field name="uit">4050</field>
+        <field name="name">Año del Buen servicio al ciudadano</field>
+    </record>
+
+    <record id="year_peru_2018" model="year.peru">
+        <field name="year">2018</field>
+        <field name="uit">4150</field>
+        <field name="name">Año del Diálogo y la Reconciliación Nacional</field>
+    </record>
+
+    <record id="year_peru_2019" model="year.peru">
+        <field name="year">2019</field>
+        <field name="uit">4200</field>
+        <field name="name">Año de la Lucha Contra la Corrupción e Impunidad</field>
+    </record>
+
+    <record id="year_peru_2020" model="year.peru">
+        <field name="year">2020</field>
+        <field name="uit">4300</field>
+        <field name="name">Año de la universalización de la salud</field>
+    </record>
+
+    <record id="year_peru_2021" model="year.peru">
+        <field name="year">2021</field>
+        <field name="uit">4400</field>
+        <field name="name">Año del Bicentenario del Perú</field>
+    </record>
+
+    <record id="year_peru_2022" model="year.peru">
+        <field name="year">2022</field>
+        <field name="uit">4600</field>
+        <field name="name">Año del Fortalecimiento de la Soberanía Nacional</field>
+    </record>
+
+    <record id="year_peru_2023" model="year.peru">
+        <field name="year">2023</field>
+        <field name="uit">4950</field>
+        <field name="name">Año de la Unidad, la Paz y el Desarrollo</field>
+    </record>
+
+</odoo>

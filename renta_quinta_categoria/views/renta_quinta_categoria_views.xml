@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+      <!-- LISTA -->
+        <record id="view_renta_quinta_categoria_tree" model="ir.ui.view">
+            <field name="name">Lista de Renta</field>
+            <field name="model">renta.quinta.categoria</field>
+            <field name="arch" type="xml">
+            <tree string="Renta de 5ta Categoria" delete="1"  create="false" edit="false">
+                            <field name="empleado" readonly="1"/>
+                            <field name="year" readonly="1"/>
+                            <field name="concepto" readonly="1"/>
+                            <field name="enero" readonly="1"/>
+                            <field name="febrero" readonly="1"/>
+                            <field name="marzo" readonly="1"/>
+                            <field name="abril" readonly="1"/>
+                            <field name="mayo" readonly="1"/>
+                            <field name="junio" readonly="1"/>
+                            <field name="julio" readonly="1"/>
+                            <field name="agosto" readonly="1"/>
+                            <field name="setiembre" readonly="1"/>
+                            <field name="octubre" readonly="1"/>
+                            <field name="noviembre" readonly="1"/>
+                            <field name="diciembre" readonly="1"/>
+                            <field name="totales"  readonly="1"/>
+
+                    </tree>
+            </field>
+        </record>
+
+        <!-- FORMULARIO -->
+        <record id="view_renta_quinta_categoria_form" model="ir.ui.view">
+            <field name="name">renta.quinta.categoria.form</field>
+            <field name="model">renta.quinta.categoria</field>
+            <field name="arch" type="xml">
+                <form string="Renta de Quinta Categoría">
+                    <sheet>
+                        <group>
+                            <field name="empleado"/>
+                            <field name="year"/>
+                            <field name="concepto"/>
+                        </group>
+                        <separator/>
+                        <group>
+                            <field name="enero"/>
+                            <field name="febrero"/>
+                            <field name="marzo"/>
+                            <field name="abril"/>
+                            <field name="mayo"/>
+                            <field name="junio"/>
+                            <field name="julio"/>
+                            <field name="agosto"/>
+                            <field name="setiembre"/>
+                            <field name="octubre"/>
+                            <field name="noviembre"/>
+                            <field name="diciembre"/>
+                            <field name="totales" readonly="1"/>
+                        </group>
+<!--                        <group>-->
+<!--                            <field name="sueldo_variado"/>-->
+<!--                            <field name="mes_variacion"/>                        -->
+<!--                        </group>-->
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+
+    <record id="view_search_renta_quinta_categoria" model="ir.ui.view">
+        <field name="name">renta.quinta.categoria.filter</field>
+        <field name="model">renta.quinta.categoria</field>
+        <field name="arch" type="xml">
+            <search string="empleado">
+                <field name="year"/>
+                 <field name="concepto"/>
+                <group expand="0" string="Group By...">
+                    <filter name="type_group_employee" string="Colaborador"
+                            domain="[]" context="{'group_by':'empleado'}"/>
+                    <filter name="type_group_year" string="Año"
+                            domain="[]" context="{'group_by':'year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_payslip_inherited_view_renta" model="ir.ui.view">
+        <field name="name">renta.Inherited.View</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll_community.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='credit_note']" position="after">
+                <field name="year" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='account_information']" position="after">
+                <page string="Renta 5ta Categoría" name="renta_quinta">
+                    <group>
+                        <group string="Calculo del IR 5ta Categoría">
+                           <field name="renta_quinta_renta_bruta"/>
+                           <div><label for="uit_anual"/><field name="uit_anual" readonly='True' class="oe_inline"/></div>
+                            <field name="_uit_7" readonly='True'/> <span>(*) Renta Bruta - Menos 7 UIT</span>
+                            <field name="renta_imponible"/>
+                        </group>
+                        <group string="Rangos">
+                            <field name="renta_tramo_1" readonly='True'/>
+                            <field name="renta_tramo_2" readonly='True'/>
+                            <field name="renta_tramo_3" readonly='True'/>
+                            <field name="renta_tramo_4" readonly='True'/>
+                            <field name="renta_tramo_5" readonly='True'/>
+
+                        </group>
+                        <group string="Resumen">
+                            <field name="year" readonly='True' class="oe_inline"/>
+                            <field name="renta_quinta_impuesto_anual" readonly='True'/>
+                            <field name="sueldo_variado" readonly='True'/>
+                            <field name="mes_variacion" readonly='True'/>
+                            <field name="renta_quinta_retencion_mensual" readonly='True' class="oe_inline"/>
+                        </group>
+                    </group>
+               </page>
+            </xpath>
+        </field>
+    </record>
+
+        <record id="action_renta_quinta_categoria" model="ir.actions.act_window">
+            <field name="name">Renta de Quinta Categoría</field>
+            <field name="res_model">renta.quinta.categoria</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'group_by':'year','group_by':'empleado'}</field>
+        </record>
+        <record id="action_renta_quinta_categoria_wizard" model="ir.actions.act_window">
+            <field name="name">Generar Renta de Quinta Categoría</field>
+            <field name="res_model">renta.quinta.categoria.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+     </data>
+</odoo>

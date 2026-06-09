@@ -1,0 +1,322 @@
+<odoo>
+    <data>
+
+<!-- REGISTRO DE VENTAS -->
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="registro_ventas_action">
+            <field name="name">Registro de Ventas</field>
+            <field name="res_model">registro_venta.14_1</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_registro_ventas_tree" model="ir.ui.view">
+            <field name="name">Registro de Ventas</field>
+            <field name="model">registro_venta.14_1</field>
+            <field name="arch" type="xml">
+            <tree string="Registro de Ventas" delete="0"  create="false" edit="false">
+                    <field name='numero_correlativo' optional='show'/>
+                    <field name='fecha_emision' optional='show'/>
+                    <field name='fecha_vencimiento' optional='show'/>
+                    <field name='tipo_tabla_10' optional='show'/>
+                    <field name='maquina_registradora' optional='show'/>
+                    <field name='numero' optional='show'/>
+                    <field name='tipo_tabla_2' optional='show'/>
+                    <field name='numero_identificacion' optional='show'/>
+                    <field name='razon_social' optional='show'/>
+                    <field name='valor_exportacion' optional='show'/>
+                    <field name='base_imponible_gravada' optional='show'/>
+                    <field name='importe_exonerado' optional='show'/>
+                    <field name='importe_inafecta' optional='show'/>
+                    <field name='isc' optional='show'/>
+                    <field name='igv' optional='show'/>
+                    <field name='impuesto_bolsa_plastico' optional='show'/>
+                    <field name='otros_tributos' optional='show'/>
+                    <field name='importe_total_comprobante' optional='show'/>
+                    <field name='tipo_de_cambio' optional='show'/>
+                    <field name='fecha_modifica' optional='show'/>
+                    <field name='tipo_modifica' optional='show'/>
+                    <field name='serie_modifica' optional='show'/>
+                    <field name='numero_modifica' optional='show'/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_registros_ventas" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">registro_venta.14_1</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Registro">
+                    <field name='numero_correlativo'/>
+                    <field name='fecha_emision'/>
+                    <field name='fecha_vencimiento'/>
+                    <field name='tipo_tabla_10'/>
+                    <field name='maquina_registradora'/>
+                    <field name='numero'/>
+                    <field name='tipo_tabla_2'/>
+                    <field name='numero_identificacion'/>
+                    <field name='razon_social'/>
+                    <separator/>
+                    <filter name="filter_date" date="fecha_emision"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                      <filter name=" filter_socio" string="Socio" context="{'group_by':'razon_social'}"/>
+                      <filter name="filter_fecha_emision" string="Fecha" context="{'group_by':'fecha_emision:week'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+<!-- REGISTRO DE COMPRAS -->
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="registro_compras_action">
+            <field name="name">Registro de Compras</field>
+            <field name="res_model">registro_compra.8_1</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_registro_compras_tree" model="ir.ui.view">
+            <field name="name">Registro de Compras</field>
+            <field name="model">registro_compra.8_1</field>
+            <field name="arch" type="xml">
+            <tree string="Registro de Compras" delete="0"  create="false" edit="false">
+                    <field name='numero_correlativo' optional='show'/>
+                    <field name='fecha_emision' optional='show'/>
+                    <field name='fecha_vencimiento' optional='show'/>
+                    <field name='tipo_tabla_10' optional='show'/>
+                    <field name='maquina_registradora' optional='show'/>
+                    <field name='numero' optional='show'/>
+                    <field name='tipo_tabla_2' optional='show'/>
+                    <field name='numero_identificacion' optional='show'/>
+                    <field name='razon_social' optional='show'/>
+                    <field name='valor_exportacion' optional='show'/>
+                    <field name='base_imponible_gravada' optional='show'/>
+                    <field name='importe_exonerado' optional='show'/>
+                    <field name='importe_inafecta' optional='show'/>
+                    <field name='isc' optional='show'/>
+                    <field name='igv' optional='show'/>
+                    <field name='impuesto_bolsa_plastico' optional='show'/>
+                    <field name='otros_tributos' optional='show'/>
+                    <field name='importe_total_comprobante' optional='show'/>
+                    <field name='tipo_de_cambio' optional='show'/>
+                    <field name='fecha_modifica' optional='show'/>
+                    <field name='tipo_modifica' optional='show'/>
+                    <field name='serie_modifica' optional='show'/>
+                    <field name='numero_modifica' optional='show'/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_registros_compras" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">registro_compra.8_1</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Registro">
+                    <field name='numero_correlativo'/>
+                    <field name='fecha_emision'/>
+                    <field name='fecha_vencimiento'/>
+                    <field name='tipo_tabla_10'/>
+                    <field name='maquina_registradora'/>
+                    <field name='numero'/>
+                    <field name='tipo_tabla_2'/>
+                    <field name='numero_identificacion'/>
+                    <field name='razon_social'/>
+                    <separator/>
+                    <filter name="filter_date" date="fecha_emision"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                      <filter name=" filter_socio" string="Socio" context="{'group_by':'razon_social'}"/>
+                      <filter name="filter_fecha_emision" string="Fecha" context="{'group_by':'fecha_emision:week'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+<!-- Diario General 5.1 -->
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="diario_general_5_1_action">
+            <field name="name">FORMATO 5.1: LIBRO DIARIO</field>
+            <field name="res_model">diario_general.5_1</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+            <field name="context">{'search_default_filter_libro': 1}</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_diario_general_5_1_tree" model="ir.ui.view">
+            <field name="name">FORMATO 5.1: LIBRO DIARIO</field>
+            <field name="model">diario_general.5_1</field>
+            <field name="arch" type="xml">
+            <tree string="FORMATO 5.1: LIBRO DIARIO" delete="0"  create="false" edit="false">
+                    <field name='correlativo' optional='show'/>
+                    <field name='fecha_operacion' optional='show'/>
+                    <field name='glosa' optional='show'/>
+                    <field name='codigo_tabla_08' optional='show'/>
+                    <field name='nombre_tabla_08' optional='show'/>
+                    <field name='numero_correlativo' optional='show'/>
+                    <field name='numero_documento' optional='show'/>
+                    <field name='p_codigo' optional='show'/>
+                    <field name='p_denominacion' optional='show'/>
+                    <field name='debe' optional='show'/>
+                    <field name='haber' optional='show'/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_diario_general_5_1" model="ir.ui.view">
+            <field name="name">busqueda.view.libro.diario</field>
+            <field name="model">diario_general.5_1</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Registro">
+                    <field name='correlativo'/>
+                    <field name='fecha_operacion'/>
+                    <field name='glosa'/>
+                    <field name='numero_correlativo'/>
+                    <field name='numero_documento'/>
+                    <field name='p_denominacion'/>
+                    <separator/>
+                    <filter name="filter_date" date="fecha_operacion"/>
+                    <separator/>
+                    <group expand="0" string="Group By...">
+                      <filter name="filter_libro" string="Libro ó Registro"  domain="[]" context="{'group_by':'nombre_tabla_08'}"/>
+                      <filter name="filter_fecha_emision" string="Fecha de Operación" context="{'group_by':'fecha_operacion:week'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+<!-- FORMATO 13.1: "REGISTRO DE INVENTARIO PERMANENTE VALORIZADO - DETALLE DEL INVENTARIO VALORIZADO" -->
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="kardex_13_1_action">
+            <field name="name">FORMATO 13.1: "REGISTRO DE INVENTARIO PERMANENTE VALORIZADO - DETALLE DEL INVENTARIO VALORIZADO"</field>
+            <field name="res_model">kardex.13_1</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+            <field name="context">{'search_default_filter_producto': 1}</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_kardex_13_1_tree" model="ir.ui.view">
+            <field name="name">FORMATO 13.1: "REGISTRO DE INVENTARIO PERMANENTE VALORIZADO - DETALLE DEL INVENTARIO VALORIZADO"</field>
+            <field name="model">kardex.13_1</field>
+            <field name="arch" type="xml">
+            <tree string="FORMATO 13.1: Kardex" delete="0"  create="false" edit="false">
+                    <field name='origen' optional='show'/>
+                    <field name='destino' optional='show'/>
+                    <field name='codigo' optional='show'/>
+                    <field name='nombre_producto' optional='show'/>
+                    <field name='fecha' optional='show'/>
+                    <field name='referencia' optional='show'/>
+                    <field name='tipo' optional='show'/>
+                    <field name='correlativo' optional='show'/>
+                    <field name='serie' optional='show'/>
+                    <field name='numero' optional='show'/>
+                    <field name='cantidad' optional='show'/>
+                    <field name='costo_unitario' optional='show'/>
+                    <field name='total_costo' optional='show'/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_kardex_13_1" model="ir.ui.view">
+            <field name="name">busqueda.view.libro.diario</field>
+            <field name="model">kardex.13_1</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Registro">
+                    <field name='codigo'/>
+                    <field name='nombre_producto'/>
+                    <field name='origen'/>
+                    <field name='destino'/>
+                    <field name='referencia'/>
+                    <field name='correlativo'/>
+                    <field name='numero'/>
+                    <separator/>
+                    <filter name="filter_date" date="fecha"/>
+                    <separator/>
+                    <group expand="0" string="Group By...">
+                      <filter name="filter_producto" string="Producto"  domain="[]" context="{'group_by':'nombre_producto'}"/>
+                      <filter name="filter_fecha" string="Fecha" context="{'group_by':'fecha:week'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <!-- PIVOT -->
+        <record id="view_pivot_kardex_13_1" model="ir.ui.view">
+            <field name="name">kardex_13_1.pivot.view16</field>
+            <field name="model">kardex.13_1</field>
+            <field name="arch" type="xml">
+                <pivot>
+                    <field name="fecha" type="row"/>
+                    <field name="tipo" type="col"/>
+                    <field name="cantidad" type="measure" />
+                    <field name="costo_unitario" type="measure" />
+                    <field name="total_costo" type="measure" />
+                    
+                </pivot>
+            </field>
+        </record>
+
+
+        <!-- GRAPHICS -->
+        <record model="ir.ui.view" id="id_graphic_kardex_13_1">
+            <field name="name">kardex_13_1.graph.view16</field>
+            <field name="model">kardex.13_1</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Registros" type="bar">
+                    <field name="fecha" type="row"/>
+                    <field name="tipo" type="col"/>
+                    <field name="cantidad" type="measure" />
+                </graph>
+            </field>
+        </record>
+
+
+                <!-- MENU -->
+        <menuitem id="menu_registros"
+                  name="Libros Contables Vigentes"
+                  parent="account.menu_finance"
+                  sequence="10"/>
+
+<!--                <menuitem id="menu_registro_ventas"-->
+<!--                  name="Registros de Ventas F14.1"-->
+<!--                  action="registro_ventas_action"-->
+<!--                  parent="menu_registros"-->
+<!--                  sequence="1"/>-->
+
+<!--                <menuitem id="menu_registro_compras"-->
+<!--                  name="Registros de Compras F8.1"-->
+<!--                  action="registro_compras_action"-->
+<!--                  parent="menu_registros"-->
+<!--                  sequence="2"/>-->
+
+<!--                <menuitem id="menu_diario_general"-->
+<!--                  name="Libro Diario Formato 5.1"-->
+<!--                  action="diario_general_5_1_action"-->
+<!--                  parent="menu_registros"-->
+<!--                  sequence="3"/>-->
+
+<!--                <menuitem id="menu_kardex"-->
+<!--                  name="Kardex Valorizado Formato 13.1"-->
+<!--                  action="kardex_13_1_action"-->
+<!--                  parent="menu_registros"-->
+<!--                  sequence="4"/>-->
+
+
+
+    </data>
+</odoo>

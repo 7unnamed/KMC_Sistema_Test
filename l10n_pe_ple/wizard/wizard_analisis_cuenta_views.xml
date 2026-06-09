@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="wizard_analisis_cuenta_form_view" model="ir.ui.view">
+        <field name="name">wizard.analisis.cuenta.form.view</field>
+        <field name="model">wizard.analisis.cuenta</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="mes"/>
+                        <field name="ano"/>
+                    </group>
+                    <group>
+                        <field name="tipo_cuenta" required="1"/>
+                        <field name="cuenta_ids"
+                               options="{'no_create': True, 'no_open': True}"
+                               attrs="{'required': [('tipo_cuenta', '=', 'seleccionar')], 'invisible': [('tipo_cuenta', '!=', 'seleccionar')]}"
+                               widget="many2many_tags"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Aceptar" name="generar_reporte" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

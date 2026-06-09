@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_department_form_inherit_hr_payroll_community" model="ir.ui.view">
+       <field name="name">view.department.form.inherit.hr.payroll.community</field>
+       <field name="model">hr.department</field>
+       <field name="inherit_id" ref="hr.view_department_form"/>
+       <field name="arch" type="xml">
+           <xpath expr="//field[@name='parent_id']" position="after">
+               <field name="account_id" options="{'no_create':True, 'no_open': True}"/>
+               <field name="account_dest_id" options="{'no_create':True, 'no_open': True}"/>
+           </xpath>
+       </field>
+   </record>
+
+</odoo>

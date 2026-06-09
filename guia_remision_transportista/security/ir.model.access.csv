@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_stock_picking_guide,access_stock_picking_guide,model_stock_picking_guide,base.group_user,1,1,1,1
+access_stock_picking_guide_line,access_stock_picking_guide_line,model_stock_picking_guide_line,base.group_user,1,1,1,1

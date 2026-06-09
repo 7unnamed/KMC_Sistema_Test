@@ -1,0 +1,74 @@
+<odoo>
+    <data>
+
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="reporte_estado_so_action">
+            <field name="name">Reporte Estado Ventas</field>
+            <field name="res_model">reporte.estado.so</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_estado_estado_so_tree" model="ir.ui.view">
+            <field name="name">Reporte Estado Ventas</field>
+            <field name="model">reporte.estado.so</field>
+            <field name="arch" type="xml">
+            <tree string="Reporte Estado so" delete="0"  create="false" edit="false">
+                    <field name="fecha_so" />
+                    <field name="nro_so" />
+                    <field name="rubro" />
+                    <field name="nombre_cliente" />
+                    <field name="centro_de_costo" />
+                    <field name="moneda" />
+                     <field name="total_sin_igv" />                   
+                    <field name="total_so" />
+                    <field name="total_pagos" />
+                    <field name="porcentaje_pagado" />
+                    <field name="saldo" />
+                    <field name="usuario_solicitante" optional="hide"/>
+                    <field name="detraccion"  optional="hide"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_estado_so" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">reporte.estado.so</field>
+            <field name="arch" type="xml">
+                <search string="Buscar so">
+                    <field name="nro_so" />
+                    <field name="fecha_so"/>
+                    <field name="nombre_cliente"/>
+                     <filter name="filter_date" date="fecha_so"/>
+
+                    <separator/>
+                <group expand="0" string="Group By...">
+                    <filter name="fecha" string="Fecha" context="{'group_by':'fecha_so'}"/>
+                    <filter name="cliente" string="Cliente" context="{'group_by':'nombre_cliente'}"/>
+                    <filter name="moneda" string="Moneda" context="{'group_by':'moneda'}"/>
+                </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- GRAPHICS -->
+
+                <!-- MENU -->
+
+                <menuitem id="menu_reportes_mosel"
+                  name="Reportes Mosel"
+                  parent="sale.sale_menu_root"
+                  sequence="15"/>
+
+                <menuitem id="menu_reporte_partida"
+                  name="Reportes Estado Ventas"
+                  action="reporte_estado_so_action"
+                  parent="menu_reportes_mosel"
+                  sequence="20"/>
+
+    </data>
+</odoo>

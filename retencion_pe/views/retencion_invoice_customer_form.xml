@@ -1,0 +1,28 @@
+<odoo>
+    <data>
+        <record id="retencion_invoice_sale_form" model="ir.ui.view">
+            <field name="name">retencion.invoice.account.move</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="////form/sheet/notebook/page[1]/group" position="after">
+                    <div>
+                       <field name="monto_retencion" invisible="1"/>
+                        <label for="porcentaje_retencion" string="Detracción (%):"
+                               attrs="{'invisible':[('monto_retencion','=',0)]}"/>
+                        <field name="porcentaje_retencion" class="oe_inline" attrs="{'invisible':[('monto_retencion','=',0)],
+                                                                                         'readonly':[ ('state','in',['posted', 'cancel'])]}"/>
+
+                    </div>
+                </xpath>
+                <xpath expr="//field[@name='rate_pe']" position="after">
+                    <field name="tipo_retencion" attrs="{'invisible':[('move_type', 'in', ('in_invoice', 'in_receipt', 'in_refund'))]}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='amount_residual']" position="before">
+                    <field name="monto_retencion" attrs="{'invisible':[('monto_retencion','=',0)]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

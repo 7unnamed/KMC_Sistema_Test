@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="contrato_report_action" model="ir.actions.report">
+        <field name="name">contrato</field>
+        <field name="model">hr.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll_community.contrato_template</field>
+        <field name="report_file">hr_payroll_community.contrato_template</field>
+        <field name="print_report_name">'Contrato - %s' % (object.employee_id.name or '')</field>
+<!--        <field name="binding_model_id" ref="model_contrato"/>-->
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="contrato_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 13px;">
+                        <span t-field="o.contrato_texto"/>
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-5 text-center" style="margin-top: 150px;">
+                                <div style="background-color: black; height: 1px;"/>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.employee_id.name"/>
+                                </div>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.employee_id.identification_type_id"/>:
+                                    <span style="color: black; line-height: 1;" t-field="o.employee_id.identification_id"/>
+                                </div>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;">TRABAJADOR</span>
+                                </div>
+                            </div>
+                            <div class="col-2"/>
+                            <div class="col-5 text-center">
+                                <div>
+                                    <div t-if="not o.company_id.image_1920" style="height: 150px;"/>
+                                    <img t-if="o.company_id.image_1920" t-attf-src="data:image/png;base64,{{o.company_id.image_1920}}" style="max-height:150px;"/>
+                                </div>
+                                <div style="background-color: black; height: 1px;"/>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.company_id.representante_id.name"/>
+                                </div>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.company_id.representante_id.l10n_latam_identification_type_id"/>:
+                                    <span style="color: black; line-height: 1;" t-field="o.company_id.representante_id.vat"/>
+                                </div>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.company_id.name"/>
+                                    <span style="color: black; line-height: 1;">EMPLEADOR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

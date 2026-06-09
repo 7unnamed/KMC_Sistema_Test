@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="payment_analytic_account_payment_form_inherit_poliandinos_custom" model="ir.ui.view">
+        <field name="name">payment.analytic.account.payment.form.inherit.poliandinos.custom</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="payment_analytic.account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='nro_orden_compra']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='detraccion']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='retencion']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tipo_oc']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='destination_account_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tipo_cuenta_abono']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='moneda_cuenta_abono']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='bs_ss']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='observacion']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='deuda_oc']" position="attributes">
+                <attribute name="string">Monto deuda factura</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_view_account_payment_form_inherit_poliandinos_custom" model="ir.ui.view">
+        <field name="name">account.view.account.payment.form.inherit.poliandinos.custom</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_bank_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="sale_view_order_product_search_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">sale.view.order.product.search.inherit.kmc.custom</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='Sales']" position="after">
+                <separator/>
+                <field name="invoice_status" invisible="1"/>
+                <filter name="no" string="Nada que facturar" domain="[('invoice_status', 'in', ['no'])]"/>
+                <filter name="to_invoice" string="A facturar" domain="[('invoice_status', 'in', ['to_invoice'])]"/>
+                <filter name="invoiced" string="Facturado" domain="[('invoice_status', 'in', ['invoiced'])]"/>
+            </xpath>
+            <xpath expr="//filter[@name='User']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='sales_channel']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='country_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='industry_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='Category']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='status']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='status']" position="after">
+                <filter string="Usuario responsable" name="usuario_responsable" context="{'group_by':'usuario_responsable'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_view_order_product_pivot_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">sale.view.order.product.pivot.inherit.kmc.custom</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="//pivot" position="inside">
+                <field name="nbr" invisible="1"/>
+                <field name="categ_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="analytic_account_id" invisible="1"/>
+                <field name="commercial_partner_id" invisible="1"/>
+                <field name="team_id" invisible="1"/>
+                <field name="state" invisible="1"/>
+                <field name="industry_id" invisible="1"/>
+                <field name="medium_id" invisible="1"/>
+                <field name="source_id" invisible="1"/>
+                <field name="country_id" invisible="1"/>
+                <field name="name" invisible="1"/>
+                <field name="product_uom" invisible="1"/>
+                <field name="product_id" invisible="1"/>
+                <field name="user_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

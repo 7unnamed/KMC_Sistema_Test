@@ -1,0 +1,92 @@
+<odoo>
+    <data>
+
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="caja_chica_action">
+            <field name="name">Reporte Caja Chica</field>
+            <field name="res_model">caja.chica</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_caja_chica_lista" model="ir.ui.view">
+            <field name="name">Caja Chica</field>
+            <field name="model">caja.chica</field>
+            <field name="arch" type="xml">
+            <tree string="Caja Chica" delete="0"  create="false" edit="false" decoration-danger="flujo=='EGRESO'" decoration-success="flujo=='INGRESO'">
+                    <field name='diario'/>
+                    <field name='nombre_persona'/>
+                    <field name='ruc'/>
+                    <field name='proveedor'/>
+                    <field name='fecha'/>
+                    <field name='numero_operacion'/>
+                    <field name='motivo'/>
+                    <field name='grupo_costo'/>
+                    <field name='importe' sum='importe'/>
+                    <field name='flujo' optional="hide"/>
+                    <field name='tipo_socio' optional="hide"/>
+                    <field name='moneda' optional="hide"/>
+                    <field name='tipo_cambio' optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_flujo" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">caja.chica</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Flujo">
+                    <field name="flujo"/>
+                    <field name="proveedor"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                    <filter name="flujo" string="Caja Chica" context="{'group_by':'flujo'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- PIVOT -->
+        <record id="view_pivot_flujo_caja" model="ir.ui.view">
+            <field name="name">caja.chica.pivot</field>
+            <field name="model">caja.chica</field>
+            <field name="arch" type="xml">
+                <pivot>
+                     <field name='diario'/>
+                    <field name="nombre_persona" type="row"/>
+                    <field name="fecha" interval="month" type="col"/>
+                    <field name="grupo_costo" type="col"/>
+                    <field name="importe" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+
+        <!-- GRAPHICS -->
+        <record model="ir.ui.view" id="graph_flujo_caja_view">
+            <field name="name">caja.chica.graph</field>
+            <field name="model">caja.chica</field>
+            <field name="type">graph</field>
+            <field name="arch" type="xml">
+                <graph string="Caja Chica" type="bar">
+                    <field name="nombre_persona" type="row"/>
+                    <field name="grupo_costo" type="col"/>
+                    <field name="importe" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+                <!-- MENU -->
+    <menuitem id="menu_account_flujo_caja"
+              name="Caja Chica"
+              sequence="4"
+              action="caja_chica_action"
+              parent="account.account_reports_management_menu"
+              groups="account.group_account_user"/>
+
+
+    </data>
+</odoo>

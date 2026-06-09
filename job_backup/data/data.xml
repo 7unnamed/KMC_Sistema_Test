@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="job_backup_sequence" model="ir.sequence">
+            <field name="name">Repaldo</field>
+            <field name="code">job.backup</field>
+            <field name="prefix">RESPALDO</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+
+    <data noupdate="1">
+        <!-- Schedule action for generating automatic database backup-->
+        <record id="ir_cron_job_backup" model="ir.cron">
+            <field name="name">Genera Repaldo de Base de Datos</field>
+            <field name="model_id" ref="model_job_backup"/>
+            <field name="state">code</field>
+            <field name="code">model._schedule_auto_backup()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+    <data>
+        <!--Database backup operation Successful email template-->
+        <record id="mail_template_data_db_backup_successful"
+                model="mail.template">
+            <field name="name">Notificación de Respaldo de Base de Datos</field>
+            <field name="model_id" ref="job_backup.model_job_backup"/>
+            <field name="subject">${"Respaldo de Base de datos exitoso: " + object.db_name}</field>
+            <field name="email_to">${object.user_id.email_formatted | safe}</field>
+            <field name="body_html" type="xml">
+                <p style="margin: 0px;">
+                    <span>Se informa a ${object.user_id.sudo().name},
+                    </span>
+                    <br/>
+                    <br/>
+                    <span style="margin-top: 8px;">El respaldo de la base <i>
+                        ${object.db_name}
+                    </i> ha sido exitoso
+                        generada y guardada en el directorio
+                        % if object.backup_destination in ('local'):
+                        <i>Local</i>
+                        % elif object.backup_destination in ('google_drive'):
+                        <i>Google Drive</i>
+                        % elif object.backup_destination in ('ftp'):
+                        <i>FTP Server</i>
+                        % elif object.backup_destination in ('sftp'):
+                        <i>SFTP Server</i>
+                        % endif
+                        .
+                        <br/>
+                        <br/>
+                        Base de datos: ${object.db_name}
+                        <br/>
+                        Destino:
+                        % if object.backup_destination in ('local'):
+                        <i>Local</i>
+                        % elif object.backup_destination in ('google_drive'):
+                        <i>Google Drive</i>
+                        % elif object.backup_destination in ('ftp'):
+                        <i>FTP Server</i>
+                        % elif object.backup_destination in ('sftp'):
+                        <i>SFTP Server</i>
+                        % endif
+                        % if object.backup_destination in ('local', 'ftp',
+                        'sftp')
+                        <br/>
+                        Directorio:
+                        % if object.backup_destination in ('local'):
+                        ${object.backup_path}
+                        % elif object.backup_destination in ('ftp'):
+                        ${object.ftp_path}
+                        % elif object.backup_destination in ('sftp'):
+                        ${object.sftp_path}
+                        % endif
+                        % endif
+                        <br/>
+                        Tipo de respaldo: ${object.backup_format}
+                        <br/>
+                        Archivo: ${object.backup_filename}
+                    </span>
+                </p>
+            </field>
+        </record>
+        <!--Database backup operation failed email templated-->
+        <record id="mail_template_data_db_backup_failed" model="mail.template">
+            <field name="name">Falla de Respaldo</field>
+            <field name="model_id"
+                   ref="job_backup.model_job_backup"/>
+            <field name="subject">${"Falla durante el respaldo de: " + object.db_name}</field>
+            <field name="email_to">${object.user_id.email_formatted | safe}</field>
+            <field name="body_html" type="xml">
+                <p style="margin: 0px;">
+                    <span>Se informa a ${object.user_id.sudo().name},
+                    </span>
+                    <br/>
+                    <br/>
+                    <span style="margin-top: 8px;">Generación de respaldo
+                        de la base de datos <i>${object.db_name}</i> ha caído
+                        en falla.
+                        <br/>
+                        <br/>
+                        Respaldo : ${object.db_name}
+                        <br/>
+                        Destino:
+                        % if object.backup_destination in ('local'):
+                        <i>Local</i>
+                        % elif object.backup_destination in ('google_drive'):
+                        <i>Google Drive</i>
+                        % elif object.backup_destination in ('ftp'):
+                        <i>FTP Server</i>
+                        % elif object.backup_destination in ('sftp'):
+                        <i>SFTP Server</i>
+                        % endif
+                        % if object.backup_destination in ('local', 'ftp',
+                        'sftp')
+                        <br/>
+                        Backup Path:
+                        % if object.backup_destination in ('local'):
+                        ${object.backup_path}
+                        % elif object.backup_destination in ('ftp'):
+                        ${object.ftp_path}
+                        % elif object.backup_destination in ('sftp'):
+                        ${object.sftp_path}
+                        % endif
+                        % endif
+                        <br/>
+                        Tipo de Respaldo: ${object.backup_format}
+                        <br/>
+                        <br/>
+                        <b>Detalle del error:</b>
+                        <br/>
+                        <i>${object.generated_exception}</i>
+                    </span>
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

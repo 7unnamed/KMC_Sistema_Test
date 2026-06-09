@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_salary_rule_form_inherit_renta_quinta_categoria" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form.inherit.renta.quinta_categoria</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="inherit_id" ref="hr_payroll_community.hr_salary_rule_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='appears_on_payslip']" position="after">
+                <field name="renta_quinta_categoria"/>
+                <field name="proyecta"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

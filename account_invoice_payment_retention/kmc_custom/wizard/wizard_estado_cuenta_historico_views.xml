@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="wizard_estado_cuenta_historico_form_view" model="ir.ui.view">
+        <field name="name">wizard.estado.cuenta.historico.form.view</field>
+        <field name="model">wizard.estado.cuenta.historico</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="partner_id"
+                               required="1"
+                               domain="[('es_cliente', '=', True)]"
+                               options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="generar_estado_cuenta" string="Aceptar" type="object" class="oe_highlight"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

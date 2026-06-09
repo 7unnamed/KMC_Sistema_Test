@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="action_details_sale_order_wizard" model="ir.actions.act_window">
+        <field name="name">Detalle de Ventas Excel</field>
+        <field name="res_model">details.sale.order.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="details_sale_order_wizard_menuitem"
+              name="Detalles de pedidos XLSX"
+              parent="sale.menu_sale_report"
+              action="action_details_sale_order_wizard"
+              sequence="13"/>
+
+</odoo>

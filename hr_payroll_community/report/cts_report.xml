@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="cts_report_action" model="ir.actions.report">
+        <field name="name">CTS</field>
+        <field name="model">cts</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll_community.cts_template</field>
+        <field name="report_file">hr_payroll_community.cts_template</field>
+        <field name="print_report_name">'CTS - %s' % (object.ape_nom or '')</field>
+        <field name="binding_model_id" ref="model_cts"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="cts_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-size: 12px;">
+                            <div class="text-center" id="div_titulo">
+                                <div>
+                                    <span style="font-size: 16px; color: black; text-decoration: underline;" id="titulo">
+                                        LIQUIDACIÓN DE COMPENSACIÓN POR TIEMPO DE SERVICIOS
+                                    </span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 17px; color: #495057;" id="subtitulo">
+                                        (Art.29, TUO D. Leg. N°650 aprobado por D.S. N° 001-97-TR)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- DATOS DEL EMPLEADOR -->
+                            <div style="padding-top: 10px;">
+                                <span style="color: black;">I</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 20px">DATOS DEL EMPLEADOR</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">NOMBRE O RAZÓN SOCIAL</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.razon_social"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">RUC</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.ruc"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">DOMICILIO</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.domicilio"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">REPRESENTANTE LEGAL</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.rep_lega"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;" t-field="o.tipo_doc_rep_legal"/>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.num_doc_rep_legal"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DATOS DEL TRABAJADOR -->
+                            <div style="padding-top: 20px;">
+                                <span style="color: black;">II</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 15px">DATOS DEL TRABAJADOR</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">NOMBRES Y APELLIDOS</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.ape_nom"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;" t-field="o.tipo_doc_trab"/>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.num_doc_trab"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">POSICIÓN - CARGO</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.posicion"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">ENTIDAD BANCARIA</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.ent_bancaria"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">FECHA INGRESO A PLANILLA</span>
+                                    </div>
+                                    <div class="col-7">
+                                        <span style="color: #495057;" t-field="o.fecha_ingreso"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PERÍODO -->
+                            <div style="padding-top: 20px;">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">III</span>
+                                        <span style="color: black; text-decoration: underline; padding-left: 10px">PERÍODO DE SERVICIO QUE SE LIQUIDA</span>
+                                    </div>
+                                    <div class="col-7" style="padding-left: 33px;">
+                                        <t style="color: #495057;" t-esc="o.name.upper()"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CALCULAR FACTORES -->
+                            <div style="padding-top: 20px;">
+                                <span style="color: black;">IV</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 10px">INFORMACIÓN PARA CALCULAR FACTORES</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">4.1</span>
+                                        <span style="color: black; padding-left: 30px">SUELDO BÁSICO</span>
+                                    </div>
+                                    <div class="col-4"/>
+                                    <div class="col-4 text-right">
+                                        <span style="color: #495057;" t-field="o.sueldo_basico"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">4.2</span>
+                                        <span style="color: black; padding-left: 30px">ASIGNACIÓN FAMILIAR</span>
+                                    </div>
+                                    <div class="col-4"/>
+                                    <div class="col-4 text-right">
+                                        <span style="color: #495057;" t-field="o.asignacion_familiar"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span style="color: black;">4.3</span>
+                                        <span style="color: black; padding-left: 30px">PROMEDIO DE BONIFICACIONES</span>
+                                    </div>
+                                    <div class="col-2"/>
+                                    <div class="col-4 text-right">
+                                        <span style="color: #495057;" t-field="o.promedio_bon"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span style="color: black;">4.4</span>
+                                        <span style="color: black; padding-left: 30px">PROMEDIO DE HORAS EXTRA</span>
+                                    </div>
+                                    <div class="col-2"/>
+                                    <div class="col-4 text-right">
+                                        <span style="color: #495057;" t-field="o.promedio_hor"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span style="color: black;">4.5</span>
+                                        <span style="color: black; padding-left: 30px">1/6 ÚLTIMA GRATIFICACIÓN</span>
+                                    </div>
+                                    <div class="col-2"/>
+                                    <div class="col-4 text-right">
+                                        <span style="color: #495057;" t-field="o.grat"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">4.6</span>
+                                        <span style="color: black; padding-left: 30px">BASE IMPONIBLE</span>
+                                    </div>
+                                    <div class="col-4"/>
+                                    <div class="col-4 text-right">
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-6"/>
+                                            <div class="col-6" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <span style="color: #495057;" t-field="o.base_imponible"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">4.7</span>
+                                        <span style="color: black; padding-left: 30px">TIEMPO DE CÓMPUTO</span>
+                                    </div>
+                                    <div class="col-4">
+                                        <span style="color: #495057;" t-field="o.tiempo_computo"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">4.8</span>
+                                        <span style="color: black; padding-left: 30px">INASISTENCIAS Y/O DSCTOS</span>
+                                    </div>
+                                    <div class="col-4">
+                                        <span style="color: #495057;" t-field="o.ina_desc"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- IMPORTE -->
+                            <div style="padding-top: 20px;">
+                                <span style="color: black;">V</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 15px">IMPORTE Y FECHA DE DEPÓSITO</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">5.1</span>
+                                        <span style="color: black; padding-left: 30px">CÁLCULO</span>
+                                    </div>
+                                    <div class="col-4">
+                                        <span style="color: #495057;" t-field="o.calculo_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span style="color: #495057;" t-field="o.calculo_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">5.2</span>
+                                        <span style="color: black; padding-left: 30px">DESCUENTOS</span>
+                                    </div>
+                                    <div class="col-4"/>
+                                    <div class="col-3 text-right">
+                                        <span style="color: #495057;" t-field="o.descuento_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">5.3</span>
+                                        <span style="color: black; padding-left: 30px">IMPORTE DEPOSITADO</span>
+                                    </div>
+                                    <div class="col-4"/>
+                                    <div class="col-3 text-right">
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-6"/>
+                                            <div class="col-6" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <span style="color: black;" t-field="o.importe_depositado"/>
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-6"/>
+                                            <div class="col-6" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                            <div class="col-6"/>
+                                            <div class="col-6" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-5">
+                                        <span style="color: black;">5.4</span>
+                                        <span style="color: black; padding-left: 30px">FECHA DE DEPÓSITO</span>
+                                    </div>
+                                    <div class="col-4">
+                                        <span style="color: #495057;" t-field="o.fch_deposito_texto"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding-top: 20px; line-height: 1;">
+                                <div class="row" style="line-height: 1;">
+                                    <div class="col-2" style="line-height: 1;">
+                                        <span style="color: black; line-height: 1;">SON:</span>
+                                    </div>
+                                    <div class="col-10 text-right" style="line-height: 1;">
+                                        <span style="color: black; line-height: 1;" t-field="o.fecha_cts"/>
+                                    </div>
+                                </div>
+                                <span style="color: black; line-height: 1;" t-field="o.total_texto"/>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-5 text-center" style="margin-top: 150px;">
+                                    <div style="background-color: black; height: 1px;"/>
+                                    <div style="line-height: 1;">
+                                        <span style="color: black; line-height: 1;" t-field="o.ape_nom"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="color: black; line-height: 1;" t-field="o.tipo_doc_trab"/>:
+                                        <span style="color: black; line-height: 1;" t-field="o.num_doc_trab"/>
+                                    </div>
+                                </div>
+                                <div class="col-2"/>
+                                <div class="col-5 text-center">
+                                    <div>
+                                        <div t-if="not o.contract_id.company_id.image_1920" style="height: 150px;"/>
+                                        <img t-if="o.contract_id.company_id.image_1920" t-attf-src="data:image/png;base64,{{o.contract_id.company_id.image_1920}}" style="max-height:150px;"/>
+                                    </div>
+                                    <div style="background-color: black; height: 1px;"/>
+                                    <div style="line-height: 1;">
+                                        <span style="color: black; line-height: 1;" t-field="o.rep_lega"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="color: black; line-height: 1;" t-field="o.tipo_doc_rep_legal"/>:
+                                        <span style="color: black; line-height: 1;" t-field="o.num_doc_rep_legal"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="color: black; line-height: 1;">GERENTE GENERAL</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+    </template>
+
+</odoo>

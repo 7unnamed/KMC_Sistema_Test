@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="informacion_parientes_hr_employee_inherit_form_view_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">informacion.parientes.hr.employee.inherit.form.view.inherit.mosel.custom</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="informacion_parientes.hr_employee_inherit_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bono_destaque']" position="after">
+                <field name="bono_telefono"/>
+                <field name="tasa_impuesto_renta"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

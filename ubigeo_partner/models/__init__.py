@@ -1,0 +1,1 @@
+from . import ubigeo_partner, res_partner

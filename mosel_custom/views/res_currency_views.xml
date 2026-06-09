@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="l10n_pe_currency_view_currency_rate_tree_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">l10n_pe.currency.view.currency.rate.tree.inherit.mosel.custom</field>
+        <field name="model">res.currency.rate</field>
+        <field name="inherit_id" ref="l10n_pe_currency.view_currency_rate_tree_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='rate_pe']" position="attributes">
+                <attribute name="string">TC Venta</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='rate_pe']" position="before">-->
+<!--                <field name="cambio_compra"/>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+</odoo>

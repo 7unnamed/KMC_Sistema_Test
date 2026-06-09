@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="actualizar_rate_pe_order_cron" model="ir.cron">
+        <field name="name">Factura: Actualizar tipo de cambio en facturas</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">1</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model.actualizar_rate_pe()</field>
+        <field name="active" eval="False"/>
+        <field eval="False" name="doall"/>
+    </record>
+
+</odoo>

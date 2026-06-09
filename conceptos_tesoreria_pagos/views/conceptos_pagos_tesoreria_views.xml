@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista de lista -->
+        <record id="view_conceptos_pagos_tesoreria_tree" model="ir.ui.view">
+            <field name="name">conceptos.pagos.tesoreria.tree</field>
+            <field name="model">conceptos.pagos.tesoreria</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="nombre_concepto"/>
+                    <field name="tipo_concepto"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vista de formulario -->
+        <record id="view_conceptos_pagos_tesoreria_form" model="ir.ui.view">
+            <field name="name">conceptos.pagos.tesoreria.form</field>
+            <field name="model">conceptos.pagos.tesoreria</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="nombre_concepto"/>
+                            <field name="tipo_concepto"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Acciones -->
+        <record id="action_conceptos_pagos_tesoreria" model="ir.actions.act_window">
+            <field name="name">Conceptos de Pagos de Tesorería</field>
+            <field name="res_model">conceptos.pagos.tesoreria</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Menú -->
+        <menuitem id="menu_conceptos_pagos_tesoreria" name="Conceptos de Pagos de Tesorería" parent="account.menu_finance_configuration" sequence="15" groups="account.group_account_manager"/>
+        <menuitem id="menu_conceptos_pagos_tesoreria_list" name="Lista" parent="menu_conceptos_pagos_tesoreria" action="action_conceptos_pagos_tesoreria" sequence="1" groups="account.group_account_manager" />
+
+   
+    </data>
+</odoo>

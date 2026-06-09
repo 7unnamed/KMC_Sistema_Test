@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="liquidacion_report_action" model="ir.actions.report">
+        <field name="name">Liquidación</field>
+        <field name="model">liquidacion.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll_community.liquidacion_template</field>
+        <field name="report_file">hr_payroll_community.liquidacion_template</field>
+        <field name="print_report_name">'Liquidación beneficios sociales - %s' % (object.employee_id.name or '')</field>
+        <field name="binding_model_id" ref="model_liquidacion_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="liquidacion_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-size: 11px;">
+                            <div class="text-center">
+                                <span style="font-size: 16px; color: black;">
+                                    LIQUIDACION DE BENEFICIOS SOCIALES
+                                </span>
+                            </div>
+                            <div class="row" style="padding-top: 20px;">
+                                <div class="col-3">
+                                    <div><span style="color: black;">APELLIDOS Y NOMBRES:</span></div>
+                                    <div><span style="color: black;"><t t-esc="o.tipo_doc.upper()"/>:</span></div>
+                                    <div><span style="color: black;">FECHA DE INGRESO:</span></div>
+                                    <div><span style="color: black;">FECHA DE CESE:</span></div>
+                                    <div><span style="color: black;">TIEMPO DE SERVICIO:</span></div>
+                                    <div><span style="color: black;">CATEGORIA:</span></div>
+                                    <div><span style="color: black;">MOTIVO DE CESE:</span></div>
+                                </div>
+                                <div class="col-9">
+                                    <div style="color: #495057;"><t t-esc="o.employee_id.name.upper()"/></div>
+                                    <div style="color: #495057;"><t t-esc="o.employee_id.identification_id.upper()"/></div>
+                                    <div style="color: #495057;"><span t-field="o.fch_ingreso"/></div>
+                                    <div style="color: #495057;"><span t-field="o.fch_cese"/></div>
+                                    <div style="color: #495057;"><t t-esc="o.tiempo_servicio.upper()"/></div>
+                                    <div style="color: #495057;"><t t-esc="o.employee_id.job_title.upper()"/></div>
+                                    <div t-if="o.departure_reason" style="color: #495057;"><t t-esc="o.departure_reason.upper()"/></div>
+                                </div>
+                            </div>
+                            <div class="row text-right" style="padding-top: 20px;" >
+                                <div class="col-6">
+                                    <div><span style="color: black;">SUELDO BASICO</span></div>
+                                    <div><span style="color: black;">ASIGNACION FAMILIAR</span></div>
+                                    <div><span style="color: black;">PROMEDIO DE HORAS EXTRAS</span></div>
+                                    <div><span style="color: black;">PROMEDIO DE BONIFICACIÓN</span></div>
+                                    <div><span style="color: black;">SUB TOTAL</span></div>
+                                    <div><span style="color: black;">PROMEDIO DE GRATIFICACION</span></div>
+                                    <div><span style="color: black;">TOTAL</span></div>
+                                </div>
+                                <div class="col-2">
+                                    <div style="color: #495057;"><span t-field="o.sueldo_basico"/></div>
+                                    <div style="color: #495057;"><span t-field="o.asignacion_familiar"/></div>
+                                    <div style="color: #495057;"><span t-field="o.hora_extra_prom"/></div>
+                                    <div style="color: #495057;"><span t-field="o.bono_prom"/></div>
+                                    <div class="row" style="padding-right: 10px;">
+                                        <div class="col-2"/>
+                                        <div class="col-10" style="background-color: black; height: 1px;"/>
+                                    </div>
+                                    <div style="color: black;"><span t-field="o.sub_total"/></div>
+                                    <div style="color: #495057;"><span t-field="o.grat_prom"/></div>
+                                    <div class="row" style="padding-right: 10px;">
+                                        <div class="col-2"/>
+                                        <div class="col-10" style="background-color: black; height: 1px;"/>
+                                    </div>
+                                    <div style="color: black;"><span t-field="o.total"/></div>
+                                    <div class="row" style="padding-right: 10px;">
+                                        <div class="col-2"/>
+                                        <div class="col-10" style="background-color: black; height: 1px;"/>
+                                    </div>
+                                    <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                        <div class="col-2"/>
+                                        <div class="col-10" style="background-color: black; height: 1px;"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr/>
+                            <div>
+                                <div>
+                                    <span style="color: black; text-decoration: underline;">01. COMPENSACIÓN POR TIEMPO DE SERVICIOS</span>
+                                </div>
+                                <div class="row" t-if="o.cts_abonada">
+                                    <div class="col-4">
+                                        <span t-field="o.cts_abonada" style="color: black;"/>
+                                    </div>
+                                    <div class="col-8">
+                                        <t t-foreach="o.employee_id.bank_account_ids" t-as="account">
+                                            <t t-if="account.hr_tipo_mov == 'CTS'">
+                                                DEPOSITADO EN BCO: <span t-field="account.bank_id.name" style="color: black;"/>
+                                            </t>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span t-field="o.cts_por_abonar" style="color: black;"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span t-field="o.cts_por_abonar_meses" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.cts_por_abonar_meses_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.cts_por_abonar_meses_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row" t-if="o.cts_por_abonar_dias_monto">
+                                    <div class="col-4">
+                                        <span t-field="o.cts_por_abonar_dias" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.cts_por_abonar_dias_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.cts_por_abonar_dias_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row" t-if="o.cts_descuento_monto">
+                                    <div class="col-4">
+                                        <span t-field="o.cts_descuento_dias_texto" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.cts_descuento_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        (<span t-field="o.cts_descuento_monto"/>)
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-7"/>
+                                    <div class="col-3 text-right">
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <span style="color: black;" t-field="o.cts_por_abonar_total_monto"/>
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding-top: 20px;">
+                                <div>
+                                    <span style="color: black; text-decoration: underline;">02. GRATIFICACIONES TRUNCAS</span>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span t-field="o.gratificacion_por_abonar" style="color: black;"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span t-field="o.gratificacion_por_abonar_meses" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.gratificacion_por_abonar_meses_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.gratificacion_por_abonar_meses_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row" name="gratificaciones_dias" t-if="o.gratificacion_por_abonar_dias_monto">
+                                    <div class="col-4">
+                                        <span t-field="o.gratificacion_por_abonar_dias" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.gratificacion_por_abonar_dias_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.gratificacion_por_abonar_dias_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row" t-if="o.gratificacion_descuento_monto">
+                                    <div class="col-4">
+                                        <span t-field="o.gratificacion_descuento_dias_texto" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.gratificacion_descuento_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        (<span t-field="o.gratificacion_descuento_monto"/>)
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">(BONIF.EXTRAORD. LEY 29351)</span>
+                                    </div>
+                                    <div class="col-3"/>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.gratificacion_por_abonar_bonificacion"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-7"/>
+                                    <div class="col-3 text-right">
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <span t-field="o.gratificacion_por_abonar_total_monto" style="color: black;"/>
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="padding-top: 20px;">
+                                <div>
+                                    <span style="color: black; text-decoration: underline;">03. VACACIONES TRUNCAS</span>
+                                </div>
+                                <t t-if="o.vacaciones_anteriores">
+                                    <div t-foreach="o.get_vacaciones_anteriores()" t-as="vac_ant" style="margin-bottom: 20px;">
+                                        <div>
+                                            <span style="color: black;"><t t-esc="vac_ant['periodo_texto']"/></span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <span style="color: black;"><t t-esc="vac_ant['cantidad_texto']"/></span>
+                                            </div>
+                                            <div class="col-3">
+                                                <span><t t-esc="vac_ant['formula_texto']"/></span>
+                                            </div>
+                                            <div class="col-3 text-right">
+                                                <span><t t-esc="vac_ant['monto']" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span t-field="o.vacaciones_por_abonar" style="color: black;"/>
+                                    </div>
+                                </div>
+                                <div class="row" t-if="o.vacaciones_por_abonar_anos_monto">
+                                    <div class="col-4">
+                                        <span t-field="o.vacaciones_por_abonar_anos" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.vacaciones_por_abonar_anos_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.vacaciones_por_abonar_anos_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row" t-if="o.vacaciones_por_abonar_meses_monto">
+                                    <div class="col-4">
+                                        <span t-field="o.vacaciones_por_abonar_meses" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.vacaciones_por_abonar_meses_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.vacaciones_por_abonar_meses_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row" t-if="o.vacaciones_por_abonar_dias_monto">
+                                    <div class="col-4">
+                                        <span t-field="o.vacaciones_por_abonar_dias" style="color: black;"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <span t-field="o.vacaciones_por_abonar_dias_formula"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        <span t-field="o.vacaciones_por_abonar_dias_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-7"/>
+                                    <div class="col-3 text-right">
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <span style="color: black;" t-field="o.vacaciones_por_abonar_subtotal_monto"/>
+                                    </div>
+                                </div>
+                                <div class="row" name="afp">
+                                    <div class="col-4"/>
+                                    <div class="col-3 text-right">
+                                        <span style="color: black;" t-field="o.nombre_afp"/>
+                                    </div>
+                                    <div class="col-3 text-right">
+                                        (<span t-field="o.vacaciones_por_abonar_afp_monto"/>)
+                                    </div>
+                                </div>
+                                <div class="row" name="total_vac">
+                                    <div class="col-7"/>
+                                    <div class="col-3 text-right">
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <span style="color: black;" t-field="o.vacaciones_por_abonar_total_monto"/>
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div name="adicional"/>
+                            <div style="padding-top: 20px;">
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">MONTO TOTAL</span>
+                                    </div>
+                                    <div class="col-3"/>
+                                    <div class="col-3 text-right">
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <span style="color: black;" t-field="o.liquidacion_total"/>
+                                        <div class="row" style="padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                        <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                            <div class="col-5"/>
+                                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="font-size: 12px;">
+                                    <span>Essalud 9% </span>
+                                    <t t-set="essalud_total" t-value="o.vacaciones_por_abonar_subtotal_monto"/>
+                                    <t t-set="essalud_por" t-value="essalud_total * 0.09"/>
+                                    <span style="padding-left: 5px;">
+                                        <t style="color: black;" t-esc="essalud_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>:
+                                    </span>
+                                    <span style="padding-left: 10px;">
+                                        <t style="color: black;" t-esc="essalud_por" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                    </span>
+                                </div>
+                                <div style="margin-top: 10px;">
+                                    <span style="color: black;" t-field="o.liquidacion_total_texto"/>
+                                </div>
+                            </div>
+                            <t t-if=" o.employee_id.monto_art_57 &gt; 0 or o.employee_id.renta_5ta_art_57 &gt; 0 or o.employee_id.neto_art_57 &gt; 0">
+                                <div style="padding-top: 20px;">
+                                    <div>
+                                        <span style="color: black; text-decoration: underline;">04. ARTICULO 57° DECRETO SUPREMO N° 001-97-TR / LIBERALIDAD COMPENSATORIA</span>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span style="color: black;">MONTO ARTICULO 57°</span>
+                                        </div>
+                                        <div class="col-3"/>
+                                        <div class="col-3 text-right">
+                                            <span style="color: black;">
+                                                <span t-field="o.employee_id.monto_art_57"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span style="color: black;">RENTA 5TA ARTICULO 57°</span>
+                                        </div>
+                                        <div class="col-3"/>
+                                        <div class="col-3 text-right">
+                                            <span style="color: black;">
+                                                <span t-field="o.employee_id.renta_5ta_art_57"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <span style="color: black;">NETO ARTICULO 57°</span>
+                                        </div>
+                                        <div class="col-3"/>
+                                        <div class="col-3 text-right">
+                                            <span style="color: black;">
+                                                <span t-field="o.employee_id.neto_art_57"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <!-- Separador similar a las otras secciones -->
+<!--                                    <div class="row" style="padding-right: 10px;">-->
+<!--                                        <div class="col-5"/>-->
+<!--                                        <div class="col-7" style="background-color: black; height: 1px;"/>-->
+<!--                                    </div>-->
+                                </div>
+                            </t>
+
+                            <div style="padding-top: 40px;">
+                                <div class="text-center">
+                                    <span style="color: black;">
+                                        QUE RECIBO DE LA EMPRESA <span style="color: black;" t-field="o.nombre_empresa"/> POR CONCEPTO DE MI LIQUIDACIÓN DE BENEFICIOS SOCIALES, NO TENIENDO NADA MÁS QUE RECLAMAR POR DICHOS CONCEPTOS, FIRMO LA PRESENTE LIQUIDACIÓN A MI ENTERA SATISFACCIÓN Y LIBERTAD.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="row">
+                                    <div class="col-4 text-center">
+                                        <div style="height: 100px; border-bottom: 1px solid black;"/>
+                                        <div>
+                                            <span style="color: black;"><t t-esc="o.employee_id.name.upper()"/></span>
+                                        </div>
+                                        <div>
+                                            <span style="color: black;"><t t-esc="o.tipo_doc.upper()"/></span>
+                                            <span style="color: black;"><t t-esc="o.employee_id.identification_id.upper()"/></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-4"/>
+                                    <div class="col-4 text-end">
+                                        <div style="padding-top: 50px;">
+                                            <span style="color: black;"><t t-esc="o.fecha_cese_texto"/></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+    </template>
+
+</odoo>

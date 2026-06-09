@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="liquidacion_wizard_form_view" model="ir.ui.view">
+        <field name="name">liquidacion.wizard.form.view</field>
+        <field name="model">liquidacion.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="employee_id" domain="[('active', '=', False)]"
+                           required="1" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+
+                    <group string="Tiempo de Servicio">
+                        <div class="alert alert-info" role="alert">
+                            Recuerde que si rellena los campos inferiores, el <strong>Tiempo de Servicio</strong> tomará los valores digitados.
+                        </div>
+                        <field name="anio"/>
+                        <field name="mes"/>
+                        <field name="dia"/>
+                    </group>
+                </group>
+                <group invisible="1" name="informacion">
+                    <group>
+                        <field name="fch_ingreso"/>
+                        <field name="fch_cese"/>
+                        <field name="tiempo_servicio"/>
+                        <field name="departure_reason"/>
+                        <field name="currency_id"/>
+                    </group>
+                    <group>
+                        <field name="sueldo_basico"/>
+                        <field name="asignacion_familiar"/>
+                        <field name="hora_extra_prom"/>
+                        <field name="bono_prom"/>
+                        <field name="sub_total"/>
+                        <field name="grat_prom"/>
+                        <field name="total"/>
+                    </group>
+                    <group>
+                        <field name="cts_abonada"/>
+                        <field name="cts_por_abonar"/>
+                        <field name="cts_por_abonar_meses"/>
+                        <field name="cts_por_abonar_meses_formula"/>
+                        <field name="cts_por_abonar_meses_monto"/>
+                        <field name="cts_por_abonar_dias"/>
+                        <field name="cts_por_abonar_dias_formula"/>
+                        <field name="cts_por_abonar_dias_monto"/>
+                        <field name="cts_descuento_dias"/>
+                        <field name="cts_descuento_dias_texto"/>
+                        <field name="cts_descuento_formula"/>
+                        <field name="cts_descuento_monto"/>
+                        <field name="cts_por_abonar_total_monto"/>
+                    </group>
+                    <group>
+                        <field name="gratificacion_por_abonar"/>
+                        <field name="gratificacion_por_abonar_meses"/>
+                        <field name="gratificacion_por_abonar_meses_formula"/>
+                        <field name="gratificacion_por_abonar_meses_monto"/>
+                        <field name="gratificacion_por_abonar_dias"/>
+                        <field name="gratificacion_por_abonar_dias_formula"/>
+                        <field name="gratificacion_por_abonar_dias_monto"/>
+                        <field name="gratificacion_descuento_dias"/>
+                        <field name="gratificacion_descuento_dias_texto"/>
+                        <field name="gratificacion_descuento_formula"/>
+                        <field name="gratificacion_descuento_monto"/>
+                        <field name="gratificacion_por_abonar_bonificacion"/>
+                        <field name="gratificacion_por_abonar_total_monto"/>
+                    </group>
+                    <group>
+                        <field name="vacaciones_anteriores"/>
+                        <field name="vacaciones_por_abonar"/>
+                        <field name="vacaciones_por_abonar_anos"/>
+                        <field name="vacaciones_por_abonar_anos_formula"/>
+                        <field name="vacaciones_por_abonar_anos_monto"/>
+                        <field name="vacaciones_por_abonar_meses"/>
+                        <field name="vacaciones_por_abonar_meses_formula"/>
+                        <field name="vacaciones_por_abonar_meses_monto"/>
+                        <field name="vacaciones_por_abonar_dias"/>
+                        <field name="vacaciones_por_abonar_dias_formula"/>
+                        <field name="vacaciones_por_abonar_dias_monto"/>
+                        <field name="vacaciones_por_abonar_subtotal_monto"/>
+                        <field name="vacaciones_por_abonar_afp_monto"/>
+                        <field name="vacaciones_por_abonar_total_monto"/>
+                        <field name="liquidacion_total"/>
+                        <field name="liquidacion_total_texto"/>
+                        <field name="rem_computable"/>
+                        <field name="nombre_afp"/>
+                        <field name="nombre_empresa"/>
+                        <field name="tipo_doc"/>
+                        <field name="fecha_cese_texto"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="liquidar" string="Liquidar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

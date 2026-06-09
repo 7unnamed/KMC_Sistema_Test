@@ -1,0 +1,69 @@
+<odoo>
+    <record id="view_projected_flow_tree" model="ir.ui.view">
+        <field name="name">projected.flow.tree</field>
+        <field name="model">kmc.projected.flow</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_projected_flow_form" model="ir.ui.view">
+        <field name="name">projected.flow.form</field>
+        <field name="model">kmc.projected.flow</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="generar" string="Generar" type="object" class="oe_highlight"/>
+                    <button name="generate_excel_report" string="Generar Excel" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" force_save="1" attrs="{'invisible': [('name', '=', '/')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" invisible="1"/>
+                            <field name="date_from" required="1"/>
+                            <field name="date_to" required="1"/>
+
+                        </group>
+                    </group>
+                    <separator string="Detalle"/>
+                    <field name="line_ids" readonly="1" force_save="1" >
+                        <tree default_order = "category asc">
+                            <field name="category"/>
+                            <field name="account_account_id"/>
+                            <field name="amount_pen_friday_1"/>
+                            <field name="amount_usd_friday_1"/>
+                            <field name="amount_pen_friday_2"/>
+                            <field name="amount_usd_friday_2"/>
+                            <field name="amount_pen_friday_3"/>
+                            <field name="amount_usd_friday_3"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="projected_flow_open_action" model="ir.actions.act_window">
+        <field name="name">Flujo Proyectado</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">kmc.projected.flow</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <menuitem id="projected_flow_menuitem"
+              name="Flujo Proyectado"
+              parent="account.menu_finance_reports"
+              action="projected_flow_open_action"
+              sequence="220"/>
+
+</odoo>

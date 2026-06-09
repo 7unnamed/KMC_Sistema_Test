@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_payslip_inherited_view_renta_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">hr.payslip.inherited.view.renta.inherit.mosel.custom</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="renta_quinta_categoria.hr_payslip_inherited_view_renta"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='renta_quinta_retencion_mensual']" position="before">
+                <field name="retenciones_meses_anteriores" readonly="1" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='renta_quinta_retencion_mensual']" position="attributes">
+                <attribute name="string">Retención mes presente</attribute>
+            </xpath>
+            <xpath expr="//page[@name='renta_quinta']/group" position="inside">
+                <group string="Detalles del cálculo">
+                    <field name="calculo_detallado_ids" readonly='1' nolabel="1">
+                        <tree>
+                            <field name="salary_rule_id"/>
+                            <field name="amount"/>
+                            <field name="porcentaje"/>
+                            <field name="total" sum="Total"/>
+                        </tree>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

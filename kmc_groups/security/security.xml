@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+
+    <record model="ir.module.category" id="module_kmc_groups">
+        <field name="name">Grupos KMC</field>
+        <field name="description">Grupos Especiales para asignación de botones.</field>
+        <field name="sequence">21</field>
+    </record>
+
+    <record id="button_invoices" model="res.groups">
+        <field name="name">Acceso Cancelar Button</field>
+        <field name="category_id" ref="kmc_groups.module_kmc_groups"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</data>
+</odoo>

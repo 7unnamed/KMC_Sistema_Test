@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="crear_contacto_groups" model="res.groups">
+        <field name="name">Puede crear/editar registros en el módulo de contactos.</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="crear_producto_groups" model="res.groups">
+        <field name="name">Puede crear/editar productos en el módulo de inventario.</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+</odoo>

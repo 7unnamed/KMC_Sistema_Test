@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+     <record id="action_report_employee_certificate" model="ir.actions.report">
+        <field name="name">Certificado de Trabajo</field>
+        <field name="model">certificado.trabajo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll_community.report_employee_certificate</field>
+        <field name="report_file">hr_payroll_community.report_employee_certificate</field>
+        <field name="print_report_name">'Certificado_%s' % (object.employee_ids.name)</field>
+        <field name="binding_model_id" ref="model_certificado_trabajo"/>
+        <field name="binding_type">report</field>
+    </record>
+
+
+
+    <template id="report_employee_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wizard">
+                <t t-set="fecha_emision" t-value="wizard.fecha_emision"/>
+                <t t-set="company" t-value="wizard.company_id"/>
+                <t t-set="employee" t-value="wizard.employee_ids"/>
+
+                <t t-foreach="wizard.employee_ids" t-as="o">
+                    <t t-call="web.external_layout">
+                        <main>
+                            <div class="page">
+
+                                <br/>
+                                <br/>
+                                <br/>
+                                <div style="text-align:center;">
+                                    <h2 style="margin-bottom: 20px;">CERTIFICADO DE TRABAJO</h2>
+                                </div>
+
+                                <br/>
+
+                                <p>
+                                    El que suscribe, en representación de <strong><t t-esc="company.name"/></strong>,
+                                    con RUC <t t-esc="company.vat or ''"/>,
+                                </p>
+
+                                <p style="text-align:center; font-weight:bold; margin-top: 28px;">
+                                    CERTIFICA que:
+                                </p>
+
+                                <p style="text-align:center; font-size:22px; font-weight:bold;">
+                                    <t t-esc="employee.name"/>
+                                </p>
+
+                                <t t-set="meses_es" t-value="{
+                                    1: 'enero', 2: 'febrero', 3: 'marzo', 4: 'abril',
+                                    5: 'mayo', 6: 'junio', 7: 'julio', 8: 'agosto',
+                                    9: 'septiembre', 10: 'octubre', 11: 'noviembre', 12: 'diciembre'
+                                }"/>
+
+                                <p>
+                                    Identificado con DNI N° <t t-esc="employee.identification_id or ''"/>, ha laborado en esta empresa
+                                    desde
+                                    <t t-if="employee.first_contract_date">
+                                        <t t-set="fecha_inicio" t-value="employee.first_contract_date"/>
+                                        <t t-esc="'%02d de %s del %d' % (fecha_inicio.day, meses_es[fecha_inicio.month], fecha_inicio.year)"/>
+                                    </t>
+                                    <t t-if="not employee.first_contract_date"> __________ </t>
+
+                                    hasta el
+                                    <t t-if="employee.end_date_contract">
+                                        <t t-set="fecha_fin" t-value="employee.end_date_contract"/>
+                                        <t t-esc="'%02d de %s del %d' % (fecha_fin.day, meses_es[fecha_fin.month], fecha_fin.year)"/>
+                                    </t>
+                                    <t t-if="not employee.end_date_contract">
+                                        hasta la fecha de emisión del presente documento
+                                    </t>,
+                                    desempeñándose como último puesto de
+                                    <strong><t t-esc="employee.job_title or ''"/></strong>.
+                                </p>
+
+                                <p>
+                                    Se expide el presente certificado, de acuerdo con el Decreto Supremo N° 001-96-TR,
+                                    para los fines que crea conveniente el interesado.
+                                </p>
+
+                                <p style="text-align:right; margin-top: 40px;">
+                                    Lima,
+                                    <t t-if="wizard.fecha_emision">
+                                        <t t-set="fem" t-value="wizard.fecha_emision"/>
+                                        <t t-esc="'%02d de %s del %d' % (fem.day, meses_es[fem.month], fem.year)"/>
+                                    </t>
+                                    <t t-if="not wizard.fecha_emision">________________</t>
+                                </p>
+
+                                <br/><br/><br/>
+
+<!--                                <p style="text-align:center;">-->
+<!--                                    ______________________________<br/>-->
+<!--                                    <strong><t t-esc="company.name"/></strong><br/>-->
+<!--                                    Gerente General-->
+<!--                                </p>-->
+
+                                <div style="text-align:center;">
+                                    <div>
+                                        <div t-if="not o.company_id.image_1920" style="height: 150px;"/>
+                                        <img t-if="o.company_id.image_1920" t-attf-src="data:image/png;base64,{{o.contract_id.company_id.image_1920}}" style="max-height:150px;"/>
+                                    </div>
+<!--                                    <div style="background-color: black; height: 1px; width: 30%; text-align: center;"/>-->
+                                    <p style="text-align:center;">
+                                        ______________________________________
+                                    </p>
+                                    <div style="line-height: 1; margin-top: 5px;">
+                                        <span style="line-height: 1;" t-field="o.company_id.representante_id"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="line-height: 1;" t-field="o.company_id.representante_id.l10n_latam_identification_type_id"/>:
+                                        <span style="line-height: 1;" t-field="o.company_id.representante_id.vat"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="line-height: 1;">GERENTE GENERAL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

@@ -1,0 +1,33 @@
+<odoo>
+    <record id="product_capital_fin" model="product.template">
+        <field name="name">Capital de Financiamiento</field>
+        <field name="default_code">CAPITAL_FIN</field>
+        <field name="type">service</field>
+        <field name="financing_product">True</field>
+        <field name="categ_id" ref="product.product_category_all"/>
+        <field name="property_account_income_id" ref="account.data_account_type_current_liabilities"/>
+    </record>
+
+    <record id="product_interest_fin" model="product.template">
+        <field name="name">Intereses de Financiamiento</field>
+        <field name="default_code">INTERES_FIN</field>
+        <field name="type">service</field>
+        <field name="financing_product">True</field>
+        <field name="categ_id" ref="product.product_category_all"/>
+        <field name="property_account_income_id" ref="account.data_account_type_expenses"/>
+    </record>
+
+
+    <record id="tax_financing_capital" model="account.tax">
+        <field name="name">Capital Financiamiento</field>
+        <field name="amount">0</field>
+        <field name="type_tax_use">purchase</field>
+    </record>
+
+    <record id="tax_financing_interest" model="account.tax">
+        <field name="name">Interés Financiamiento</field>
+        <field name="amount">0</field>
+        <field name="type_tax_use">purchase</field>
+    </record>
+
+</odoo>

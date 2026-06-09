@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="tipo_adelanto_tree_view" model="ir.ui.view">
+        <field name="name">tipo.adelanto.tree.view</field>
+        <field name="model">tipo.adelanto</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="incluir_bono"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="tipo_adelanto_form_view" model="ir.ui.view">
+        <field name="name">tipo.adelanto.form.view</field>
+        <field name="model">tipo.adelanto</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Bono destaque">
+                            <field name="incluir_bono"/>
+                            <field name="por_bono" attrs="{'invisible': [('incluir_bono', '=', False)]}"/>
+                        </group>
+                        <group string="Adelantos">
+                            <field name="incluir_adelanto"/>
+                            <field name="por_adelanto" attrs="{'invisible': [('incluir_adelanto', '=', False)]}"/>
+                        </group>
+                        <group string="Prestamos">
+                            <field name="incluir_prestamo"/>
+                            <field name="por_prestamo" attrs="{'invisible': [('incluir_prestamo', '=', False)]}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

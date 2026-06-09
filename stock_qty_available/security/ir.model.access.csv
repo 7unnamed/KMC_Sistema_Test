@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_qty_available_stock_qty_available,stock_qty_available.stock_qty_available,model_stock_qty_available_stock_qty_available,base.group_user,1,1,1,1

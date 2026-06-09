@@ -1,0 +1,11 @@
+# sudo git clone --depth 1 --branch 12.0 https://gitlab.com/dreygoi04/anka_extras.git
+# sudo git clone --depth 1 --branch anka https://gitlab.com/dreygoi04/anka_localizacion.git
+# sudo git clone --depth 1 --branch anka https://gitlab.com/dreygoi04/anka_account.git
+# sudo git clone --depth 1 --branch anka https://gitlab.com/dreygoi04/anka_tesoreria.git
+# sudo git clone --depth 1 --branch anka https://gitlab.com/dreygoi04/anka_pos.git
+# sudo git clone --depth 1 --branch anka https://gitlab.com/dreygoi04/anka_website.git
+# sudo git clone --depth 1 --branch master https://gitlab.com/dreygoi04/anka_ple_sunat.git
+# sudo git clone --depth 1 --branch anka https://gitlab.com/dreygoi04/anka_branch.git
+# sudo git clone --depth 1 --branch master https://gitlab.com/Industria04/perudata.git
+# sudo git clone --depth 1 --branch master https://gitlab.com/dreygoi04/olth.git
+# sudo git clone --depth 1 --branch master https://gitlab.com/dreygoi04/anka_sombrero.git

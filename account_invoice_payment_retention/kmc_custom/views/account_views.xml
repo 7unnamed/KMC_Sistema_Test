@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="linea_credito_server_action" model="ir.actions.server">
+        <field name="name">Línea de crédito</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_linea_credito()</field>
+    </record>
+
+    <record id="transferencia_gratuita_open_action" model="ir.actions.act_window">
+        <field name="name">Transferencias gratuitas</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.transferencia.gratuita</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="cuenta_por_cobrar_vencido_server_action" model="ir.actions.server">
+        <field name="name">Cuenta por cobrar</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_cuenta_por_cobrar()</field>
+    </record>
+
+    <record id="cuenta_por_pagar_server_action" model="ir.actions.server">
+        <field name="name">Cuenta por pagar</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_cuenta_por_pagar()</field>
+    </record>
+
+    <record id="config_gasto_servicio_tercero_server_action" model="ir.actions.server">
+        <field name="name">Gastos servicios terceros</field>
+        <field name="model_id" ref="kmc_custom.model_config_gasto_servicio_tercero"/>
+        <field name="binding_model_id" ref="kmc_custom.model_config_gasto_servicio_tercero"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_config_gasto_servicio_tercero()</field>
+    </record>
+
+    <record id="config_formato_comparativo_server_action" model="ir.actions.server">
+        <field name="name">Resultados integrales comparativos</field>
+        <field name="model_id" ref="kmc_custom.model_config_formato_comparativo"/>
+        <field name="binding_model_id" ref="kmc_custom.model_config_formato_comparativo"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_config_formato_comparativo()</field>
+    </record>
+
+    <record id="config_gasto_servicio_tercero_open_action" model="ir.actions.act_window">
+        <field name="name">Gastos servicios terceros</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">config.gasto.servicio.tercero</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="config_formato_comparativo_open_action" model="ir.actions.act_window">
+        <field name="name">Resultados integrales comparativos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">config.formato.comparativo</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="gasto_servicio_tercero_open_action" model="ir.actions.act_window">
+        <field name="name">Gastos servicios terceros</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.gasto.servicio.tercero</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="formato_comparativo_server_action" model="ir.actions.server">
+        <field name="name">Resultados integrales comparativos</field>
+        <field name="model_id" ref="kmc_custom.model_config_formato_comparativo"/>
+        <field name="binding_model_id" ref="kmc_custom.model_config_formato_comparativo"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_formato_comparativo()</field>
+    </record>
+
+    <record id="proyeccion_cuenta_cobrar_soles_server_action" model="ir.actions.server">
+        <field name="name">Proyección cuentas por cobrar soles</field>
+        <field name="model_id" ref="kmc_custom.model_proyeccion_cuenta_cobrar_soles"/>
+        <field name="binding_model_id" ref="kmc_custom.model_proyeccion_cuenta_cobrar_soles"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_generar_reporte()</field>
+    </record>
+
+    <record id="proyeccion_cuenta_pagar_soles_server_action" model="ir.actions.server">
+        <field name="name">Proyección cuentas por pagar soles</field>
+        <field name="model_id" ref="kmc_custom.model_proyeccion_cuenta_pagar_soles"/>
+        <field name="binding_model_id" ref="kmc_custom.model_proyeccion_cuenta_pagar_soles"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_generar_reporte()</field>
+    </record>
+
+    <record id="proyeccion_cuenta_pagar_dolares_server_action" model="ir.actions.server">
+        <field name="name">Proyección cuentas por pagar dolares</field>
+        <field name="model_id" ref="kmc_custom.model_proyeccion_cuenta_pagar_dolares"/>
+        <field name="binding_model_id" ref="kmc_custom.model_proyeccion_cuenta_pagar_dolares"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_generar_reporte()</field>
+    </record>
+
+    <record id="proyeccion_cuenta_pagar_honorarios_server_action" model="ir.actions.server">
+        <field name="name">Proyección cuentas por pagar honorarios</field>
+        <field name="model_id" ref="kmc_custom.model_proyeccion_cuenta_pagar_honorarios"/>
+        <field name="binding_model_id" ref="kmc_custom.model_proyeccion_cuenta_pagar_honorarios"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_generar_reporte()</field>
+    </record>
+
+    <record id="libro_auxiliar_open_action" model="ir.actions.act_window">
+        <field name="name">Libro auxiliar</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">libro.auxiliar</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="control_despacho_filtro_open_action" model="ir.actions.act_window">
+        <field name="name">Control de despacho</field>
+        <field name="res_model">control.despacho.filtro.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_estado_cuenta_cliente_open_action" model="ir.actions.act_window">
+        <field name="name">Estado de cuenta de clientes</field>
+        <field name="res_model">wizard.estado.cuenta.cliente</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_estado_cuenta_historico_open_action" model="ir.actions.act_window">
+        <field name="name">Estado de cuenta histórico</field>
+        <field name="res_model">wizard.estado.cuenta.historico</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_comprobante_retencion_open_action" model="ir.actions.act_window">
+        <field name="name">Comprobantes de retención</field>
+        <field name="res_model">wizard.comprobante.retencion</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_comprobante_percepcion_open_action" model="ir.actions.act_window">
+        <field name="name">Comprobantes de percepción</field>
+        <field name="res_model">wizard.comprobante.percepcion</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_reporte_detraccion_open_action" model="ir.actions.act_window">
+        <field name="name">Reporte detracción</field>
+        <field name="res_model">wizard.reporte.detraccion</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="kmc_venta_historica_open_action" model="ir.actions.act_window">
+        <field name="name">Ventas histórica</field>
+        <field name="res_model">kmc.venta.historica</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="wizard_cargar_kmc_venta_historica_open_action" model="ir.actions.act_window">
+        <field name="name">Cargar ventas históricas</field>
+        <field name="res_model">wizard.cargar.kmc.venta.historica</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="kmc_factura_historica_open_action" model="ir.actions.act_window">
+        <field name="name">Facturas históricas</field>
+        <field name="res_model">kmc.factura.historica</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="wizard_cargar_kmc_factura_historica_open_action" model="ir.actions.act_window">
+        <field name="name">Cargar facturas históricas</field>
+        <field name="res_model">wizard.cargar.kmc.factura.historica</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="linea_credito_menuitem"
+              name="Líneas de Crédito"
+              parent="account.menu_finance_reports"
+              action="linea_credito_server_action"
+              sequence="120"/>
+
+    <menuitem id="transferencia_gratuita_menuitem"
+              name="Transferencias gratuitas"
+              parent="account.menu_finance_reports"
+              action="transferencia_gratuita_open_action"
+              sequence="130"/>
+
+    <menuitem id="cuenta_por_cobrar_vencido_menuitem"
+              name="Cuenta por cobrar"
+              parent="account.menu_finance_reports"
+              action="cuenta_por_cobrar_vencido_server_action"
+              sequence="140"/>
+
+    <menuitem id="cuenta_por_pagar"
+              name="Cuenta por pagar"
+              parent="account.menu_finance_reports"
+              action="cuenta_por_pagar_server_action"
+              sequence="145"/>
+
+    <menuitem id="gasto_servicio_tercero_menuitem"
+              name="Gastos servicios terceros"
+              parent="account.menu_finance_reports"
+              action="gasto_servicio_tercero_open_action"
+              sequence="150"/>
+
+    <menuitem id="formato_comparativo_menuitem"
+              name="Resultados integrales comparativos"
+              parent="account.menu_finance_reports"
+              action="formato_comparativo_server_action"
+              sequence="160"/>
+
+    <menuitem id="proyeccion_cuenta_cobrar_soles_menuitem"
+              name="Proyección cuentas por cobrar soles"
+              parent="account.menu_finance_reports"
+              action="proyeccion_cuenta_cobrar_soles_server_action"
+              sequence="170"/>
+
+    <menuitem id="proyeccion_cuenta_pagar_soles_menuitem"
+              name="Proyección cuentas por pagar soles"
+              parent="account.menu_finance_reports"
+              action="proyeccion_cuenta_pagar_soles_server_action"
+              sequence="180"/>
+
+    <menuitem id="proyeccion_cuenta_pagar_dolares_menuitem"
+              name="Proyección cuentas por pagar dólares"
+              parent="account.menu_finance_reports"
+              action="proyeccion_cuenta_pagar_dolares_server_action"
+              sequence="190"/>
+
+    <menuitem id="proyeccion_cuenta_pagar_honorarios_menuitem"
+              name="Proyección cuentas por pagar honorarios"
+              parent="account.menu_finance_reports"
+              action="proyeccion_cuenta_pagar_honorarios_server_action"
+              sequence="200"/>
+
+    <menuitem id="control_despacho_filtro_menuitem"
+              name="Control de despacho"
+              parent="account.menu_finance_reports"
+              action="control_despacho_filtro_open_action"
+              sequence="210"/>
+
+    <menuitem id="estado_cuenta_cliente_menuitem"
+              name="Estado de cuenta de clientes"
+              parent="account.menu_finance_reports"
+              action="wizard_estado_cuenta_cliente_open_action"
+              sequence="220"/>
+
+    <menuitem id="estado_cuenta_historico_cliente_menuitem"
+              name="Estado de cuenta histórico"
+              parent="account.menu_finance_reports"
+              action="wizard_estado_cuenta_historico_open_action"
+              sequence="221"/>
+
+    <menuitem id="comprobante_de_retencion_menuitem"
+              name="Comprobantes de retención"
+              parent="account.menu_finance_reports"
+              action="wizard_comprobante_retencion_open_action"
+              sequence="230"/>
+
+    <menuitem id="comprobante_de_percepcion_menuitem"
+              name="Comprobantes de percepción"
+              parent="account.menu_finance_reports"
+              action="wizard_comprobante_percepcion_open_action"
+              sequence="240"/>
+
+    <menuitem id="reporte_detraccion_menuitem"
+              name="Reporte detracción"
+              parent="account.menu_finance_reports"
+              action="wizard_reporte_detraccion_open_action"
+              sequence="250"/>
+
+    <menuitem id="config_informes_menuitem"
+              name="Informes"
+              parent="account.menu_finance_configuration"
+              sequence="30"/>
+
+    <menuitem id="config_gasto_servicio_tercero_menuitem"
+              name="Gastos servicios terceros"
+              parent="config_informes_menuitem"
+              action="config_gasto_servicio_tercero_server_action"
+              sequence="1"/>
+
+    <menuitem id="config_formato_comparativo_menuitem"
+              name="Resultados integrales comparativos"
+              parent="config_informes_menuitem"
+              action="config_formato_comparativo_server_action"
+              sequence="2"/>
+
+    <menuitem id="libro_auxiliar_menuitem"
+              name="Libro auxiliar"
+              parent="l10n_pe_ple.menu_report_ple"
+              sequence="106"
+              action="libro_auxiliar_open_action"/>
+
+    <menuitem id="kmc_venta_historica_menuitem"
+              name="Ventas históricas"
+              action="kmc_venta_historica_open_action"
+              parent="account.menu_finance_receivables"
+              sequence="4"/>
+
+    <menuitem id="cargar_kmc_venta_historica_menuitem"
+              name="Cargar ventas históricas"
+              action="wizard_cargar_kmc_venta_historica_open_action"
+              parent="account.menu_finance_receivables"
+              sequence="4"/>
+
+    <menuitem id="kmc_factura_historica_menuitem"
+              name="Facturas históricas"
+              action="kmc_factura_historica_open_action"
+              parent="account.menu_finance_receivables"
+              sequence="4"/>
+
+    <menuitem id="cargar_kmc_factura_historica_menuitem"
+              name="Cargar facturas históricas"
+              action="wizard_cargar_kmc_factura_historica_open_action"
+              parent="account.menu_finance_receivables"
+              sequence="4"/>
+
+</odoo>

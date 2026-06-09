@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="otro_descuento_open_action" model="ir.actions.act_window">
+        <field name="name">Otros descuentos</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">otro.descuento</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="otro_descuento_menuitem"
+              name="Otros descuentos"
+              action="otro_descuento_open_action"
+              parent="hr_payroll_community.menu_hr_payroll_community_configuration"
+              sequence="105"/>
+
+</odoo>

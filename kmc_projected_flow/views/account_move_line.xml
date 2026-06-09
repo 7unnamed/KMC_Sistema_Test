@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_form_account_move_line_category" model="ir.ui.view">
+        <field name="name">account.move.line.form.inherit.category</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_id']" position="after">
+                <field name="category"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_tree_account_move_line_category" model="ir.ui.view">
+        <field name="name">account.move.line.form.inherit.category</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_id']" position="after">
+                <field name="category"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_search_account_move_line_category" model="ir.ui.view">
+        <field name="name">account.move.line.form.inherit.category</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_account_move_line_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Categoría KMC" name="group_by_kmc_category" domain="[]" context="{'group_by': 'category'}"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="stock_view_move_line_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">stock.view.move.line.tree.inherit.kmc.custom</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="categ_id"/>
+                <field name="marca_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_stock_move_line_operation_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.stock.move.line.operation.tree.inherit.kmc.custom</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lot_id']" position="attributes">
+                <attribute name="options">{'no_quick_create': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock_move_line_kmc_custom_tree_view" model="ir.ui.view">
+        <field name="name">stock.move.line.kmc.custom.tree.view</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date" string="Fecha despacho"/>
+                <field name="l10n_pe_edi_picking_carrier_license_plate"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="qty_done" string="Cantidad"/>
+                <field name="standard_price" string="Costo unitario"/>
+                <field name="costo_total" string="Costo total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="stock_move_line_kmc_custom_tree_view2" model="ir.ui.view">
+        <field name="name">stock.move.line.kmc.custom.tree.view2</field>
+        <field name="model">stock.move.line</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="date"/>
+                <field name="reference" string="Referencia"
+                       invisible="context.get('no_reference', False)"/>
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="marca_id"/>
+                <field name="lot_id" groups="stock.group_production_lot"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="cliente_kmc_id"/>
+                <field name="qty_done_kmc" sum="Total"/>
+                <field name="product_uom_id" options="{'no_open': True, 'no_create': True}" string="Unidad de Medida" groups="uom.group_uom"/>
+                <field name="company_id" groups="base.group_multi_company" force_save="1"/>
+                <field name="state" widget='badge' decoration-success="state == 'done'" decoration-info="state not in ('done', 'cancel')"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

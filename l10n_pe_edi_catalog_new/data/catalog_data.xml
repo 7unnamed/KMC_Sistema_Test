@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Catálogo No. 01: Código de Tipo de documento -->
+<record id="l10n_pe_edi_cat01_00" model="l10n_pe_edi.catalog.01"><field name="code">00</field><field name="name">Otros</field></record>
+<record id="l10n_pe_edi_cat01_01" model="l10n_pe_edi.catalog.01"><field name="code">01</field><field name="name">Factura</field></record>
+<record id="l10n_pe_edi_cat01_02" model="l10n_pe_edi.catalog.01"><field name="code">02</field><field name="name">Recibo Por Honorario</field></record>
+<record id="l10n_pe_edi_cat01_03" model="l10n_pe_edi.catalog.01"><field name="code">03</field><field name="name">Boleta de venta</field></record>
+<record id="l10n_pe_edi_cat01_04" model="l10n_pe_edi.catalog.01"><field name="code">04</field><field name="name">Liquidación de compra</field></record>
+<record id="l10n_pe_edi_cat01_05" model="l10n_pe_edi.catalog.01"><field name="code">05</field><field name="name">Boletos de Transporte Aéreo que emiten las Compañías de Aviación Comercial por el servicio de transporte aéreo regular de pasajeros, emitido de manera manual, mecanizada o por medios electrónicos (BME)</field></record>
+<record id="l10n_pe_edi_cat01_06" model="l10n_pe_edi.catalog.01"><field name="code">06</field><field name="name">Carta de porte aéreo</field></record>
+<record id="l10n_pe_edi_cat01_07" model="l10n_pe_edi.catalog.01"><field name="code">07</field><field name="name">Nota de crédito</field></record>
+<record id="l10n_pe_edi_cat01_08" model="l10n_pe_edi.catalog.01"><field name="code">08</field><field name="name">Nota de débito</field></record>
+<record id="l10n_pe_edi_cat01_09" model="l10n_pe_edi.catalog.01"><field name="code">09</field><field name="name">Guía de remisión remitente</field></record>
+<record id="l10n_pe_edi_cat01_11" model="l10n_pe_edi.catalog.01"><field name="code">11</field><field name="name">Póliza emitida por las Bolsas de Valores</field></record>
+<record id="l10n_pe_edi_cat01_12" model="l10n_pe_edi.catalog.01"><field name="code">12</field><field name="name">Ticket de máquina registradora</field></record>
+<record id="l10n_pe_edi_cat01_13" model="l10n_pe_edi.catalog.01"><field name="code">13</field><field name="name">Documento emitido por bancos, instituciones financieras, crediticias y de seguros que se encuentren bajo el control de la Superintendencia de Banca y Seguros</field></record>
+<record id="l10n_pe_edi_cat01_14" model="l10n_pe_edi.catalog.01"><field name="code">14</field><field name="name">Recibo servicios públicos</field></record>
+<record id="l10n_pe_edi_cat01_15" model="l10n_pe_edi.catalog.01"><field name="code">15</field><field name="name">Boletos emitidos por el servicio de transporte terrestre regular urbano de pasajeros y el ferroviario público de pasajeros prestado en vía férrea local</field></record>
+<record id="l10n_pe_edi_cat01_16" model="l10n_pe_edi.catalog.01"><field name="code">16</field><field name="name">Boleto de viaje emitido por las empresas de transporte público interprovincial de pasajeros</field></record>
+<record id="l10n_pe_edi_cat01_18" model="l10n_pe_edi.catalog.01"><field name="code">18</field><field name="name">Documentos emitidos por las AFP</field></record>
+<record id="l10n_pe_edi_cat01_19" model="l10n_pe_edi.catalog.01"><field name="code">19</field><field name="name">Boleto por atracciones y espectáculos públicos</field></record>
+<record id="l10n_pe_edi_cat01_20" model="l10n_pe_edi.catalog.01"><field name="code">20</field><field name="name">Comprobante de retención</field></record>
+<record id="l10n_pe_edi_cat01_21" model="l10n_pe_edi.catalog.01"><field name="code">21</field><field name="name">Conocimiento de embarque por el servicio de transporte de carga marítima</field></record>
+<record id="l10n_pe_edi_cat01_23" model="l10n_pe_edi.catalog.01"><field name="code">23</field><field name="name">Pólizas de Adjudicación por remate o adjudicación de bienes</field></record>
+<record id="l10n_pe_edi_cat01_24" model="l10n_pe_edi.catalog.01"><field name="code">24</field><field name="name">Certificado de pago de regalías emitidas por PERUPETRO S.A.</field></record>
+<record id="l10n_pe_edi_cat01_28" model="l10n_pe_edi.catalog.01"><field name="code">28</field><field name="name">Etiquetas por el pago de la Tarifa Unificada de Uso de Aeropuerto – TUUA</field></record>
+<record id="l10n_pe_edi_cat01_29" model="l10n_pe_edi.catalog.01"><field name="code">29</field><field name="name">Documentos emitidos por la COFOPRI</field></record>
+<record id="l10n_pe_edi_cat01_30" model="l10n_pe_edi.catalog.01"><field name="code">30</field><field name="name">Documentos emitidos por las empresas que desempeñan el rol adquirente en los sistemas de pago mediante tarjetas de crédito y débito, emitidas por bancos e instituciones financieras o crediticias, domiciliados o no en el país.</field></record>
+<record id="l10n_pe_edi_cat01_31" model="l10n_pe_edi.catalog.01"><field name="code">31</field><field name="name">Guía de remisión transportista</field></record>
+<record id="l10n_pe_edi_cat01_32" model="l10n_pe_edi.catalog.01"><field name="code">32</field><field name="name">Documentos emitidos por recaudadoras de la Garantía de Red Principal</field></record>
+<record id="l10n_pe_edi_cat01_34" model="l10n_pe_edi.catalog.01"><field name="code">34</field><field name="name">Documento del Operador</field></record>
+<record id="l10n_pe_edi_cat01_35" model="l10n_pe_edi.catalog.01"><field name="code">35</field><field name="name">Documento del Partícipe</field></record>
+<record id="l10n_pe_edi_cat01_36" model="l10n_pe_edi.catalog.01"><field name="code">36</field><field name="name">Recibo de Distribución de Gas Natural</field></record>
+<record id="l10n_pe_edi_cat01_37" model="l10n_pe_edi.catalog.01"><field name="code">37</field><field name="name">Documentos que emitan los concesionarios del servicio de revisiones técnicas</field></record>
+<record id="l10n_pe_edi_cat01_40" model="l10n_pe_edi.catalog.01"><field name="code">40</field><field name="name">Comprobante de Percepción </field></record>
+<record id="l10n_pe_edi_cat01_41" model="l10n_pe_edi.catalog.01"><field name="code">41</field><field name="name">Comprobante de Percepción – Venta interna ( físico - formato impreso)</field></record>
+<record id="l10n_pe_edi_cat01_42" model="l10n_pe_edi.catalog.01"><field name="code">42</field><field name="name">Documentos emitidos por los adq. en los sistemas de pago por tarj. de crédito emitidas por ellas mismas</field></record>
+<record id="l10n_pe_edi_cat01_43" model="l10n_pe_edi.catalog.01"><field name="code">43</field><field name="name">Boleto de compañías de aviación transporte aéreo no regular</field></record>
+<record id="l10n_pe_edi_cat01_45" model="l10n_pe_edi.catalog.01"><field name="code">45</field><field name="name">Documentos emitidos por centros educativos y culturales, universidades, asociaciones y fundaciones</field></record>
+<record id="l10n_pe_edi_cat01_50" model="l10n_pe_edi.catalog.01"><field name="code">50</field><field name="name">Declaración única de aduanas</field></record>
+<record id="l10n_pe_edi_cat01_55" model="l10n_pe_edi.catalog.01"><field name="code">55</field><field name="name">BVME para transporte ferroviario de pasajeros</field></record>
+<record id="l10n_pe_edi_cat01_56" model="l10n_pe_edi.catalog.01"><field name="code">56</field><field name="name">Comprobante de pago SEAE</field></record>
+<record id="l10n_pe_edi_cat01_71" model="l10n_pe_edi.catalog.01"><field name="code">71</field><field name="name">Guía de remisión remitente complementaria</field></record>
+<record id="l10n_pe_edi_cat01_72" model="l10n_pe_edi.catalog.01"><field name="code">72</field><field name="name">Guía de remisión transportista complementaria</field></record>
+<record id="l10n_pe_edi_cat01_91" model="l10n_pe_edi.catalog.01"><field name="code">91</field><field name="name">No domicilia</field></record>
+<record id="l10n_pe_edi_cat01_99" model="l10n_pe_edi.catalog.01"><field name="code">99</field><field name="name">Otros caja de caja chica</field></record>
+
+
+  <!-- Catálogo No. 08: Código de Tipo de Registro -->
+<record id="l10n_pe_edi_tab08_01" model="l10n_pe_edi.tab.08"><field name="code">1</field><field name="name">LIBRO CAJA Y BANCOS</field></record>
+<record id="l10n_pe_edi_tab08_02" model="l10n_pe_edi.tab.08"><field name="code">2</field><field name="name">LIBRO DE INGRESOS Y GASTOS</field></record>
+<record id="l10n_pe_edi_tab08_03" model="l10n_pe_edi.tab.08"><field name="code">3</field><field name="name">LIBRO DE INVENTARIOS Y BALANCES</field></record>
+<record id="l10n_pe_edi_tab08_04" model="l10n_pe_edi.tab.08"><field name="code">4</field><field name="name">LIBRO DE RETENCIONES INCISOS E) Y F) DEL ARTICULO 34° DE LA LEY DEL IMPUESTO A LA RENTA</field></record>
+<record id="l10n_pe_edi_tab08_05" model="l10n_pe_edi.tab.08"><field name="code">5</field><field name="name">LIBRO DIARIO</field></record>
+<record id="l10n_pe_edi_tab08_06" model="l10n_pe_edi.tab.08"><field name="code">5-A</field><field name="name">LIBRO DIARIO DE FORMATO SIMPLIFICADO (1)</field></record>
+<record id="l10n_pe_edi_tab08_07" model="l10n_pe_edi.tab.08"><field name="code">6</field><field name="name">LIBRO MAYOR</field></record>
+<record id="l10n_pe_edi_tab08_08" model="l10n_pe_edi.tab.08"><field name="code">7</field><field name="name">REGISTRO DE ACTIVOS FIJOS</field></record>
+<record id="l10n_pe_edi_tab08_09" model="l10n_pe_edi.tab.08"><field name="code">8</field><field name="name">REGISTRO DE COMPRAS</field></record>
+<record id="l10n_pe_edi_tab08_10" model="l10n_pe_edi.tab.08"><field name="code">9</field><field name="name">REGISTRO DE CONSIGNACIONES</field></record>
+<record id="l10n_pe_edi_tab08_11" model="l10n_pe_edi.tab.08"><field name="code">10</field><field name="name">REGISTRO DE COSTOS</field></record>
+<record id="l10n_pe_edi_tab08_12" model="l10n_pe_edi.tab.08"><field name="code">11</field><field name="name">REGISTRO DE HUÉSPEDES</field></record>
+<record id="l10n_pe_edi_tab08_13" model="l10n_pe_edi.tab.08"><field name="code">12</field><field name="name">REGISTRO DE INVENTARIO PERMANENTE EN UNIDADES FÍSICAS</field></record>
+<record id="l10n_pe_edi_tab08_14" model="l10n_pe_edi.tab.08"><field name="code">13</field><field name="name">REGISTRO DE INVENTARIO PERMANENTE VALORIZADO</field></record>
+<record id="l10n_pe_edi_tab08_15" model="l10n_pe_edi.tab.08"><field name="code">14</field><field name="name">REGISTRO DE VENTAS E INGRESOS</field></record>
+<record id="l10n_pe_edi_tab08_16" model="l10n_pe_edi.tab.08"><field name="code">15</field><field name="name">REGISTRO DE VENTAS E INGRESOS - ARTÍCULO 23° RESOLUCIÓN DE SUPERINTENDENCIA N° 266-2004/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_17" model="l10n_pe_edi.tab.08"><field name="code">16</field><field name="name">REGISTRO DEL RÉGIMEN DE PERCEPCIONES</field></record>
+<record id="l10n_pe_edi_tab08_18" model="l10n_pe_edi.tab.08"><field name="code">17</field><field name="name">REGISTRO DEL RÉGIMEN DE RETENCIONES</field></record>
+<record id="l10n_pe_edi_tab08_19" model="l10n_pe_edi.tab.08"><field name="code">18</field><field name="name">REGISTRO IVAP</field></record>
+<record id="l10n_pe_edi_tab08_20" model="l10n_pe_edi.tab.08"><field name="code">19</field><field name="name">REGISTRO(S) AUXILIAR(ES) DE ADQUISICIONES - ARTÍCULO 8° RESOLUCIÓN DE SUPERINTENDENCIA N° 022-98/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_21" model="l10n_pe_edi.tab.08"><field name="code">20</field><field name="name">REGISTRO(S) AUXILIAR(ES) DE ADQUISICIONES - INCISO A) PRIMER PÁRRAFO ARTÍCULO 5° RESOLUCIÓN DE SUPERINTENDENCIA N° 021-99/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_22" model="l10n_pe_edi.tab.08"><field name="code">21</field><field name="name">REGISTRO(S) AUXILIAR(ES) DE ADQUISICIONES - INCISO A) PRIMER PÁRRAFO ARTÍCULO 5° RESOLUCIÓN DE SUPERINTENDENCIA N° 142-2001/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_23" model="l10n_pe_edi.tab.08"><field name="code">22</field><field name="name">REGISTRO(S) AUXILIAR(ES) DE ADQUISICIONES - INCISO C) PRIMER PÁRRAFO ARTÍCULO 5° RESOLUCIÓN DE SUPERINTENDENCIA N° 256-2004/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_24" model="l10n_pe_edi.tab.08"><field name="code">23</field><field name="name">REGISTRO(S) AUXILIAR(ES) DE ADQUISICIONES - INCISO A) PRIMER PÁRRAFO ARTÍCULO 5° RESOLUCIÓN DE SUPERINTENDENCIA N° 257-2004/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_25" model="l10n_pe_edi.tab.08"><field name="code">24</field><field name="name">REGISTRO(S) AUXILIAR(ES) DE ADQUISICIONES - INCISO C) PRIMER PÁRRAFO ARTÍCULO 5° RESOLUCIÓN DE SUPERINTENDENCIA N° 258-2004/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_26" model="l10n_pe_edi.tab.08"><field name="code">25</field><field name="name">REGISTRO(S) AUXILIAR(ES) DE ADQUISICIONES - INCISO A) PRIMER PÁRRAFO ARTÍCULO 5° RESOLUCIÓN DE SUPERINTENDENCIA N° 259-2004/SUNAT</field></record>
+<record id="l10n_pe_edi_tab08_27" model="l10n_pe_edi.tab.08"><field name="code">26</field><field name="name">REGISTRO DE RETENCIONES ARTÍCULO 77-A DE LA LEY DEL IMPUESTO A LA RENTA</field></record>
+<record id="l10n_pe_edi_tab08_28" model="l10n_pe_edi.tab.08"><field name="code">27</field><field name="name">LIBRO DE ACTAS DE LA EMPRESA INDIVIDUAL DE RESPONSABILIDAD LIMITADA</field></record>
+<record id="l10n_pe_edi_tab08_29" model="l10n_pe_edi.tab.08"><field name="code">28</field><field name="name">LIBRO DE ACTAS DE LA JUNTA GENERAL DE ACCIONISTAS</field></record>
+<record id="l10n_pe_edi_tab08_30" model="l10n_pe_edi.tab.08"><field name="code">29</field><field name="name">LIBRO DE ACTAS DEL DIRECTORIO</field></record>
+<record id="l10n_pe_edi_tab08_31" model="l10n_pe_edi.tab.08"><field name="code">30</field><field name="name">LIBRO DE MATRÍCULA DE ACCIONES</field></record>
+<record id="l10n_pe_edi_tab08_32" model="l10n_pe_edi.tab.08"><field name="code">31</field><field name="name">LIBRO DE PLANILLAS</field></record>
+
+
+
+</odoo>

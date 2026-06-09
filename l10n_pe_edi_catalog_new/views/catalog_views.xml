@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>	
+
+	<!-- Tipos de Unidad de Medida Comercial -->
+	<record id="view_catalog_01_tree" model="ir.ui.view">
+		<field name="name">Código de Tipo de documento</field>
+		<field name="model">l10n_pe_edi.catalog.01</field>
+		<field name="arch" type="xml">
+			<tree string="Tipos de Unidad de Medida Comercial">
+				<field name="code"/>
+				<field name="name"/>
+				<field name="active"/>
+			</tree>
+		</field>
+	</record>
+	<record id="view_catalog_01_form" model="ir.ui.view">
+		<field name="name">Código de Tipo de documento</field>
+		<field name="model">l10n_pe_edi.catalog.01</field>
+		<field name="arch" type="xml">
+			<form string="Código de Tipo de documento">
+				<group>
+					<group>
+						<field name="code"/>
+						<field name="name"/>
+						<field name="active"/>
+					</group>
+				</group>
+			</form>
+		</field>
+	</record>
+	<record model="ir.actions.act_window" id="catalog_01_action">
+		<field name="name">Código de Tipo de documento</field>
+		<field name="res_model">l10n_pe_edi.catalog.01</field>
+		<field name="view_mode">tree,form</field>
+	</record>
+
+	<!-- Tipos de Registro -->
+	<record id="view_tab_08_tree" model="ir.ui.view">
+		<field name="name">Código de Registro</field>
+		<field name="model">l10n_pe_edi.tab.08</field>
+		<field name="arch" type="xml">
+			<tree string="Tipos de Registro">
+				<field name="code"/>
+				<field name="name"/>
+				<field name="active"/>
+			</tree>
+		</field>
+	</record>
+	<record id="view_tab_08_form" model="ir.ui.view">
+		<field name="name">Código de Tipo de registro</field>
+		<field name="model">l10n_pe_edi.tab.08</field>
+		<field name="arch" type="xml">
+			<form string="Código de Tipo de Registro">
+				<group>
+					<group>
+						<field name="code"/>
+						<field name="name"/>
+						<field name="active"/>
+					</group>
+				</group>
+			</form>
+		</field>
+	</record>
+	<record model="ir.actions.act_window" id="tab_08_action">
+		<field name="name">Código de Tipo de Registro</field>
+		<field name="res_model">l10n_pe_edi.tab.08</field>
+		<field name="view_mode">tree,form</field>
+	</record>
+
+		<!--Trae tipo Documento a Invoice-->
+        <record id="form_cat01_account_move_view" model="ir.ui.view">
+            <field name="name">account.move.cat01</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+			<xpath expr="//div[@name='journal_div']" position="after">
+                    <field name="tipo_documento_compra"  attrs="{'invisible':[('move_type', 'in', ('out_invoice', 'out_refund'))]}"/>
+               </xpath>
+            </field>
+        </record> 
+
+        <record id="list_cat01_account_move_view" model="ir.ui.view">
+            <field name="name">lista.account.move.cat01</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+              <xpath expr="//field[@name='currency_id']" position="after">
+                        <field name="tipo_documento_compra" optional="hide"/>
+
+               </xpath>
+            </field>
+        </record> 
+
+		<!--Trae tipo Registro-->
+        <record id="form_tab08_account_journal_view" model="ir.ui.view">
+            <field name="name">account.journal.tab08</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.view_account_journal_form"/>
+            <field name="arch" type="xml">
+			<xpath expr="//field[@name='currency_id']" position="after">
+                    <field name="tipo_registros" />
+               </xpath>
+            </field>
+        </record> 
+
+        <record id="list_tab08_account_journal_view" model="ir.ui.view">
+            <field name="name">lista.account.journal.tab08</field>
+            <field name="model">account.journal</field>
+            <field name="inherit_id" ref="account.view_account_journal_tree"/>
+            <field name="arch" type="xml">
+              <xpath expr="//field[@name='type']" position="after">
+                        <field name="tipo_registros" optional="hide"/>
+
+               </xpath>
+            </field>
+        </record> 
+
+	<!-- Menu -->
+	<menuitem name="Catalog 01 - Código de Tipo de documento" parent="l10n_pe_edi_catalog.l10n_pe_edi_configuration_menu" id="l10n_pe_edi_catalog_01_menu" action="catalog_01_action" sequence="1"/>
+	<menuitem name="Tabla 08 - Código de Tipo de Registro" parent="l10n_pe_edi_catalog.l10n_pe_edi_configuration_menu" id="l10n_pe_edi_tab_08_menu" action="tab_08_action" sequence="1"/>
+	
+</odoo>

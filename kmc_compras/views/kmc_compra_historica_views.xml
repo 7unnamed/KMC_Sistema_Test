@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="kmc_compra_historica_tree_view" model="ir.ui.view">
+        <field name="name">kmc.compra.historica.tree.view</field>
+        <field name="model">kmc.compra.historica</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="tipo"/>
+                <field name="numero_correlativo" optional="show"/>
+                <field name="numero_documento"/>
+                <field name="fecha_emision"/>
+                <field name="fecha_vencimiento"/>
+                <field name="tipo_comprobante"/>
+                <field name="serie_dependencia"/>
+                <field name="anio_emision_dua" optional="show"/>
+                <field name="numero_comprobante" optional="show"/>
+                <field name="proveedor_tipo_documento" optional="show"/>
+                <field name="proveedor_numero_documento" optional="show"/>
+                <field name="proveedor_nombre"/>
+                <field name="base_imponible"/>
+                <field name="igv_gravadas"/>
+                <field name="valor_adquisiciones"/>
+                <field name="otros_tributos"/>
+                <field name="importe_total"/>
+                <field name="valor_extranjera"/>
+                <field name="tipo_cambio"/>
+                <field name="tipo_referencia" optional="hide"/>
+                <field name="serie_referencia" optional="hide"/>
+                <field name="numero_referencia" optional="hide"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="kmc_compra_historica_open_action" model="ir.actions.act_window">
+        <field name="name">Compras histórica</field>
+        <field name="res_model">kmc.compra.historica</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+
+    <menuitem id="kmc_compra_historica_menuitem"
+              name="Compras históricas"
+              action="kmc_compra_historica_open_action"
+              parent="account.menu_finance_payables"
+              sequence="15"/>
+
+
+</odoo>

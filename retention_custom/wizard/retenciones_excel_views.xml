@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_retenciones_report_wizard" model="ir.ui.view">
+        <field name="name">retenciones.report.wizard.form</field>
+        <field name="model">retenciones.report</field>
+        <field name="arch" type="xml">
+            <form string="Reporte de Retenciones a Proveedor">
+                <group>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="company_id"/>
+                </group>
+                <footer>
+                    <button string="Generar Reporte" type="object" name="action_generate_report" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

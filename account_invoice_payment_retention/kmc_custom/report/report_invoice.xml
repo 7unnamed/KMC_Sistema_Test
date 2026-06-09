@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="l10n_pe_edi_odoofact_report_invoice_document_inherit_kmc_custom" inherit_id="l10n_pe_edi_odoofact.report_invoice_document">
+        <xpath expr="//dl[@t-if='o.narration']" position="before">
+            <dl class="row mb-0" t-if="o.usuario_responsable">
+                <dt class="col-auto col-5 col-sm-5 mb-0">
+                    EJECUTIVO:
+                </dt>
+                <dd class="col-auto col-7 col-sm-7 mb-0" t-esc="o.usuario_responsable.name.upper()"/>
+            </dl>
+            <t t-set="sale_ids" t-value="o.report_get_sale_id()"/>
+            <dl class="row mb-0" t-if="sale_ids">
+                <dt class="col-auto col-5 col-sm-5 mb-0">
+                    NÚM. DE PEDIDO:
+                </dt>
+                <dd class="col-auto col-7 col-sm-7 mb-0" t-esc="sale_ids"/>
+            </dl>
+        </xpath>
+    </template>
+
+</odoo>

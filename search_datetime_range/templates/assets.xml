@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="assets_backend" name="search_datetime_range" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" href="/search_datetime_range/static/src/css/daterangepicker.css" />
+            <link rel="stylesheet" href="/search_datetime_range/static/src/css/date_range_picker.css" />
+            <script type="text/javascript" src="/search_datetime_range/static/src/js/daterangepicker.js"></script>
+            <script type="text/javascript" src="/search_datetime_range/static/src/js/search_datetime_range.js"></script>
+        </xpath>
+    </template>
+</odoo>

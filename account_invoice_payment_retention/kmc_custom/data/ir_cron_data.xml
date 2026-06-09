@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="traer_riqra_sale_order_cron" model="ir.cron">
+        <field name="name">Riqra: Traer sale order</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">20</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="kmc_custom.model_riqra_sale_order"/>
+        <field eval="False" name="doall"/>
+        <field name="state">code</field>
+        <field name="code">model.traer_riqra_sale_order()</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="actualizar_ean_cron" model="ir.cron">
+        <field name="name">Productos: Actualizar EAN13/EAN14</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field eval="False" name="doall"/>
+        <field name="state">code</field>
+        <field name="code">model.actualizar_ean()</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="avance_cuota_venta_mensual_cron" model="ir.cron">
+        <field name="name">Avance cuota venta mensual</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="kmc_custom.model_cuota_venta_mensual"/>
+        <field name="doall" eval="False"/>
+        <field name="state">code</field>
+        <field name="code">model.enviar_correo_cron()</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=5, minute=1, second=0) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')" />
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="actualizar_depreciacion_cron" model="ir.cron">
+        <field name="name">Productos: Actualizar depreciación</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="product.model_product_template"/>
+        <field name="doall" eval="True"/>
+        <field name="state">code</field>
+        <field name="code">model.actualizar_depreciacion()</field>
+        <field name="active" eval="True"/>
+        <field name="nextcall" eval="(DateTime.now() + relativedelta(day=1, months=1)).strftime('%Y-%m-%d 05:01:00')" />
+    </record>
+
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="l10n_pe_edi_picking_report_epicking_document_inherit_kmc_custom" inherit_id="l10n_pe_edi_picking.report_epicking_document">
+        <xpath expr="//div[@id='picking_data_footer']" position="after">
+            <div class="row">
+                <div t-attf-class="#{'col-12' if report_type != 'html' else 'col-12 col-sm-12'} col-auto mb-2">
+                    <div class="card mb-2">
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-auto col-12 col-sm-12 mb-0"><strong>EJECUTIVO</strong></dt>
+                            </dl>
+                            <dl class="row mb-0">
+                                <dd class="col-auto col-12 col-sm-12 mb-0">
+                                    <span t-field="o.usuario_responsable"/>
+                                </dd>
+                            </dl>
+
+                            <dl class="row mb-0">
+                                <dt class="col-auto col-12 col-sm-12 mb-0"><strong>NÚMERO DEL PEDIDO</strong></dt>
+                            </dl>
+                            <dl class="row mb-0">
+                                <dd class="col-auto col-12 col-sm-12 mb-0">
+                                    <span t-field="o.sale_id"/>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

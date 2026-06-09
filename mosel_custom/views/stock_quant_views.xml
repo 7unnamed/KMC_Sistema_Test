@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="generar_despacho_action_server" model="ir.actions.server">
+        <field name="name">Generar despacho</field>
+        <field name="model_id" ref="mosel_custom.model_stock_quant"/>
+        <field name="binding_model_id" ref="mosel_custom.model_stock_quant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_generar_despacho()</field>
+    </record>
+
+    <record id="almacen_obra_action_server" model="ir.actions.server">
+        <field name="name">Generar transferencia</field>
+        <field name="model_id" ref="mosel_custom.model_stock_quant"/>
+        <field name="binding_model_id" ref="mosel_custom.model_stock_quant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_almacen_obra()</field>
+    </record>
+
+    <record id="generar_devolucion_action_server" model="ir.actions.server">
+        <field name="name">Generar devolución</field>
+        <field name="model_id" ref="mosel_custom.model_stock_quant"/>
+        <field name="binding_model_id" ref="mosel_custom.model_stock_quant"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_generar_devolucion()</field>
+    </record>
+
+    <record id="view_stock_quant_tree_editable_expiry" model="ir.ui.view">
+        <field name="name">stock.quant.inherit.form</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="logistica_categ_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

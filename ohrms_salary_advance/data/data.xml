@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="tipo_adelanto_vac" model="tipo.adelanto">
+        <field name="code">ADVAC</field>
+        <field name="name">Vacaciones</field>
+    </record>
+
+    <record id="tipo_adelanto_sue" model="tipo.adelanto">
+        <field name="code">ADSUE</field>
+        <field name="name">Sueldo</field>
+    </record>
+
+    <record id="tipo_adelanto_gra" model="tipo.adelanto">
+        <field name="code">ADGRA</field>
+        <field name="name">Gratificación</field>
+    </record>
+
+    <record id="tipo_adelanto_qui" model="tipo.adelanto">
+        <field name="code">ADQUI</field>
+        <field name="name">Quincena</field>
+    </record>
+
+    <record id="ir_seq_hr_advance" model="ir.sequence">
+        <field name="name">Adelanto de Sueldo Series</field>
+        <field name="code">salary.advance.seq</field>
+        <field name="prefix">ADE</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+        <field name="number_next_actual">1</field>
+        <field name="implementation">standard</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

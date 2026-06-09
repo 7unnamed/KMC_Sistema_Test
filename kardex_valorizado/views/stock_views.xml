@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="kardex_valorizado_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Kardex valorizado</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">kardex.valorizado.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="stock_move_line_menu"
+              action="kardex_valorizado_wizard_open_action"
+              name="Kardex valorizado"
+              parent="stock.menu_warehouse_report"
+              sequence="200"/>
+
+</odoo>

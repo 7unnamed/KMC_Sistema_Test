@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="cese_report_action" model="ir.actions.report">
+        <field name="name">Recibo de pago</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll_community.cese_report_template</field>
+        <field name="report_file">hr_payroll_community.cese_report_template</field>
+        <field name="print_report_name">'Recibo de pago - %s' % (object.employee_id.name or '')</field>
+<!--        <field name="binding_model_id" ref="model_liquidacion_wizard"/>-->
+<!--        <field name="binding_type">report</field>-->
+    </record>
+
+    <template id="cese_report_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="row">
+                                <div class="col-3"/>
+                                <div class="col-8">
+                                    <div>
+<!--                                        <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 120px;" alt="Logo"/>-->
+                                        <br/>
+                                        <br/>
+                                        <br/>
+                                    </div>
+                                    <div style="margin-top: 15px;">
+                                        <t t-set="fecha" t-value="o.cese_fecha()"/>
+                                        <t t-esc="fecha"/>
+                                    </div>
+                                    <div style="font-size: 18px; margin-top: 15px;" class="text-center">
+                                        <span>RECIBO DE PAGO</span>
+                                    </div>
+                                    <div style="margin-top: 25px;">
+                                        <div>
+                                            <span t-field="o.company_id.name"/>
+                                        </div>
+                                        <div>
+                                            Fecha: <span t-field="o.date_to"/>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 15px;" class="row">
+                                        <div class="col-3"/>
+                                        <div class="col-6">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div>
+                                                        <span>Boleta de cese</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 text-right">
+                                                    <div>
+                                                        <t t-set="neto" t-value="o.cese_neto()"/>
+                                                        <t t-esc="neto" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div>
+                                                        <span>LBS</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 text-right">
+                                                    <div>
+<!--                                                        <t t-set="lbs" t-value="o.lbs_get_total()"/>-->
+                                                        <t t-set="lbs" t-value="o.cese_lbs()"/>
+                                                        <t t-esc="lbs" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div style="background: black; height: 1px; margin-top: 5px; margin-bottom: 5px;"/>
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div>
+                                                        <span>Total</span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6 text-right">
+                                                    <div>
+                                                        <t t-set="total" t-value="neto + lbs"/>
+                                                        <t t-esc="total" t-options="{'widget': 'monetary', 'display_currency': o.company_id.currency_id}"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div style="background: black; height: 1px; margin-top: 120px; margin-bottom: 5px;"/>
+                                            <div class="text-center">
+                                                <span>Recibí conforme</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-3"/>
+                                    </div>
+                                    <div style="margin-top: 15px;">
+                                        <div>
+                                            DNI: <span t-field="o.employee_id.identification_id"/>
+                                        </div>
+                                        <div>
+                                            NOMBRE: <span t-field="o.employee_id.name"/>
+                                        </div>
+                                        <div>
+                                            CARGO: <span t-field="o.employee_id.job_title"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-1"/>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+    </template>
+
+</odoo>

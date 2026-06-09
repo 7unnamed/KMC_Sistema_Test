@@ -1,0 +1,16 @@
+<odoo>
+
+    <record id="view_account_move_form_inherit_financing" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.financing</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_button_box']" position="inside">
+                <button type="object" name="action_view_financing" class="oe_stat_button" icon="fa-university"
+                        attrs="{'invisible': [('financing_id', '=', False)]}">
+                    <field name="financing_id" widget="statinfo" string="Financiamiento"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

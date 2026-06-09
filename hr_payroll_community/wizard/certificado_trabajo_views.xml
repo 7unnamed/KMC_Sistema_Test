@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_certificado_trabajo_wizard_form" model="ir.ui.view">
+        <field name="name">certificado.trabajo.form</field>
+        <field name="model">certificado.trabajo</field>
+        <field name="arch" type="xml">
+            <form string="Certificado de Trabajo">
+                <group>
+                    <field name="employee_ids"  domain="[('active', '=', False)]"
+                               required="1" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="fecha_emision"/>
+                </group>
+                <footer>
+                    <button name="generar_certificado"
+                            type="object"
+                            string="Generar PDF"
+                            class="btn-primary"/>
+                    <button string="Cancelar"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

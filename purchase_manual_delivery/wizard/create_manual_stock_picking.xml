@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_create_stock_picking" model="ir.ui.view">
+        <field name="name">Generar Guías Y Facturas Parcial</field>
+        <field name="model">create.stock.picking.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar Guías Y Facturas Parcial">
+                <group>
+                    <field name="purchase_id" />
+                    <field
+                        name="picking_id"
+                        domain="[('purchase_id', '=', purchase_id)]"  invisible="1" 
+                    />
+                    <field
+                        name="scheduled_date"
+                        string="Picking Scheduled Date"
+                        attrs="{'invisible': [('picking_id', '=', False)]}"
+                    />
+                    <field
+                        name="location_dest_id"
+                        attrs="{'readonly': [('picking_id', '!=', False)]}"
+                        groups="stock.group_stock_multi_locations"
+                    />
+                </group>
+                <group>
+                    <field name="line_ids" nolabel="1">
+                        <tree create="false" editable="bottom">
+                            <field name="purchase_order_line_id" invisible="1" />
+                            <field name="product_id" />
+                            <field name="partner_id" invisible="1" />
+                            <field name="date_planned" invisible="1" />
+                            <field name="price_unit" invisible="1" />
+                            <field name="product_qty" string="Pedido" />
+                            <field name="existing_qty" string="Recibido" />
+                            <field name="remaining_qty" string="Pendiente" />
+                            <field name="qty" string="Demanda" />
+                            <field name="product_uom" groups="uom.group_uom" invisible="1" />
+                        </tree>
+                    </field>
+                </group>
+                <footer>
+                    <button
+                        name="create_stock_picking"
+                        string="Crear y Ver Guía"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancelar" class="btn-default" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_create_manual_stock_picking" model="ir.actions.act_window">
+        <field name="name">Generar Guías Y Facturas Parcial</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">create.stock.picking.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order_line" />
+    </record>
+
+</odoo>

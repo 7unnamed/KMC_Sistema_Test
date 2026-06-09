@@ -1,0 +1,39 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_anio_peruano_form">
+            <field name="name">Año Peruano Form</field>
+            <field name="model">year.peru</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="year"/>
+                            <field name="uit"/>
+                            <field name="name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_anio_peruano_tree">
+            <field name="name">Año Peruano Tree</field>
+            <field name="model">year.peru</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="year"/>
+                    <field name="uit"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_anio_peruano">
+            <field name="name">Años Peruanos</field>
+            <field name="res_model">year.peru</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem name="UIT Peru" id="menu_anio_peruano" action="action_anio_peruano" parent="hr_payroll_community.menu_hr_payroll_community_configuration"/>
+    </data>
+</odoo>

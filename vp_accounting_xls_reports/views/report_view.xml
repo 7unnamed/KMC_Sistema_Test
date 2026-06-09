@@ -1,0 +1,16 @@
+<odoo>
+  <data>
+
+	<report
+            id="vp_report_xlsx"
+            model="account.financial.report"
+            string="XLSX"
+            report_type="xlsx"
+            name="vp.accounting.xls"
+            file="Financial Report"
+            attachment_use="False"
+        />
+        
+  
+  </data>
+</odoo>

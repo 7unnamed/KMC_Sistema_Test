@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="cuota_venta_mensual_tree_view" model="ir.ui.view">
+        <field name="name">cuota.venta.mensual.tree.view</field>
+        <field name="model">cuota.venta.mensual</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id"/>
+                <field name="mes"/>
+                <field name="ano_id"/>
+                <field name="nivel1"/>
+                <field name="nivel2"/>
+                <field name="nivel3"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="cuota_venta_mensual_form_view" model="ir.ui.view">
+        <field name="name">cuota.venta.mensual.form.view</field>
+        <field name="model">cuota.venta.mensual</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" required="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="nivel1" required="1"/>
+                            <field name="nivel2" required="1"/>
+                            <field name="nivel3" required="1"/>
+                        </group>
+                        <group>
+                            <field name="mes" required="1"/>
+                            <field name="ano_id" required="1" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

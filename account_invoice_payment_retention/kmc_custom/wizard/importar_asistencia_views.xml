@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="importar_asistencia_form_view" model="ir.ui.view">
+        <field name="name">importar.asistencia.form.view</field>
+        <field name="model">importar.asistencia</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="archivo" required="1" filename="archivo_filename"/>
+                        <field name="archivo_filename" invisible="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string='Cargar' name="cargar_producto" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

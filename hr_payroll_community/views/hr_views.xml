@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="utilidad_open_action" model="ir.actions.act_window">
+        <field name="name">Utilidades</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">utilidad</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="hr.menu_hr_employee"
+              parent="hr.menu_hr_root"
+              groups="hr.group_hr_user"/>
+
+    <menuitem id="utilidad_menuitem"
+              name="Utilidades"
+              action="utilidad_open_action"
+              parent="hr.menu_hr_employee_payroll"
+              sequence="6"/>
+
+</odoo>

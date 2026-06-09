@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="orden_importacion_sequence" model="ir.sequence">
+        <field name="name">Secuencia para órdenes de importacion</field>
+        <field name="implementation">no_gap</field>
+        <field name="code">orden.importacion</field>
+        <field name="prefix">IMP-</field>
+        <field name="padding">5</field>
+    </record>
+
+    <record id="sequence_epicking" model="ir.sequence">
+        <field name="name">E-Picking Sequence2</field>
+        <field name="implementation">standard</field>
+        <field name="prefix">T002-</field>
+        <field name="code">epicking.sequence2</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+    </record>
+
+</odoo>

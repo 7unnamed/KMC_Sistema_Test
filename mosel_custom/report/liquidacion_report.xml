@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="liquidacion_template_inherit_mosel_custom" inherit_id="hr_payroll_community.liquidacion_template">
+        <xpath expr="//div[@name='gratificaciones_dias']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//div[@name='afp']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//div[@name='total_vac']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//div[@name='adicional']" position="replace">
+            <div style="padding-top: 20px;">
+                <div>
+                    <span style="color: black; text-decoration: underline;">04. SUELDO</span>
+                    <t t-set="detalles_sueldo" t-value="o.get_detalle_sueldo()"/>
+                    <div t-foreach="detalles_sueldo" t-as="detalle_sueldo" class="row" style="page-break-inside: avoid;">
+                        <div class="col-4">
+                            <span style="color: black;"><t t-esc="detalle_sueldo"/></span>
+                        </div>
+                        <div class="col-3"/>
+                        <div class="col-3 text-right">
+                            <span><t t-esc="detalles_sueldo[detalle_sueldo]" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></span>
+                        </div>
+                    </div>
+                    <div class="row" style="page-break-inside: avoid;">
+                        <div class="col-7"/>
+                        <div class="col-3 text-right">
+                            <div class="row" style="padding-right: 10px;">
+                                <div class="col-5"/>
+                                <div class="col-7" style="background-color: black; height: 1px;"/>
+                            </div>
+                            <span style="color: black;">
+                                <t t-esc="o.get_detalle_sueldo_total()" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </span>
+                            <div class="row" style="padding-right: 10px;">
+                                <div class="col-5"/>
+                                <div class="col-7" style="background-color: black; height: 1px;"/>
+                            </div>
+                            <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                <div class="col-5"/>
+                                <div class="col-7" style="background-color: black; height: 1px;"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="padding-top: 20px;">
+                <div class="row" style="page-break-inside: avoid;">
+                    <div class="col-4">
+                        <span style="color: black; text-decoration: underline;">05. SUMA GRACIOSA</span>
+                    </div>
+                    <div class="col-3"/>
+                    <div class="col-3 text-right">
+                        <div class="row" style="padding-right: 10px;">
+                            <div class="col-5"/>
+                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                        </div>
+                        <span style="color: black;">
+                            <t t-esc="o.get_suma_graciosa()" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                        </span>
+                        <div class="row" style="padding-right: 10px;">
+                            <div class="col-5"/>
+                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                        </div>
+                        <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                            <div class="col-5"/>
+                            <div class="col-7" style="background-color: black; height: 1px;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="padding-top: 20px;">
+                <div>
+                    <span style="color: black; text-decoration: underline;">06. SISTEMA DE PENSIÓN</span>
+                    <div class="row" style="page-break-inside: avoid;">
+                        <div class="col-4">
+                            <span style="color: black;">VACACIONES TRUNCAS</span>
+                        </div>
+                        <div class="col-3"/>
+                        <div class="col-3 text-right">
+                            <span t-field="o.vacaciones_por_abonar_subtotal_monto"/>
+                        </div>
+                    </div>
+                    <div class="row" style="page-break-inside: avoid;">
+                        <div class="col-4">
+                            <span style="color: black;">SUELDO</span>
+                        </div>
+                        <div class="col-3"/>
+                        <div class="col-3 text-right">
+                            <t t-esc="o.get_detalle_sueldo_total()" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                        </div>
+                    </div>
+                    <div class="row" style="page-break-inside: avoid;">
+                        <div class="col-4">
+                            <span style="color: black;">SUMA GRACIOSA</span>
+                        </div>
+                        <div class="col-3"/>
+                        <div class="col-3 text-right">
+                            <t t-esc="o.get_suma_graciosa()" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                        </div>
+                    </div>
+                    <div class="row" style="page-break-inside: avoid;">
+                        <div class="col-7"/>
+                        <div class="col-3 text-right">
+                            <div class="row" style="padding-right: 10px;">
+                                <div class="col-5"/>
+                                <div class="col-7" style="background-color: black; height: 1px;"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="page-break-inside: avoid;">
+                        <div class="col-7"/>
+                        <div class="col-3 text-right">
+                            <t t-esc="o.get_suma_antes_pension()" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                        </div>
+                    </div>
+                    <div class="row" style="page-break-inside: avoid;">
+                        <div class="col-4"/>
+                        <div class="col-3 text-right">
+                            <span style="color: black;" t-field="o.nombre_afp"/>
+                        </div>
+                        <div class="col-3 text-right">
+                            <span t-field="o.vacaciones_por_abonar_afp_monto"/>
+                        </div>
+                    </div>
+                    <div class="row" name="total_vac" style="page-break-inside: avoid;">
+                        <div class="col-7"/>
+                        <div class="col-3 text-right">
+                            <div class="row" style="padding-right: 10px;">
+                                <div class="col-5"/>
+                                <div class="col-7" style="background-color: black; height: 1px;"/>
+                            </div>
+                            <span style="color: black;" t-field="o.vacaciones_por_abonar_total_monto"/>
+                            <div class="row" style="padding-right: 10px;">
+                                <div class="col-5"/>
+                                <div class="col-7" style="background-color: black; height: 1px;"/>
+                            </div>
+                            <div class="row" style="padding-top: 3px; padding-right: 10px;">
+                                <div class="col-5"/>
+                                <div class="col-7" style="background-color: black; height: 1px;"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

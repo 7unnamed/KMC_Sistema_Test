@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="base_view_users_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">base.view.users.form.inherit.kmc.custom</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='messaging']" position="after">
+                <group string="Facturación">
+                    <field name="property_journal_id"/>
+                </group>
+                <group string="Guía Electrónica">
+                    <field name="property_picking_sequence_id"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='tz_offset']" position="after">
+                <field name="es_vendedor"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

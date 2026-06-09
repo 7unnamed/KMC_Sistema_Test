@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_compensacion_factura_wizard_form" model="ir.ui.view">
+        <field name="name">compensacion.factura.wizard.form</field>
+        <field name="model">compensacion.factura.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Compensación de Facturas">
+                <group>
+                    <field name="partner_id"/>
+                    <field name="factura_cliente_id"/>
+                    <field name="monto_total_cobrar" readonly="1"/>
+                    <field name="facturas_proveedor_ids" widget="many2many_tags"/>
+                    <field name="monto_total_compensar" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_aplicar_compensacion" type="object" class="btn-primary" string="Aplicar"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_compensacion_factura_wizard" model="ir.actions.act_window">
+        <field name="name">Compensar Facturas</field>
+        <field name="res_model">compensacion.factura.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_compensacion_factura_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_account_move_form_inherit_compensacion" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.compensacion</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_wizard_compensacion"
+                        type="object"
+                        string="Compensar Facturas"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('move_type', '!=', 'out_invoice')]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

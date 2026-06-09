@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_kiwa_report_wizard" model="ir.ui.view">
+        <field name="name">kiwa.report.wizard.form</field>
+        <field name="model">kiwa.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="month"/>
+                    <field name="year"/>
+
+                </group>
+                <footer>
+                    <button name="generate_report" type="object" string="Generar Reporte" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_kiwa_report_wizard" model="ir.actions.act_window">
+        <field name="name">Reporte Kiwa</field>
+        <field name="res_model">kiwa.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_kiwa_report" name="Reporte Kiwa" action="action_kiwa_report_wizard" sequence="200" parent="stock.menu_warehouse_report"/>
+</odoo>

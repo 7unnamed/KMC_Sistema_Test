@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="lax_action_situacion_project_xlsx" model="ir.actions.report">
+        <field name="name">Estado de Proyecto XLSX</field>
+        <field name="model">project.project.view</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">situacion_proyecto_xlsx</field>
+        <field name="report_file">situacion_proyecto_xlsx</field>
+        <field name="print_report_name">'Estado de Proyecto'</field>
+        <field name="binding_model_id" ref="project_view.model_project_project_view"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

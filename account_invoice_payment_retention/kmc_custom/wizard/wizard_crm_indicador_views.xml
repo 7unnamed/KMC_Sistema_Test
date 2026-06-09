@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="wizard_crm_indicador_form_view" model="ir.ui.view">
+        <field name="name">wizard.crm.indicador.form.view</field>
+        <field name="model">wizard.crm.indicador</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="text-center">
+                    <span>Se han encontrado
+                        <strong style="font-size: 15px;">
+                            <field name="tot_oportunidad" readonly="1"/>
+                        </strong>
+                        oportunidades.
+                    </span>
+                </div>
+                <div class="row" style="margin-top: 30px;">
+                    <div class="col-6 text-center">
+                        <div>
+                            <span>
+                                <strong>Oportunidades con cotizaciones</strong>
+                            </span>
+                        </div>
+                        <div>
+                            <span>Cantidad: </span>
+                            <field name="oport_cot" readonly="1"/>
+                        </div>
+                        <div>
+                            <span>Porcentaje: </span>
+                            <field name="oport_cot_por" readonly="1"/> %
+                        </div>
+                    </div>
+                    <div class="col-6 text-center">
+                        <div>
+                            <span>
+                                <strong>Oportunidades con pedidos de venta</strong>
+                            </span>
+                        </div>
+                        <div>
+                            <span>Cantidad: </span>
+                            <field name="oport_ped" readonly="1"/>
+                        </div>
+                        <div>
+                            <span>Porcentaje: </span>
+                            <field name="oport_ped_por" readonly="1"/> %
+                        </div>
+                    </div>
+                </div>
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="cargar_ausencia_vacaciones_open_action" model="ir.actions.act_window">
+        <field name="name">Cargar ausencias (vacaciones)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cargar.ausencia.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'tipo_ausencia': 'vacaciones'}</field>
+    </record>
+
+    <record id="cargar_ausencia_x_dia_open_action" model="ir.actions.act_window">
+        <field name="name">Cargar ausencias (por día)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cargar.ausencia.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'tipo_ausencia': 'por día'}</field>
+    </record>
+
+    <record id="cargar_ausencia_x_hora_open_action" model="ir.actions.act_window">
+        <field name="name">Cargar ausencias (por hora)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">cargar.ausencia.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'tipo_ausencia': 'por hora'}</field>
+    </record>
+
+    <menuitem id="cargar_ausencias_vacaciones_menuitem"
+              name="Cargar ausencias (vacaciones)"
+              parent="hr_holidays.menu_hr_holidays_approvals"
+              action="cargar_ausencia_vacaciones_open_action"
+              sequence="100"/>
+
+    <menuitem id="cargar_ausencias_por_dia_menuitem"
+              name="Cargar ausencias (por día)"
+              parent="hr_holidays.menu_hr_holidays_approvals"
+              action="cargar_ausencia_x_dia_open_action"
+              sequence="101"/>
+
+    <menuitem id="cargar_ausencias_por_hora_menuitem"
+              name="Cargar ausencias (por hora)"
+              parent="hr_holidays.menu_hr_holidays_approvals"
+              action="cargar_ausencia_x_hora_open_action"
+              sequence="102"/>
+
+</odoo>

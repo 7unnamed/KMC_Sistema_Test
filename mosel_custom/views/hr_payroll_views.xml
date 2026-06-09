@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="bono_destaque_open_action" model="ir.actions.act_window">
+        <field name="name">Bono destaque</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">bono.destaque</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="bono_destaque_menuitem"
+              name="Bono destaque"
+              action="bono_destaque_open_action"
+              sequence="21"
+              parent="hr_payroll_community.procesamiento_nomina_principal_menuitem"/>
+
+</odoo>

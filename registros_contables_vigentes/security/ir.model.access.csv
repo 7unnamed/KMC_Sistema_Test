@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_registro_venta_14_1_user,registro_venta.14_1,model_registro_venta_14_1,account.group_account_user,1,0,0,0
+access_registro_compra_8_1_user,registro_compra.8_1,model_registro_compra_8_1,account.group_account_user,1,0,0,0
+access_diario_general_5_1_user,diario_general.5_1,model_diario_general_5_1,account.group_account_user,1,0,0,0
+access_kardex_13_1_user,kardex.13_1,model_kardex_13_1,account.group_account_user,1,0,0,0
+

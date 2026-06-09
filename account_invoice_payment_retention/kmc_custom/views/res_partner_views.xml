@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_partner_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.partner.form.inherit.kmc.custom</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="unidad_negocio"/>
+                <field name="agencia"/>
+                <field name="tipo_entrega"/>
+                <field name="cumpleanos"/>
+                <field name="nombre_comercial"/>
+                <field name="estado"/>
+                <field name="linea_credito"/>
+                <field name="licencia_conducir"/>
+                <field name="kmc_forma_pago"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_address_format')]" position="after">
+                <field name="referencia"/>
+            </xpath>
+            <xpath expr="//field[@name='industry_id']" position="after">
+                <field name="tipo_forma_pago"/>
+                <field name="invoice_payment_term_id" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//group[@name='sale']" position="inside">
+                <field name="es_cliente"/>
+            </xpath>
+            <xpath expr="//group[@name='purchase']" position="inside">
+                <field name="es_proveedor"/>
+            </xpath>
+            <xpath expr="//group//group" position="inside">
+                <field name="mensaje"/>
+            </xpath>
+            <xpath expr="//field[@name='function']" position="before">
+                <field name="persona_contacto"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="attributes">
+                <attribute name="string">Categoría cliente</attribute>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']//form//field[@name='function']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']//form//field[@name='function']" position="after">
+                <field name="area_kmc"
+                       attrs="{'invisible': [('type','!=', 'contact')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']//form//field[@name='mobile']" position="after">
+                <field name="cumpleanos"
+                       attrs="{'invisible': [('type','!=', 'contact')]}"
+                       string="Cumpleaños"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

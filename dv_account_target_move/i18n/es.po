@@ -1,0 +1,83 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_pe_dv_account_target_move
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 13.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-09-07 01:49+0000\n"
+"PO-Revision-Date: 2020-09-07 01:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model,name:l10n_pe_dv_account_target_move.model_account_account
+msgid "Account"
+msgstr "Cuenta"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_account__credit_target_account_id
+msgid "Credit target account"
+msgstr "Cuenta destino al Debe"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_account__debit_target_account_id
+msgid "Debit target account"
+msgstr "Cuenta destino al Haber"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_account__target_account
+msgid "Has target account"
+msgstr "Tiene cuentas destino"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model,name:l10n_pe_dv_account_target_move.model_account_move
+msgid "Journal Entries"
+msgstr "Asientos contables"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model,name:l10n_pe_dv_account_target_move.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_move__origin_move_id
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_move_line__origin_move_id
+msgid "Origin entry"
+msgstr "Asiento origen"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_move__origin_move_line_id
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_move_line__origin_move_line_id
+msgid "Origin move line"
+msgstr "APunte contable origen"
+
+#. module: l10n_pe_dv_account_target_move
+#: model_terms:ir.ui.view,arch_db:l10n_pe_dv_account_target_move.target_view_move_form
+msgid "Target Entries"
+msgstr "Asientos destino"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_move__target_move_ids
+msgid "Target entries"
+msgstr "Asientos destino"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_move_line__target_move_id
+msgid "Target entry"
+msgstr "Asiento destino"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_account__target_journal_id
+msgid "Target journal"
+msgstr "Diario para destinos"
+
+#. module: l10n_pe_dv_account_target_move
+#: model:ir.model.fields,field_description:l10n_pe_dv_account_target_move.field_account_move__target_move_count
+msgid "Target move count"
+msgstr "Contador de asientos destino"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="importar_asistencia_open_action" model="ir.actions.act_window">
+        <field name="name">Importar asistencias</field>
+        <field name="res_model">importar.asistencia</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="importar_data_menuitem"
+              name="Importar data"
+              parent="hr_attendance.menu_hr_attendance_root"
+              sequence="40"/>
+
+    <menuitem id="importar_asistencia_menuitem"
+              name="Importar asistencias"
+              parent="importar_data_menuitem"
+              sequence="1"
+              action="importar_asistencia_open_action"/>
+
+</odoo>

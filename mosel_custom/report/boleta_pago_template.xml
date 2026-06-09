@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="boleta_pago_paperformat" model="report.paperformat">
+        <field name="name">Boleta de pago</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">22</field>
+        <field name="margin_bottom">22</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">17</field>
+        <field name="dpi">90</field>
+        <field name="report_ids" eval="[(4, ref('reporte_boleta.boleta_pago_report'))]"/>
+    </record>
+
+    <template id="external_layout_boxed_inherit_mosel_custom" inherit_id="web.external_layout_boxed">
+        <xpath expr="//div[hasclass('mb8')]" position="replace">
+            <div class="row mb8">
+                <t t-if="o._name != 'hr.payslip'">
+                    <div class="col-6">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                    </div>
+                    <div class="col-6 text-right mb4">
+                        <h4 class="mt0" t-field="company.report_header"/>
+                        <div name="company_address" class="float-right mb4">
+                            <span class="company_address" t-field="company.partner_id"
+                                t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": true}'/>
+                        </div>
+                    </div>
+                </t>
+                <t t-else="">
+                    <div class="col-4">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="width: 100%"/>
+                    </div>
+                    <div class="col-8 text-right">
+                        <div>
+                            <h4 class="mt0" t-field="company.report_header"/>
+                        </div>
+                        <div>
+                            <span t-field="company.name"/>
+                        </div>
+                        <div>
+                            <span t-field="company.partner_id.street"/>
+                            <t t-if="company.partner_id.l10n_pe_district" t-esc="company.partner_id.l10n_pe_district.name.upper()"/>
+                            <t t-if="company.partner_id.city_id" t-esc="company.partner_id.city_id.name.upper()"/>
+                            <t t-if="company.partner_id.state_id" t-esc="company.partner_id.state_id.name.upper()"/>
+                            <t t-if="company.partner_id.country_id" t-esc="company.partner_id.country_id.name.upper()"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

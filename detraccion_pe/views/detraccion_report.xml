@@ -1,0 +1,19 @@
+<odoo>
+
+    <template id="ks_global_tax_invoice_report" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='total']/div/table/t" position="after">
+            <t t-if="o.mondo_detraccion>0">
+                <tr>
+                    <td>
+                        <span>Detracción</span>
+                        (<span t-field="o.porcentaje_detraccion"/>%)
+                    </td>
+                    <td class="text-right">
+                        <span t-field="o.mondo_detraccion"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+            </t>
+        </xpath>
+    </template>
+</odoo>

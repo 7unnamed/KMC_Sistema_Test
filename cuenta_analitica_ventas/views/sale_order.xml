@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="analytic_account_id_sale_order" model="ir.ui.view">
+        <field name="name">sale.order.analitica</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_shipping_id']" position="after">
+                     <field name="analytic_account_id" string="Centro de Costo" context="{'default_partner_id':partner_invoice_id, 'default_name':name}" attrs="{'readonly': [('invoice_count','!=',0),('state','=','sale')]}" groups="analytic.group_analytic_accounting" force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+
+        <record id="lista_account_id_sale_order" model="ir.ui.view">
+        <field name="name">sale.order.analitica</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                     <field name="analytic_account_id" string="Centro de Costo" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+        <record id="lista_account_id_sale_order2" model="ir.ui.view">
+        <field name="name">sale.order.analitica</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                     <field name="analytic_account_id" string="Centro de Costo" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="stock_report_picking_inherit_kmc_custom" inherit_id="stock.report_picking">
+        <xpath expr="//th[@name='th_product']" position="before">
+            <th>
+                <strong>EAN 13</strong>
+            </th>
+            <th>
+                <strong>Código proveedor</strong>
+            </th>
+        </xpath>
+        <xpath expr="//th[@name='th_from']" position="replace"/>
+        <xpath expr="//th[@name='th_serial_number']" position="after">
+            <th name="th_from" t-if="o.picking_type_id.code != 'incoming'" align="left" groups="stock.group_stock_multi_locations">
+                <strong>Desde</strong>
+            </th>
+        </xpath>
+
+        <xpath expr="//td" position="before">
+            <td class="text-center">
+                <span t-field="ml.product_id.ean13"/>
+            </td>
+            <td class="text-center">
+                <t t-esc="o.report_get_cod_proveedor(ml.product_id)"/>
+            </td>
+        </xpath>
+
+        <xpath expr="//td[@t-if=&quot;o.picking_type_id.code != 'incoming'&quot;]" position="replace"/>
+
+        <xpath expr="//td[@t-if='has_serial_number']//img" position="replace">
+            <t t-if="ml.lot_id">
+                <span t-field="ml.lot_id"/>
+            </t>
+            <t t-else="ml.lot_name">
+                <span t-field="ml.lot_name"/>
+            </t>
+        </xpath>
+
+        <xpath expr="//td[@t-if='has_serial_number']" position="after">
+            <td t-if="o.picking_type_id.code != 'incoming'" groups="stock.group_stock_multi_locations">
+                <span t-esc="ml.location_id.display_name"/>
+                    <t t-if="ml.package_id">
+                        <span t-field="ml.package_id"/>
+                    </t>
+            </td>
+        </xpath>
+
+    </template>
+
+</odoo>

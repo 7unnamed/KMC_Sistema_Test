@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="reporte_quiebre_stock_wizard_tree_view" model="ir.ui.view">
+        <field name="name">reporte.quiebre.stock.wizard.tree.view</field>
+        <field name="model">reporte.quiebre.stock.wizard</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="cod_kmc"/>
+                <field name="product_id"/>
+                <field name="marca_id"/>
+                <field name="categ_id"/>
+                <field name="stock"/>
+                <field name="despacho_prom" optional="hide"/>
+                <field name="uom_id"/>
+                <field name="estado" widget="badge" decoration-danger="estado == 'quiebre'"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

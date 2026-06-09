@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="timerange.SearchTimeRange">
+        <div class="timerange-search btn-group btn-group-sm time-range-search">            
+            <span style="float: left; margin-left: 2px">
+                <select class="timerange_select_field form-control" style="height: 30px; padding: 0px 2px;">
+                    <option t-foreach="timerange_fields" t-as="field" t-att-value="field[0]">
+                        <t t-esc="field[1]"/>
+                    </option>
+                </select>
+            </span>
+            <span style="float: left; margin-left: 5px;">
+                <input style="height: 30px; padding: 0px 2px; width: 225px;border-width: 1px;border-color: #eee;border-radius: 4px;" class="timerange_time_field form-control timerange_field" size="10" placeholder="Choose time range..." type="text" />
+            </span>
+            <span style="float: left; margin-left: 2px">
+                <button class="btn btn-primary btn-primary-sm" type="button">Reset</button>
+            </span>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_payroll_community_hr_payslip_run_form_inherit_reporte_boleta" model="ir.ui.view">
+        <field name="name">hr.payroll.community.hr.payslip.run.form.inherit.reporte.boleta</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="hr_payroll_community.hr_payslip_run_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='draft_payslip_run']" position="after">
+                <button string="Enviar correo" name="enviar_correo_boleta" type="object"/>
+            </xpath>
+            <xpath expr="//field[@name='credit_note']" position="after">
+                <field name="fecha_pago"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_registro_ventas_view_user,registro.ventas.view,model_registro_ventas_view,account.group_account_user,1,0,0,0
+access_registro_compras_view_user,registro.compras.view,model_registro_compras_view,account.group_account_user,1,0,0,0

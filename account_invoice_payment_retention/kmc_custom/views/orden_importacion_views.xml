@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="orden_importacion_tree_view" model="ir.ui.view">
+        <field name="name">orden.importacion.tree.view</field>
+        <field name="model">orden.importacion</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="nota_entrada"/>
+                <field name="centro_costo"/>
+                <field name="num_documento"/>
+                <field name="fch_ingreso_alm"/>
+                <field name="partner_ids" widget="many2many_tags"/>
+                <field name="orden_pago"/>
+                <field name="declaracion"/>
+                <field name="fch_dua_dam"/>
+                <field name="fch_aprobacion"/>
+                <field name="flete" sum="Total"/>
+                <field name="seguro" sum="Total"/>
+                <field name="suma" sum="Total"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="orden_importacion_form_view" model="ir.ui.view">
+        <field name="name">orden.importacion.form.view</field>
+        <field name="model">orden.importacion</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" clickable="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="abrir_costeo_detallado"
+                                string="Costeo detallado" type="object" icon="fa-bars"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" attrs="{'invisible': [('name', '=', 'Nuevo')]}"/>
+                        </h1>
+                    </div>
+<!--                    <group>-->
+<!--                        <group>-->
+<!--                            <field name="nota_entrada"/>-->
+<!--                            <field name="centro_costo"/>-->
+<!--                        </group>-->
+<!--                    </group>-->
+                    <group col="6">
+                        <group colspan="2">
+                            <field name="num_documento"/>
+                            <field name="partner_ids" widget="many2many_tags"/>
+                            <field name="naviera_id"/>
+                            <field name="booking"/>
+                            <field name="agente_carga"/>
+                        </group>
+                        <group colspan="2">
+                            <field name="fch_est_salida"/>
+                            <field name="fch_est_llegada"/>
+                            <field name="pais_origen"/>
+                            <field name="puerto_origen"/>
+                        </group>
+                        <group colspan="2">
+                            <field name="flete"/>
+                            <field name="seguro"/>
+                            <field name="suma" readonly="1" force_save="1"/>
+                            <field name="actualizar_gastos" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Purchase orders">
+                            <field name="orden_compra_ids">
+                                <tree editable="bottom">
+                                    <field name="product_id" required="1"/>
+                                    <field name="cantidad" required="1" sum="Total"/>
+                                    <field name="empaque" required="1"/>
+                                    <field name="precio_unitario" required="1" sum="Total"/>
+                                    <field name="total_layers" readonly="1" force_save="1" sum="Total"/>
+                                    <field name="total_pallets" readonly="1" force_save="1" sum="Total"/>
+                                    <field name="total_cubicaje" readonly="1" force_save="1" sum="Total"/>
+                                    <field name="total_peso" readonly="1" force_save="1" sum="Total"/>
+                                    <field name="total_monto" readonly="1" force_save="1" sum="Total"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <!-- <page string="Costeo de productos">
+                            <field name="costeo_line_ids">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="cantidad" readonly="1" force_save="1"/>
+                                    <field name="empaque" invisible="1"/>
+                                    <field name="unidades" invisible="1"/>
+                                    <field name="product_id" readonly="1" force_save="1"/>
+                                    <field name="codigo" invisible="1"/>
+                                    <field name="fob" sum="Total" readonly="1" force_save="1"/>
+                                    <field name="prorrateo" invisible="1"/>
+                                    <field name="flete" invisible="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                                    <field name="seguro" invisible="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                                    <field name="valor_cif" invisible="1" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                                    <field name="ad_valoren_tasa"/>
+                                    <field name="ad_valoren_importe" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                                    <field name="landed_usd" invisible="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                                    <field name="landed_pen" invisible="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                                    <field name="desaduanaje_prorrateo" invisible="1" sum="Total"/>
+                                    <field name="desaduanaje_importe" invisible="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                                    <field name="costo_total" invisible="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                                    <field name="costo_unitario" invisible="1" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                                    <field name="currency_usd" invisible="1"/>
+                                    <field name="currency_pen" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page> -->
+                        <page string="Gastos de desaduanajes">
+                            <field name="gasto_line_ids">
+                                <tree editable="bottom">
+                                    <field name="partner_id" force_save="1"/>
+                                    <field name="vat" readonly="1" force_save="1"/>
+                                    <field name="product_id"/>
+                                    <field name="move_id" force_save="1"/>
+                                    <field name="fecha" force_save="1"/>
+                                    <field name="tipo_cambio" force_save="1"/>
+                                    <field name="currency_id" force_save="1"/>
+                                    <field name="importe" force_save="1"/>
+                                    <field name="costo_total" readonly="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}" force_save="1"/>
+                                    <field name="currency_pen"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Check List">
+                            <field name="check_list_line_ids" widget="section_and_note_one2many">
+                                <tree editable="bottom" create="false" delete="false">
+                                    <field name="realizado" string=" "/>
+                                    <field name="name" readonly="1" force_save="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Información adicional">
+                            <group>
+                                <group>
+                                    <field name="nota_entrada"/>
+                                    <field name="centro_costo"/>
+                                    <field name="fch_ingreso_alm"/>
+                                    <field name="orden_pago"/>
+                                </group>
+                                <group>
+                                    <field name="declaracion"/>
+                                    <field name="fch_dua_dam"/>
+                                    <field name="tipo_cambio"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="orden_importacion_costeo_form_view" model="ir.ui.view">
+        <field name="name">costeo.line.tree.view</field>
+        <field name="model">orden.importacion</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <field name="costeo_line_ids">
+                    <tree editable="bottom" create="false" delete="false">
+                        <field name="cantidad" required="1"/>
+                        <field name="empaque" required="1" invisible="1"/>
+                        <field name="unidades" invisible="1" readonly="1" force_save="1" required="1"/>
+                        <field name="product_id" required="1"/>
+                        <field name="codigo" invisible="1"/>
+                        <field name="fob" sum="Total" required="1"/>
+                        <field name="prorrateo" readonly="1" force_save="1"/>
+                        <field name="flete" readonly="1" force_save="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                        <field name="seguro" readonly="1" force_save="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                        <field name="valor_cif" readonly="1" force_save="1" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                        <field name="ad_valoren_tasa" invisible="1"/>
+                        <field name="ad_valoren_importe" invisible="1" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                        <field name="landed_usd" readonly="1" force_save="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                        <field name="landed_pen" readonly="1" force_save="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                        <field name="desaduanaje_prorrateo" readonly="1" force_save="1" sum="Total"/>
+                        <field name="desaduanaje_importe" readonly="1" force_save="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                        <field name="costo_total" readonly="1" force_save="1" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                        <field name="costo_unitario" readonly="1" force_save="1" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                        <field name="currency_usd" invisible="1"/>
+                        <field name="currency_pen" invisible="1"/>
+                    </tree>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <record id="costeo_line_tree_view" model="ir.ui.view">
+        <field name="name">costeo.line.tree.view</field>
+        <field name="model">costeo.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" delete="false" edit="false">
+                <field name="cantidad"/>
+                <field name="empaque"/>
+                <field name="unidades"/>
+                <field name="product_id"/>
+                <field name="codigo"/>
+                <field name="fob" sum="Total"/>
+                <field name="prorrateo"/>
+                <field name="flete" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                <field name="seguro" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                <field name="valor_cif" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                <field name="ad_valoren_tasa"/>
+                <field name="ad_valoren_importe" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                <field name="landed_usd" sum="Total" widget='monetary' options="{'currency_field': 'currency_usd'}"/>
+                <field name="landed_pen" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                <field name="desaduanaje_prorrateo" sum="Total"/>
+                <field name="desaduanaje_importe" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                <field name="costo_total" sum="Total" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                <field name="costo_unitario" widget='monetary' options="{'currency_field': 'currency_pen'}"/>
+                <field name="currency_usd" invisible="1"/>
+                <field name="currency_pen" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,166 @@
+<odoo>
+    <data>
+
+<!-- REGISTRO DE VENTAS -->
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="registro_ventas_action">
+            <field name="name">Registro de Ventas</field>
+            <field name="res_model">registro.ventas.view</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_registro_ventas_tree" model="ir.ui.view">
+            <field name="name">Registro de Ventas</field>
+            <field name="model">registro.ventas.view</field>
+            <field name="arch" type="xml">
+            <tree string="Registro de Ventas" delete="0"  create="false" edit="false">
+                    <field name="ruc" optional="show"/>
+                    <field name="razon_social" optional="show"/>
+                    <field name="n_ft" optional="show"/>
+                    <field name="n_gr" optional="show"/>
+                    <field name="n_nc" optional="show"/>
+                    <field name="n_orden_compra" optional="show"/>
+                    <field name="credito_dias" optional="show"/>
+                    <field name="fecha_emision" optional="show"/>
+                    <field name="fecha_vencimiento" optional="show"/>
+                    <field name="moneda" optional="show"/>
+                    <field name="rate_pe" optional="show"/>
+                    <field name="tipo_detraccion" optional="show"/>
+                    <field name="monto_detraccion" optional="show"/>
+                    <field name="subtotal" optional="show"/>
+                    <field name="impuesto" optional="show"/>
+                    <field name="total" optional="show"/>
+                    <field name="subtotal_nc" optional="show"/>
+                    <field name="total_nc" optional="show"/>
+                    <field name="monto_por_cobrar" optional="show"/>
+                    <field name="monto_acuenta" optional="show"/>
+                    <field name="monto_pagado" optional="show"/>
+                    <field name="monto_pendiente" optional="show"/>
+                    <field name="referencia" optional="hide"/>
+                    <field name="estado" optional="hide"/>
+                    <field name="comentario" optional="hide"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_registros_ventas" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">registro.ventas.view</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Registro">
+                    <field name="ruc"/>
+                    <field name="razon_social"/>
+                    <field name="n_ft"/>
+                    <field name="n_gr"/>
+                    <field name="n_nc"/>
+                    <field name="n_orden_compra"/>
+                    <separator/>
+                    <filter name="filter_date" date="fecha_emision"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                      <filter name=" filter_socio" string="Socio" context="{'group_by':'razon_social'}"/>
+                      <filter name="filter_fecha_emision" string="Fecha" context="{'group_by':'fecha_emision:week'}"/>
+                      <filter name=" filter_moneda" string="Moneda" context="{'group_by':'moneda'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+<!-- REGISTRO DE COMPRAS -->
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="registro_compras_action">
+            <field name="name">Registro de Compras</field>
+            <field name="res_model">registro.compras.view</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_registro_compras_tree" model="ir.ui.view">
+            <field name="name">Registro de Compras</field>
+            <field name="model">registro.compras.view</field>
+            <field name="arch" type="xml">
+            <tree string="Registro de Compras" delete="0"  create="false" edit="false">
+                <field name="ruc_empresa" optional="show"/>
+                <field name="razon_social_proveedor" optional="show"/>
+                <field name="n_factura" optional="show"/>
+                <field name="n_gr" optional="show"/>
+                <field name="n_nc" optional="show"/>
+                <field name="n_orden_compra" optional="show"/>
+                <field name="forma_de_pago" optional="show"/>
+                <field name="credito_dias" optional="show"/>
+                <field name="fecha_emision" optional="show"/>
+                <field name="fecha_vencimiento" optional="show"/>
+                <field name="estado" optional="show"/>
+                <field name="moneda" optional="show"/>
+                <field name="rate_pe" optional="show"/>
+                <field name="tipo_detraccion" optional="show"/>
+                <field name="monto_detraccion" optional="show"/>
+                <field name="importe_bruto" optional="show"/>
+                <field name="subtotal" optional="show"/>
+                <field name="impuesto" optional="show"/>
+                <field name="total" optional="show"/>
+                <field name="monto_nc" optional="show"/>
+                <field name="total_a_pagar" optional="show"/>
+                <field name="monto_acuenta" optional="show"/>
+                <field name="monto_pagado" optional="show"/>
+                <field name="monto_pendiente" optional="show"/>
+                <field name="referencia" optional="show"/>
+                <field name="observacion" optional="hide"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_registros_compras" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">registro.compras.view</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Registro">
+                    <field name="ruc_empresa"/>
+                    <field name="razon_social_proveedor"/>
+                    <field name="n_factura"/>
+                    <field name="n_gr"/>
+                    <field name="n_nc"/>
+                    <field name="n_orden_compra"/>
+                    <separator/>
+                    <filter name="filter_date" date="fecha_emision"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                      <filter name=" filter_socio" string="Socio" context="{'group_by':'razon_social_proveedor'}"/>
+                      <filter name="filter_fecha_emision" string="Fecha" context="{'group_by':'fecha_emision:week'}"/>
+                      <filter name=" filter_moneda" string="Moneda" context="{'group_by':'moneda'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+                <!-- MENU -->
+        <menuitem id="menu_registros"
+                  name="Registros Contables"
+                  parent="account.menu_finance"
+                  sequence="10"/>
+
+                <menuitem id="menu_registro_ventas"
+                  name="Registros de Ventas"
+                  action="registro_ventas_action"
+                  parent="menu_registros"
+                  sequence="1"/>
+
+                <menuitem id="menu_registro_compras"
+                  name="Registros de Compras" 
+                  action="registro_compras_action"
+                  parent="menu_registros"
+                  sequence="2"/>
+
+
+    </data>
+</odoo>

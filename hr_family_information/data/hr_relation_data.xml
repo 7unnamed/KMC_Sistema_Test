@@ -1,0 +1,21 @@
+<odoo>
+    <record id="employee_relationship_spouse" model="hr.employee.relation">
+            <field name="name">ESPOSO(A)</field>
+    </record>
+
+    <record id="employee_relationship_father" model="hr.employee.relation">
+            <field name="name">PADRE</field>
+    </record>
+
+    <record id="employee_relationship_mother" model="hr.employee.relation">
+            <field name="name">MADRE</field>
+    </record>
+
+    <record id="employee_relationship_hijo" model="hr.employee.relation">
+            <field name="name">HIJO(A)</field>
+    </record>
+
+    <record id="employee_relationship_hermano" model="hr.employee.relation">
+            <field name="name">HERMANO(A)</field>
+    </record>
+</odoo>

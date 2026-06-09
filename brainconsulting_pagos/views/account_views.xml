@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="aplicar_pago_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Aplicar pago</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">aplicar.pago.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="aplicar_pago_cliente_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Aplicar pago</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">aplicar.pago.cliente.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="account.menu_action_account_payments_payable"
+              action="account.action_account_payments_payable"
+              name="Registro de Pagos"
+              parent="account.menu_finance_payables"
+              sequence="20"/>
+
+    <menuitem id="aplicar_pago_wizard_menuitem"
+              name="Aplicar pagos"
+              action="aplicar_pago_wizard_open_action"
+              parent="account.menu_finance_payables"
+              sequence="99"/>
+
+    <menuitem id="aplicar_pago_cliente_wizard_menuitem"
+              name="Aplicar pagos"
+              action="aplicar_pago_cliente_wizard_open_action"
+              parent="account.menu_finance_receivables"
+              sequence="16"/>
+
+</odoo>

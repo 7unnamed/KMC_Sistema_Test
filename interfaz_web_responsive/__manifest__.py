@@ -1,0 +1,20 @@
+{
+    "name": "Redimensionado del Sistema",
+    "summary": "Redimensionado para el Sistema HSEQ",
+    "version": "14.0.1",
+    'category': 'Generic Modules',
+    'website': 'http://hseqservicioplng.com/',
+    "author": "Roberto Guerra",
+    'company': 'SERVICIO PERULNG',
+    "license": "LGPL-3",
+    "installable": True,
+    "depends": ["web", "mail"],
+    "data": ["views/assets.xml", "views/res_users.xml", "views/web.xml"],
+    "qweb": [
+        "static/src/xml/apps.xml",
+        "static/src/xml/form_view.xml",
+        "static/src/xml/navbar.xml",
+        "static/src/xml/document_viewer.xml",
+        "static/src/xml/discuss.xml",
+    ],
+}

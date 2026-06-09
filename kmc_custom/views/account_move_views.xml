@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_move_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.move.form.inherit.kmc.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="after">
+                <div class="alert alert-info"
+                     role="alert"
+                     style="margin-bottom: 0px"
+                     invisible="context.get('default_move_type') != 'out_invoice'"
+                     attrs="{'invisible': [('mensaje', '=', False)]}">
+                    <field name="mensaje" readonly="1"/>
+                </div>
+                <div class="alert alert-success"
+                     role="alert"
+                     style="margin-bottom: 0px"
+                     invisible="context.get('default_move_type') != 'out_invoice'"
+                     attrs="{'invisible': [('estado_cliente', '!=', 'activo')]}">
+                    Estado del cliente: <field name="estado_cliente" readonly="1"/>
+                </div>
+                <div class="alert alert-danger"
+                     role="alert"
+                     style="margin-bottom: 0px"
+                     invisible="context.get('default_move_type') != 'out_invoice'"
+                     attrs="{'invisible': [('estado_cliente', 'not in', ['bloqueado_linea', 'bloqueado_deuda'])]}">
+                    Estado del cliente: <field name="estado_cliente" readonly="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@id='header_right_group']" position="inside">
+                <field name="concepto" invisible="context.get('default_move_type') != 'in_invoice'"/>
+            </xpath>
+            <xpath expr="//group[@id='header_left_group']" position="inside">
+                <field name="tipo_forma_pago" attrs="{'invisible' : [('move_type', 'not in', ['out_invoice',])]}"/>
+                <field name="centro_costo_id"
+                       attrs="{'invisible' : [('move_type', 'not in', ['out_invoice', 'in_invoice'])]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_view_invoice_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">account.view.invoice.tree.inherit.kmc.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="before">
+                <field name="por_deuda" invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')" string="% Cobrado"/>
+                <field name="por_deuda" invisible="context.get('default_move_type') not in ('in_invoice', 'in_refund','in_receipt')" string="% Deuda"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_state']" position="attributes">
+                <attribute name="attrs">{}</attribute>
+                <attribute name="invisible">context.get('default_move_type') not in ('in_invoice', 'in_refund','in_receipt')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="status" widget="badge"
+                       decoration-danger="status == 'vencido_pendiente'"
+                       decoration-warning="status == 'no_vencido'"
+                       decoration-success="status == 'cobrado'"
+                       invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')"/>
+            </xpath>
+
+
+            <xpath expr="//field[@name='invoice_date_due']" position="replace">
+                <field name="invoice_date_due"/>
+            </xpath>
+
+<!--            <xpath expr="//field[@name='invoice_date_due']" position="after">-->
+<!--                <field name="dias_por_vencer"/>-->
+<!--                <field name="status_vencimiento"/>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='invoice_date']" position="after">-->
+<!--                <field name="fecha_compra" string="Fecha Recepción"/>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+    <record id="l10n_pe_currency_lista_centro_account_move_view_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">l10n.pe.currency.lista.centro.account.move.view.inherit.kmc.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_pe_currency.lista_centro_account_move_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='usuario_responsable']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='usuario_responsable']" position="after">
+                <field name="tipo_forma_pago"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="l10n_pe_currency_centro_costo_account_move_view_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">l10n.pe.currency.centro.costo.account.move.view.inherit.kmc.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="l10n_pe_currency.centro_costo_account_move_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='usuario_responsable']" position="attributes">
+                <attribute name="attrs">{'required':[('move_type', 'in', ('out_invoice', 'out_refund'))]}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_view_account_invoice_filter_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">account.view.account.invoice.filter.inherit.kmc.custom</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='salesperson']" position="attributes">
+                <attribute name="string">Usuario responsable</attribute>
+                <attribute name="context">{'group_by': 'usuario_responsable'}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

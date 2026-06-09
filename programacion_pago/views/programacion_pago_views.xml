@@ -1,0 +1,157 @@
+<odoo>
+    <data>
+
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="programacion_pagos_action">
+            <field name="name">Programación de Pagos</field>
+            <field name="res_model">programacion.pago.cabecera</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form,pivot,graph</field>
+            <field name="domain">[('filtro','!=','1')]</field>
+        </record>
+
+        <record id="action_generar_reporte_excel" model="ir.actions.server">
+    <field name="name">Generar Reporte Excel</field>
+    <field name="model_id" ref="model_programacion_pago_cabecera"/>
+    <field name="binding_model_id" ref="model_programacion_pago_cabecera"/>
+    <field name="state">code</field>
+    <field name="code">
+if env.context.get('active_ids'):
+    action = {
+        "type": "ir.actions.act_url",
+        "url": "/programacion_pago/programacion_excel?ids=" + ",".join(map(str, env.context.get('active_ids'))),
+        "target": "new",
+    }
+else:
+    action = {
+        "type": "ir.actions.act_window",
+        "res_model": "programacion.pago.cabecera",
+        "view_mode": "list",
+        "target": "current",
+    }
+    </field>
+</record>
+
+
+        <!-- LISTA -->
+        <record id="view_estado_proyecto_tree" model="ir.ui.view">
+            <field name="name">Programación de Pagos</field>
+            <field name="model">programacion.pago.cabecera</field>
+            <field name="arch" type="xml">
+                <tree string="Programación de Pagos" delete="0"  create="false" edit="true">
+                    <field name="id" invisible="1"/>
+                    <field name="cargo"/>
+                    <field name="fecha_programada" optional="show"/>
+                    <field name="razon_social" optional="show"/>
+                    <field name="nro_factura" optional="show"/>
+                    <field name="oc" optional="show"/>
+                    <field name="tipo_pago" optional="show"/>
+                    <field name="tipo_moneda" optional="show"/>
+                    <field name="monto_a_pagar" optional="show"/>
+                    <field name="estado" optional="show"/>
+<!--                    <field name="constancia_retencion" optional="show"/>-->
+                </tree>
+            </field>
+        </record>
+
+        <!-- FORMULARIO -->
+
+        <record id="view_estado_proyecto_form" model="ir.ui.view">
+            <field name="name">Programación de Pagos</field>
+            <field name="model">programacion.pago.cabecera</field>
+            <field name="arch" type="xml">
+                <form string="Programación de Pagos" create="false" edit="true">
+                    <sheet string="Programación de Pagos">
+                    <notebook>
+                        <div>
+                            <h1>
+                                <field name="cargo"/>
+                            </h1>
+                            <group>
+                                <field name="fecha_programada" readonly="1"/>
+                                <field name="razon_social" readonly="1"/>
+                                <field name="estado" readonly="1"/>
+<!--                                <field name="constancia_retencion"/>-->
+                            </group>
+                              <group>
+                                <field name="ids_programacion_pago" nolabel="1" position="after" mode="tree">
+                                    <tree editable="bottom">
+                                        <field name="fecha_programada"/>
+                                        <field name="orden_compra"/>
+                                        <field name="factura"/>
+                                        <field name="proveedor"/>
+                                        <field name="monto" sum="margen_esperado"/>
+                                        <field name="estado"/>
+                                        <field name="observacion"/>
+                                     </tree>
+                                </field>
+                            </group>
+                            <group>
+                                <field name="constancia_retencion_ids">
+                                    <tree string="Constancia Retención">
+                                        <field name="constancia_retencion"/>
+                                    </tree>
+<!--                                    <form string="Constancia Retención">-->
+<!--                                        <field name="constancia_retencion"/>-->
+<!--                                    </form>-->
+                                </field>
+                            </group>
+                          </div>
+                    </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_proyecto" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">programacion.pago.cabecera</field>
+            <field name="arch" type="xml">
+                <search string="Buscar proyecto">
+                    <field name="cargo" />
+                    <field name="fecha_programada"/>
+                    <field name="razon_social"/>
+                    <filter name="banco_scotiabank" string="Banco Scotiabank" domain="[('cargo','=ilike','SCOTIABANK-541254555')]"/>
+                    <filter name="banco_bcp" string="Banco BCP" domain="[('cargo','=ilike','BANCO DEL CREDITO DEL PERÚ')]"/>
+                    <filter name="banco_nacion" string="Banco BN" domain="[('cargo','=ilike','BANCO DE LA NACIÓN')]"/>
+                    <filter name="filter_date" date="fecha_programada"/>
+
+                    <separator/>
+                <group expand="0" string="Group By...">
+                    <filter name="aprobado" string="Aprobado" domain="[]" context="{'group_by':'estado'}"/>
+                    <filter name="fecha" string="Fecha" context="{'group_by':'fecha_programada'}"/>
+                    <filter name="banco" string="Banco" context="{'group_by':'cargo'}"/>
+                    <filter name="proveedor" string="Proveedor" context="{'group_by':'razon_social'}"/>
+                </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- PIVOT -->
+ 
+
+
+        <!-- GRAPHICS -->
+
+                <!-- MENU -->
+        <menuitem id="menu_programacion_pago"
+                  name="Programación de Pagos"
+                  action="programacion_pagos_action"
+                  parent="account.menu_finance_payables"
+                  sequence="5"/>
+
+        <record id="programacion_pago_server_action" model="ir.actions.server">
+            <field name="name">Conciliar pago</field>
+            <field name="model_id" ref="programacion_pago.model_programacion_pago_cabecera"/>
+            <field name="binding_model_id" ref="programacion_pago.model_programacion_pago_cabecera"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">
+                records.sudo().conciliar_pago_server_action()
+            </field>
+        </record>
+
+    </data>
+</odoo>

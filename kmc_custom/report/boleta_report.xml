@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="boleta_pago_template_inherit_kmc_custom" inherit_id="reporte_boleta.boleta_pago_template">
+        <xpath expr="//div[@id='cargo']" position="after">
+            <div class="row" style="padding: 0 0 0 20px">
+                <div class="col-7">
+                    <div class="row">
+                        <div class="col-4">
+                            <strong>Ubicación:</strong>
+                        </div>
+                        <div class="col-8">
+                            <span t-field="o.employee_id.ubicacion"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div class="row">
+                        <div class="col-6">
+                            <strong>Categoria:</strong>
+                        </div>
+                        <div class="col-6">
+                            <t t-if="o.employee_id.categoria_kmc in ['empleado_fijo', 'empleado_variable']">
+                                <span>Empleado</span>
+                            </t>
+                            <t t-else="">
+                                <span t-field="o.employee_id.categoria_kmc"/>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding: 0 0 0 20px">
+                <div class="col-7">
+                    <div class="row">
+                        <div class="col-4">
+                            <strong>Ocupación SUNAT:</strong>
+                        </div>
+                        <div class="col-8">
+                            <span t-field="o.employee_id.ocupacion_sunat"/>
+                        </div>
+                    </div>
+                </div>
+                <t t-if="o.employee_id.categoria_kmc != 'practicante'">
+                    <div class="col-5">
+                        <div class="row">
+                            <div class="col-6">
+                                <strong>NSFI:</strong>
+                            </div>
+                            <div class="col-6">
+                                <span t-field="o.employee_id.nsfi"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+
+<!--        <xpath expr="//div[@id='representante_firma']" position="replace">-->
+<!--            <div>-->
+<!--                <div t-if="not o.contract_id.company_id.image_1920" style="height: 150px;"/>-->
+<!--                <img t-if="o.contract_id.company_id.image_1920" t-attf-src="data:image/png;base64,{{o.contract_id.company_id.image_1920}}" style="max-height:150px;"/>-->
+<!--            </div>-->
+<!--        </xpath>-->
+
+<!--        <xpath expr="//span[@id='representante_lega']" position="replace">-->
+<!--            <span>CESAR ORLANDO KOU LUY</span><br/>-->
+<!--            DNI: <span>10002794</span><br/>-->
+<!--            <span>GERENTE GENERAL</span>-->
+<!--        </xpath>-->
+    </template>
+
+</odoo>

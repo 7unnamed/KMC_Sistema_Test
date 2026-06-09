@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="account_view_account_payment_register_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">account.view.account.payment.register.form.inherit.kmc.custom</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='communication']" position="after">
+                <field name="kmc_forma_pago"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

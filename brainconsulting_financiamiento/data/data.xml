@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="l10n_pe_edi_catalog_01_98" model="l10n_pe_edi.catalog.01">
+        <field name="code">98</field>
+        <field name="name">Financiamiento</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

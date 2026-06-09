@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="stock_account_view_category_property_form_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">stock.account.view.category.property.form.inherit.mosel.custom</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="stock_account.view_category_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='property_valuation']" position="after">
+                <field name="depreciacion"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

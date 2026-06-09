@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_production_lot_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.production.lot.tree.inherit.kmc.custom</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="product_qty" optional="show"/>
+                <field name="product_uom_id" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="cod_kmc"/>
+                <field name="categ_id"/>
+                <field name="marca_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_expiry_view_production_lot_view_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">product.expiry.view.production.lot.view.tree.inherit.kmc.custom</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="product_expiry.view_production_lot_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='alert_date']" position="before">
+                <field name="dif_alerta" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='alert_date']" position="attributes">
+                <attribute name="widget"></attribute>
+                <attribute name="decoration-info">dif_alerta &gt; 90</attribute>
+                <attribute name="decoration-warning">45 &lt;= dif_alerta &lt;= 90</attribute>
+                <attribute name="decoration-danger">dif_alerta &lt; 45</attribute>
+            </xpath>
+        </field>
+    </record>
+
+     <record id="view_production_lot_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.production.lot.form.inherit.kmc.custom</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="attributes">
+                <attribute name="attrs">{}</attribute>
+            </xpath>
+        </field>
+     </record>
+
+</odoo>

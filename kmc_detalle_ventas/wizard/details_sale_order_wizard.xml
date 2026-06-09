@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+    <record id="view_details_sale_order_wizard_form" model="ir.ui.view">
+        <field name="name">details.sale.order.wizard.form</field>
+        <field name="model">details.sale.order.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Detalle de Ventas">
+                <sheet>
+                    <group>
+                        <field name="date_from" required="1"/>
+                        <field name="date_to" required="1"/>
+                    </group>
+                    <group>
+                        <field name="brand_id"/>
+                        <field name="family_id"/>
+                    </group>
+                    <group>
+                        <field name="vendor_id"/>
+                        <field name="customer_id"/>
+                    </group>
+                    <group>
+                        <field name="category_id"/>
+                    </group>
+                    <group>
+                        <field name="report_file" filename="report_file_name" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Generar Reporte" type="object" name="action_generate_report" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+
+
+</odoo>

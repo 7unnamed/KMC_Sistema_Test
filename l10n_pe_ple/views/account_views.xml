@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="sunat_ple_configuration_action" model="ir.actions.act_window">
+        <field name="name">Configuración PLE</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">ple.configuration</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="sunat_ple_configuration_tree_view"/>
+    </record>
+
+    <record id="action_report_ple_1_1" model="ir.actions.act_window">
+        <field name="name">[PLE 1.1] Libro caja y banco - efectivo</field>
+        <field name="res_model">report.ple.1.1</field>
+        <field name="view_mode">tree,form</field>
+     </record>
+
+    <record id="action_report_ple_1_2" model="ir.actions.act_window">
+        <field name="name">[PLE 1.2] Libro caja y banco - cuenta corriente</field>
+        <field name="res_model">report.ple.1.2</field>
+        <field name="view_mode">tree,form</field>
+     </record>
+
+    <record id="action_report_ple_5_1" model="ir.actions.act_window">
+        <field name="name">[PLE 5.1] Libro Diario</field>
+        <field name="res_model">report.ple.5.1</field>
+        <field name="view_mode">tree,form</field>
+     </record>
+
+    <record id="action_report_ple_8_1" model="ir.actions.act_window">
+        <field name="name">[PLE 8.1] Formato de llenado del PDT 621</field>
+        <field name="res_model">report.ple.8.1</field>
+        <field name="view_mode">tree,form</field>
+     </record>
+
+    <record id="action_report_ple_8_2" model="ir.actions.act_window">
+        <field name="name">[PLE 8.2] Formato Información De Operaciones Con Sujetos No Domiciliados</field>
+        <field name="res_model">report.ple.8.2</field>
+        <field name="view_mode">tree,form</field>
+     </record>
+    <record id="action_report_ple_14_1" model="ir.actions.act_window">
+        <field name="name">[PLE 14.1] Registro de ventas e ingresos</field>
+        <field name="res_model">report.ple.14.1</field>
+        <field name="view_mode">tree,form</field>
+     </record>
+
+    <record id="action_report_ple_balance" model="ir.actions.act_window">
+        <field name="name">Balance de comprobación</field>
+        <field name="res_model">report.ple.balance</field>
+        <field name="view_mode">tree,form</field>
+     </record>
+
+    <record id="wizard_analisis_cuenta_open_action" model="ir.actions.act_window">
+        <field name="name">Análisis de cuentas</field>
+        <field name="res_model">wizard.analisis.cuenta</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+     </record>
+
+    <menuitem id="menu_action_sunat_ple"
+              name="Programa de Libros Electrónicos"
+              parent="account.menu_finance_reports"
+              sequence="0"/>
+
+    <menuitem id="sunat_ple_configuration_menu"
+              name="Configuración PLE"
+              action="sunat_ple_configuration_action"
+              parent="menu_action_sunat_ple"
+              sequence="2"/>
+
+    <menuitem id="menu_report_ple"
+              name="Libros y Registros Electrónicos"
+              parent="account.menu_finance_reports"
+              sequence="0"/>
+
+    <menuitem id="menu_report_ple_1_1"
+              name="1.1 Libro caja y banco - efectivo"
+              parent="menu_report_ple"
+              sequence="5"
+              action="action_report_ple_1_1"/>
+
+    <menuitem id="menu_report_ple_1_2"
+              name="1.2 Libro caja y banco - cuenta corriente"
+              parent="menu_report_ple"
+              sequence="10"
+              action="action_report_ple_1_2"/>
+
+    <menuitem id="menu_report_ple_5_1"
+              name="5.1 Libro Diario"
+              parent="menu_report_ple"
+              sequence="15"
+              action="action_report_ple_5_1"/>
+
+    <menuitem id="menu_report_ple_8_1"
+              name="8.1 Formato de llenado del PDT 621"
+              parent="menu_report_ple"
+              sequence="20"
+              action="action_report_ple_8_1"/>
+
+    <menuitem id="menu_report_ple_8_2"
+              name="8.2 Formato Información De Operaciones Con Sujetos No Domiciliados"
+              parent="menu_report_ple"
+              sequence="20"
+              action="action_report_ple_8_2"/>
+
+    <menuitem id="menu_report_ple_14_1"
+              name="14.1 Registro de ventas e ingresos"
+              parent="menu_report_ple"
+              sequence="25"
+              action="action_report_ple_14_1"/>
+
+    <menuitem id="menu_report_ple_balance"
+              name="Balance de comprobación"
+              parent="menu_report_ple"
+              sequence="100"
+              action="action_report_ple_balance"/>
+
+    <menuitem id="menu_report_ple_analisis_cuentas"
+              name="Análisis de cuentas"
+              parent="menu_report_ple"
+              sequence="105"
+              action="wizard_analisis_cuenta_open_action"/>
+
+</odoo>

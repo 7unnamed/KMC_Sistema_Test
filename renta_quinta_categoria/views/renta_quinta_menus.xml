@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+       <!-- MenuItems -->
+
+        <menuitem id="menu_renta_quinta_categoria" name="Renta de Quinta Categoría" groups="base.group_user" parent="hr_payroll_community.menu_hr_payroll_community_root" sequence="22"/>
+        <menuitem id="menu_renta_quinta_categoria_view" name="Registros Remun.Afecta a 5ta Cat" parent="menu_renta_quinta_categoria" action="action_renta_quinta_categoria" sequence="10"/>
+        <menuitem id="menu_cuadro_sunat" name="Cuadro Sunat" parent="menu_renta_quinta_categoria"  action="hr_renta_quinta_cuadro_action" groups="base.group_user"/>
+        <menuitem id="menu_renta_quinta_categoria_update" name="Generar Remun.Afecta a 5ta Cat" parent="menu_renta_quinta_categoria" action="action_renta_quinta_categoria_wizard" sequence="20"/>
+
+
+    </data>
+
+</odoo>

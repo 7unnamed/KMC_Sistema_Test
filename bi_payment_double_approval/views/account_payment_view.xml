@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_payment_form_inherit" model="ir.ui.view">
+        <field name="name">account.payment.inherite</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_post']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', ('state', '!=', 'draft'), ('payment_type', '!=', 'inbound')]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_post']" position="after">
+                <button name="button_payment_post_first" class="oe_highlight" string="Pre-Aprobar" type="object" attrs="{'invisible': ['|', '|', ('state', '!=', 'draft'), ('partner_type', '!=', 'supplier'), ('payment_type', '!=', 'outbound')]}"/>
+                <button name="button_payment_post_second" class="oe_highlight" string="Aprobar"    type="object" attrs="{'invisible': ['|', '|', ('state', '!=', 'first_approve'), ('partner_type', '!=', 'supplier'), ('payment_type', '!=', 'outbound')]}"/>
+                <button name="button_payment_post_tree" class="oe_highlight" string="Conciliar BN" type="object" attrs="{'invisible': ['|', '|', ('state', '!=', 'second_approve'), ('partner_type', '!=', 'supplier'), ('payment_type', '!=', 'outbound')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="account_first_approval" invisible="1"/>
+                <field name="account_second_approval" invisible="1"/>
+                <field name="account_tree_approval" invisible="1"/>
+                <field name="approval_customer" invisible="1"/>
+                <field name="approval_vendor" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_draft']" position="attributes">
+                <attribute name="attrs">{'invisible': [('state', 'not in', ('posted', 'cancel', 'first_approve', 'second_approve'))]}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

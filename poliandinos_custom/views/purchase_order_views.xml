@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="purchase_analytic_global_lista_cotizacion_compras_inherit_poliandinos_custom" model="ir.ui.view">
+        <field name="name">purchase.analytic.global.lista.cotizacion.compras.inherit.poliandinos.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_analytic_global.lista_cotizacion_compras" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='oc_cerrada']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='solicitante_oc']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='entrega_en_obra']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+    <record id="purchase_analytic_global_purchase_order_form_inherit_poliandinos_custom" model="ir.ui.view">
+        <field name="name">purchase.analytic.global.purchase.order.form.inherit.poliandinos.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_analytic_global.purchase_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='oc_cerrada']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='solicitante_oc']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='entrega_en_obra']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+</odoo>

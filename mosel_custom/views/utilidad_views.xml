@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_payroll_community_utilidad_tree_view_inherit_mosel_custom" model="ir.ui.view">
+        <field name="name">hr.payroll.community.utilidad.tree.view.inherit.mosel.custom</field>
+        <field name="model">utilidad</field>
+        <field name="inherit_id" ref="hr_payroll_community.utilidad_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='retjud_monto']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='retjud_monto']" position="after">
+                <field name="retencion_ir"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

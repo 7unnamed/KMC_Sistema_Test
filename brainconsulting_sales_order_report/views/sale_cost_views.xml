@@ -1,0 +1,3 @@
+<odoo>
+  <menuitem id="menu_cost_report_root" name="Costo de Ventas" parent="account.menu_finance_reports" action="action_open_wizard_cost_report"/>
+</odoo>

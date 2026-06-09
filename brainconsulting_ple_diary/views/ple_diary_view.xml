@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vista Formulario personalizada -->
+        <record id="ple_diary_view_form" model="ir.ui.view">
+            <field name="name">ple.diary.form</field>
+            <field name="model">ple.diary</field>
+            <field name="inherit_id" ref="brainconsulting_ple_base.ple_base_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/header" position="inside">
+                    <button name="button_view_tree" string="Vista Dinámica" states="open" type="object" icon="fa-bars"/>
+                </xpath>
+
+                <xpath expr="//form/group/group/field[@name='print_format']" position="after">
+                    <field name="fecha"/>
+                    <field name="periodo"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="fecha_impresion"/>
+                    <field name="block_counter"/>
+                    <field name="block_size"/>
+                    <field name="identificador_operaciones"/>
+                    <field name="identificador_libro"/>
+                    <field name="incluir_anteriores_no_declarados"/>
+                    <field name="fin_asiento" invisible="1"/>
+                    <field name="fin_documento" invisible="1"/>
+                    <div>
+                        <button name="reinicializar_parametros_bloque"
+                                string="Reinicializar Impresión"
+                                type="object"
+                                icon="fa-plus"/>
+                    </div>
+                </xpath>
+
+                <xpath expr="//form" position="inside">
+                    <notebook>
+                        <page name="PLE_Libro_diary" string="PLE Libro Diario">
+                            <field name="ple_diary_line_ids">
+                                <tree>
+                                    <field name="move_id"/>
+                                    <field name="move_line_id"/>
+                                    <field name="periodo"/>
+                                    <field name="asiento_contable"/>
+                                    <field name="m_correlativo_asiento_contable"/>
+                                    <field name="codigo_cuenta_desagregado_id"/>
+                                    <field name="codigo_cuenta_desagregado"/>
+                                    <field name="codigo_unidad_operacion"/>
+                                    <field name="codigo_centro_costos"/>
+                                    <field name="tipo_moneda_origen"/>
+                                    <field name="tipo_doc_iden_emisor"/>
+                                    <field name="num_doc_iden_emisor"/>
+                                    <field name="tipo_comprobante_pago"/>
+                                    <field name="num_serie_comprobante_pago"/>
+                                    <field name="num_comprobante_pago"/>
+                                    <field name="fecha_contable"/>
+                                    <field name="fecha_vencimiento"/>
+                                    <field name="fecha_operacion"/>
+                                    <field name="glosa"/>
+                                    <field name="glosa_referencial"/>
+                                    <field name="movimientos_debe" sum="sum_movimientos_debe"/>
+                                    <field name="movimientos_haber" sum="sum_movimientos_haber"/>
+                                    <field name="dato_estructurado"/>
+                                    <field name="indicador_estado_operacion"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Vista Árbol -->
+        <record id="ple_diary_view_tree" model="ir.ui.view">
+            <field name="name">ple.diary.tree</field>
+            <field name="model">ple.diary</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="fiscal_year"/>
+                    <field name="fiscal_month"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Acción para la Vista -->
+        <record id="action_ple_diary" model="ir.actions.act_window">
+            <field name="name">Libro Diario</field>
+            <field name="res_model">ple.diary</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Crear libro diario
+                </p>
+                <p>
+                    El libro diario es un documento tributario y su representación está disponible en los siguientes formatos: txt, pdf, etc.
+                </p>
+            </field>
+        </record>
+
+        <!-- Asignación de Vistas a la Acción -->
+        <record id="action_pe_diary_tree" model="ir.actions.act_window.view">
+            <field eval="1" name="sequence"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="ple_diary_view_tree"/>
+            <field name="act_window_id" ref="action_ple_diary"/>
+        </record>
+
+        <record id="action_pe_diary_form" model="ir.actions.act_window.view">
+            <field eval="2" name="sequence"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="ple_diary_view_form"/>
+            <field name="act_window_id" ref="action_ple_diary"/>
+        </record>
+
+        <!-- Menú -->
+        <menuitem id="menu_ple_diary" parent="brainconsulting_ple_base.menu_diario" sequence="0" action="action_ple_diary"/>
+    </data>
+</odoo>

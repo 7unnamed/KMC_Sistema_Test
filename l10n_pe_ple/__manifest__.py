@@ -1,0 +1,36 @@
+# -*- coding: utf-8 -*-
+
+{
+    'name': "PLE",
+    'summary': "PLE",
+    'description': "PLE",
+    'author': "Eduardo Velaochaga",
+    'website': 'www.gomarketerp.com.pe',
+    'license': "AGPL-3",
+    'category': 'Accounting/Accounting',
+    'version': '14.20231101',
+    'depends': [
+        'account',
+        'l10n_latam_invoice_document',
+        'base_accounting_kit',
+        'l10n_pe_currency',
+        'l10n_pe_edi_catalog_new',
+    ],
+    'data': [
+        'data/data.xml',
+        'data/catalago_ple_08_data.xml',
+        'security/ir.model.access.csv',
+        'views/ple_configuration.xml',
+        'views/account_views.xml',
+        'views/account_account_views.xml',
+        'views/report_ple_1_1_views.xml',
+        'views/report_ple_1_2_views.xml',
+        'views/report_ple_5_1_views.xml',
+        'views/report_ple_8_1_views.xml',
+        'views/report_ple_8_2_views.xml',
+        'views/report_ple_14_1_views.xml',
+        'views/report_ple_balance_views.xml',
+        'wizard/wizard_analisis_cuenta_views.xml',
+        'views/account_move_views.xml',
+    ],
+}

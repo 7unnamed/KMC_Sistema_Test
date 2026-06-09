@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="utilidad_report_action" model="ir.actions.report">
+        <field name="name">Utilidades</field>
+        <field name="model">utilidad</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll_community.utilidad_template</field>
+        <field name="report_file">hr_payroll_community.utilidad_template</field>
+        <field name="print_report_name">'Liquidación utilidades - %s - %s' % (object.ano_id.name, object.employee_id.name or '')</field>
+        <field name="binding_model_id" ref="model_utilidad"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="utilidad_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page" style="font-size: 13px;">
+                            <div class="text-center">
+                                <div>
+                                    <span style="font-size: 20px; color: black;">
+                                        LIQUIDACIÓN DE DISTRIBUCIÓN DE UTILIDADES DEL AÑO <span t-field="o.ano_id"/>
+                                    </span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 15px; color: black;">
+                                        (Decreto Legislativo N° 892 y Decreto Supremo N° 009-98-TR)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- DATOS DEL EMPLEADOR -->
+                            <div style="padding-top: 40px;">
+                                <span style="color: black;">I</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 20px">DATOS DEL EMPLEADOR</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">NOMBRE O RAZÓN SOCIAL</span>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.razon_social"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">RUC</span>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.ruc"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">DOMICILIO</span>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.domicilio"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">REPRESENTANTE LEGAL</span>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.rep_lega"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;" t-field="o.tipo_doc_rep_legal"/>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.num_doc_rep_legal"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DATOS DEL TRABAJADOR -->
+                            <div style="padding-top: 20px;">
+                                <span style="color: black;">II</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 15px">DATOS DEL TRABAJADOR</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">NOMBRES Y APELLIDOS</span>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.ape_nom"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;" t-field="o.tipo_doc_trab"/>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.num_doc_trab"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">Nº DIAS LABORADOS</span>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.dias_laborados"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4">
+                                        <span style="color: black;">TOTAL REMUNERACIONES ANUAL</span>
+                                    </div>
+                                    <div class="col-8">
+                                        <span style="color: #495057;" t-field="o.tot_rem_anual"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DATOS DEL TRABAJADOR -->
+                            <div style="padding-top: 20px;">
+                                <span style="color: black;">III</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 10px">INFORMACIÓN PARA CALCULAR FACTORES</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">3.1</span>
+                                    </div>
+                                    <div class="col-9">
+                                        <span style="color: black;">Renta Anual de la empresa antes de impuestos (a)</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <span t-field="o.base"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">3.2</span>
+                                    </div>
+                                    <div class="col-9">
+                                        <span style="color: black;">Porcentaje de participación (b)</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <span>
+                                            <span t-field="o.tasa"/> %
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">3.3</span>
+                                    </div>
+                                    <div class="col-9">
+                                        <span style="color: black;">Monto de participación = (a) x (b) = (c)</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <span t-field="o.part_tot"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">3.4</span>
+                                    </div>
+                                    <div class="col-9">
+                                        <span style="color: black;">N° Total de días laborados por los trabajadores con derecho a percibir utilidades (d)</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <span t-field="o.tot_dias"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">3.5</span>
+                                    </div>
+                                    <div class="col-9">
+                                        <span style="color: black;">Remuneración total pagada a todos los trabajadores</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <span t-field="o.tot_rem"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">3.6</span>
+                                    </div>
+                                    <div class="col-3">
+                                        <span style="color: black;">Factor días laborados</span>
+                                    </div>
+                                    <div class="col-6 oe_inline">
+                                        <table style="width:100%; border: none;">
+                                            <tr>
+                                                <td style="width:6%; border: none !important; background: transparent; color: black;">=</td>
+                                                <td style="width:40%; border: none !important; background: transparent; color: black;" class="text-center"><t t-esc="'{:,.2f}'.format(o.part_tot / 2)"/></td>
+                                                <td style="width:8%; border: none !important; background: transparent; color: black;">/</td>
+                                                <td style="width:40%; border: none !important; background: transparent; color: black;" class="text-center"><t t-esc="'{:,.2f}'.format(o.tot_dias)"/></td>
+                                                <td style="width:6%; border: none !important; background: transparent; color: black;">=</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <t t-esc="'{0:.10f}'.format(o.fac_dias)"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">3.7</span>
+                                    </div>
+                                    <div class="col-3">
+                                        <span style="color: black;">Factor remuneraciones</span>
+                                    </div>
+                                    <div class="col-6 oe_inline">
+                                        <table style="width:100%; border: none;">
+                                            <tr>
+                                                <td style="width:6%; border: none !important; background: transparent; color: black;">=</td>
+                                                <td style="width:40%; border: none !important; background: transparent; color: black;" class="text-center"><t t-esc="'{:,.2f}'.format(o.part_tot / 2)"/></td>
+                                                <td style="width:8%; border: none !important; background: transparent; color: black;">/</td>
+                                                <td style="width:40%; border: none !important; background: transparent; color: black;" class="text-center"><t t-esc="'{:,.2f}'.format(o.tot_rem)"/></td>
+                                                <td style="width:6%; border: none !important; background: transparent; color: black;">=</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <t t-esc="'{0:.10f}'.format(o.fac_rem)"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CÁLCULO DE LA PARTICIPACIÓN -->
+                            <div style="padding-top: 20px;">
+                                <span style="color: black;">IV</span>
+                                <span style="color: black; text-decoration: underline; padding-left: 10px">CÁLCULO DE LA PARTICIPACIÓN</span>
+                            </div>
+                            <div style="padding-top: 5px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">4.1</span>
+                                    </div>
+                                    <div class="col-11">
+                                        <span style="color: black;">Según Remuneraciones</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1"/>
+                                    <div class="col-3">
+                                        <div>
+                                            <span>(Factor Remuneración)</span>
+                                        </div>
+                                        <div style="margin-left: 25px;">
+                                            <t t-esc="'{0:.10f}'.format(o.fac_rem)"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-1 text-center">
+                                        <div style="padding-top: 15px">
+                                            <span> x </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 text-center">
+                                        <div>
+                                            <span>(Remun Anual del Trabajador)</span>
+                                        </div>
+                                        <div>
+                                            <t t-esc="'{:,.2f}'.format(o.tot_rem_anual)"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-1 text-center">
+                                        <div style="padding-top: 15px">
+                                            <span> = </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <div style="padding-top: 15px">
+                                            <span t-field="o.part_rem"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1">
+                                        <span style="color: black;">4.2</span>
+                                    </div>
+                                    <div class="col-11">
+                                        <span style="color: black;">Según Días laborados</span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-1"/>
+                                    <div class="col-3">
+                                        <div>
+                                            <span>(Factor Días Labor.)</span>
+                                        </div>
+                                        <div style="margin-left: 25px;">
+                                            <t t-esc="'{0:.10f}'.format(o.fac_dias)"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-1 text-center">
+                                        <div style="padding-top: 15px">
+                                            <span> x </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-4 text-center">
+                                        <div>
+                                            <span>(N° días laborados por el trabajador)</span>
+                                        </div>
+                                        <div>
+                                            <span t-field="o.dias_laborados"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-1 text-center">
+                                        <div style="padding-top: 15px">
+                                            <span> = </span>
+                                        </div>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <div style="padding-top: 15px">
+                                            <span t-field="o.part_dias"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TOTAL -->
+                            <div style="padding-top: 20px; padding-left: 28px;">
+                                <div class="row">
+                                    <div class="col-10 text-right">
+                                        <span style="color: black;">NETO A RECIBIR</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <span t-field="o.part_anual"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <div style="padding-top: 3px;"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                    </div>
+                                </div>
+                                <div t-if="o.tasa_impuesto_renta" class="row" style="padding-top: 10px;">
+                                    <div class="col-10 text-right">
+                                        <span style="color: black;">RETENCION IMPUESTO A LA RENTA (</span>
+                                        <t style="color: black;" t-esc="'{0:.2f}'.format(o.tasa_impuesto_renta)"/>
+                                        <span style="color: black;">%)</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <span t-field="o.retencion_ir"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <div style="padding-top: 3px;"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                    </div>
+                                </div>
+                                <div t-if="o.retjud_porcentaje" class="row" style="padding-top: 10px;">
+                                    <div class="col-10 text-right">
+                                        <span style="color: black;">RETENCIÓN JUDICIAL (</span>
+                                        <t style="color: black;" t-esc="'{0:.2f}'.format(o.retjud_porcentaje)"/>
+                                        <span style="color: black;">%)</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <span t-field="o.retjud_monto"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <div style="padding-top: 3px;"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                    </div>
+                                </div>
+                                <div t-if="o.retjud_porcentaje or o.tasa_impuesto_renta" class="row" style="padding-top: 10px;">
+                                    <div class="col-10 text-right">
+                                        <span style="color: black;">NUEVO NETO A RECIBIR</span>
+                                    </div>
+                                    <div class="col-2 text-right">
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <span t-field="o.part_anual_total"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                        <div style="padding-top: 3px;"/>
+                                        <div style="background-color: black; height: 1px;"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 30px; line-height: 1;">
+                            <div class="row" style="line-height: 1;">
+                                <div class="col-2" style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;">SON:</span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <span style="color: black; line-height: 1;" t-field="o.total_texto"/>
+                                </div>
+                                <div class="col-6 text-right">
+                                    <span style="color: black; line-height: 1;" t-field="o.fecha_utilidad"/>
+                                </div>
+                            </div>
+
+                        </div>
+
+<!--                        <div class="text-right" style="margin-top: 10px;">-->
+<!--                            <span style="color: black; line-height: 1;" t-field="o.fecha_utilidad"/>-->
+<!--                        </div>-->
+
+                        <div class="row" style="margin-top: 30px;">
+                            <div class="col-5 text-center" style="margin-top: 150px;">
+                                <div style="background-color: black; height: 1px;"/>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.ape_nom"/>
+                                </div>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.tipo_doc_trab"/>:
+                                    <span style="color: black; line-height: 1;" t-field="o.num_doc_trab"/>
+                                </div>
+                            </div>
+                            <div class="col-2"/>
+                            <div class="col-5 text-center">
+                                <div>
+                                    <div t-if="not o.company_id.image_1920" style="height: 150px;"/>
+                                    <img t-if="o.company_id.image_1920" t-attf-src="data:image/png;base64,{{o.company_id.image_1920}}" style="max-height:150px;"/>
+                                </div>
+                                <div style="background-color: black; height: 1px;"/>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.rep_lega"/>
+                                </div>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;" t-field="o.tipo_doc_rep_legal"/>:
+                                    <span style="color: black; line-height: 1;" t-field="o.num_doc_rep_legal"/>
+                                </div>
+                                <div style="line-height: 1;">
+                                    <span style="color: black; line-height: 1;">GERENTE GENERAL</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </t>
+                </t>
+            </t>
+    </template>
+
+</odoo>

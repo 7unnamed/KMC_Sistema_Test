@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_order_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.order.form.inherit.kmc.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="usuario_responsable"
+                       domain="[('es_vendedor', '=', True)]"
+                       options="{'no_open': True, 'no_create': True}"/>
+                <field name="scheduled_date"/>
+                <field name="zona"/>
+                <field name="forma_entrega"/>
+                <field name="no_venta"/>
+                <field name="nro_oc"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="contacto_cliente_id"/>
+                <field name="transporte_id"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='qty_delivered']" position="attributes">
+                <attribute name="string">Confirmado</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">[('company_id', 'in', [company_id, False]), ('es_cliente', '=', True)]</attribute>
+                <attribute name="options">{'always_reload': True, 'no_open': True, 'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="attributes">
+                <attribute name="options">{'always_reload': True, 'no_open': True, 'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="attributes">
+                <attribute name="domain">[('id', 'child_of', partner_id)]</attribute>
+                <attribute name="options">{'always_reload': True, 'no_open': True, 'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree" position="inside">
+                <field name="precio_distinto" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree" position="attributes">
+                <attribute name="decoration-danger">precio_distinto</attribute>
+                <attribute name="decoration-bf">precio_distinto</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='product_id']" position="attributes">
+                <attribute name="options">{'no_open': True, 'no_create': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//tree//field[@name='product_template_id']" position="attributes">
+                <attribute name="options">{'no_open': True, 'no_create': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_line_kmc_custom_tree_view" model="ir.ui.view">
+        <field name="name">sale.order.line.kmc.custom.tree.view</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="sale_create_date" string="Fch. Emisión OV"/>
+<!--                <field name="fch_ingreso_almacen"/>-->
+                <field name="usuario_responsable"/>
+                <field name="order_id" string="Número OV"/>
+                <field name="order_partner_id" string="Cliente"/>
+                <field name="proveedor_id"/>
+                <field name="category_id" widget="many2many_tags"/>
+                <field name="product_id" string="Descripción"/>
+                <field name="marca_id"/>
+                <field name="familia_id"/>
+                <field name="sub_familia_id"/>
+                <field name="cod_kmc"/>
+                <field name="ean13"/>
+                <field name="product_uom" string="U. Medida"/>
+                <field name="case"/>
+                <field name="product_uom_qty" string="Ctd. Esperada"/>
+                <field name="qty_delivered" string="Ctd. Identificada"/>
+                <field name="diferencia" string="Diferencia"/>
+                <field name="efectividad"/>
+                <field name="observacion"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_order_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">view.order.tree.inherit.kmc.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="invoice_ids" widget="many2many_tags"/>
+                <field name="l10n_pe_edi_picking_name"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_status']" position="after">
+                <field name="picking_state" widget="badge" string="Estado despacho"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_view_quotation_tree_with_onboarding_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">sale.view.quotation.tree.with.onboarding.inherit.kmc.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="invoice_ids" widget="many2many_tags"/>
+                <field name="l10n_pe_edi_picking_name"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_status']" position="after">
+                <field name="picking_state" widget="badge" string="Estado despacho"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="detalle_pedidos_kmc_tree_view" model="ir.ui.view">
+        <field name="name">detalle.pedidos.kmc.tree.view</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="order_id" string="Número"/>
+                <field name="factura_ids" widget="many2many_tags"/>
+                <field name="date_order"/>
+                <field name="order_partner_id" string="Cliente"/>
+                <field name="category_id" widget="many2many_tags"/>
+                <field name="picking_state" widget="badge" string="Estado despacho"/>
+                <field name="invoice_status" widget="badge" string="Estado facturación"/>
+                <field name="usuario_responsable"/>
+                <field name="cod_proveedor"/>
+                <field name="proveedor_id"/>
+                <field name="product_id"/>
+                <field name="marca_id"/>
+                <field name="familia_id"/>
+                <field name="sub_familia_id"/>
+                <field name="cod_kmc"/>
+                <field name="ean13"/>
+                <field name="cantidad_facturada"/>
+                <field name="importe_facturado_sin_igv"/>
+                <field name="product_uom_qty"/>
+                <field name="price_unit"/>
+                <field name="discount"/>
+                <field name="price_subtotal" string="Total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sale_view_sales_order_line_filter_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">sale.view.sales.order.line.filter.inherit.kmc.custom</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="sale.view_sales_order_line_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='salesman_id']" position="after">
+                <field name="marca_id"/>
+                <field name="familia_id"/>
+                <field name="sub_familia_id"/>
+                <field name="category_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='my_sales_order_lines']" position="after">
+                <separator/>
+                <filter name="no" string="Nada que facturar" domain="[('invoice_status', 'in', ['no'])]"/>
+                <filter name="to_invoice" string="A facturar" domain="[('invoice_status', 'in', ['to_invoice'])]"/>
+                <filter name="invoiced" string="Facturado" domain="[('invoice_status', 'in', ['invoiced'])]"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

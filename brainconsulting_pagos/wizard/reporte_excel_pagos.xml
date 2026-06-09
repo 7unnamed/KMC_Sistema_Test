@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vista del Wizard -->
+    <record id="view_payment_excel_report_wizard_form" model="ir.ui.view">
+        <field name="name">payment.excel.report.wizard.form</field>
+        <field name="model">payment.excel.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reporte Excel de Pagos">
+                <group>
+                    <!-- Botón para generar el reporte si aún no se ha generado -->
+                    <button name="action_generate_excel" type="object" string="Generar Reporte" class="btn-primary" attrs="{'invisible': [('file_data', '!=', False)]}"/>
+                    <!-- Campo Binary para descargar el archivo (se muestra cuando file_data ya tiene valor) -->
+                    <field name="file_data" filename="file_name" widget="binary" readonly="1" attrs="{'invisible': [('file_data', '=', False)]}"/>
+                </group>
+                <footer>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payment_excel_report" model="ir.actions.server">
+        <field name="name">Generar Reporte Excel de Pagos</field>
+        <!-- Se asocia al modelo account.payment -->
+        <field name="model_id" ref="account.model_account_payment"/>
+        <!-- Vincular la acción para que aparezca en el menú de acciones -->
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <!-- El binding_type "action" indica que se mostrará en el menú de "Acción" -->
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+    action = {
+        'type': 'ir.actions.act_window',
+        'res_model': 'payment.excel.report.wizard',
+        'view_mode': 'form',
+        'target': 'new',
+        'context': {
+            'active_ids': records.ids,
+        },
+    }
+        </field>
+    </record>
+</odoo>

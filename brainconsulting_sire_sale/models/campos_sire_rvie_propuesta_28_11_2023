@@ -1,0 +1,79 @@
+Ruc
+Razon Social
+Periodo
+CAR SUNAT
+Fecha de emisión +
+Fecha Vcto/Pago +
+Tipo CP/Doc. +
+Serie del CDP +
+Nro CP o Doc. Nro Inicial (Rango) +
+Nro Final (Rango) +
+Tipo Doc Identidad +
+Nro Doc Identidad +
+Apellidos Nombres/ Razón Social +
+Valor Facturado Exportación +
+BI Gravada +
+Dscto BI +
+IGV / IPM +
+Dscto IGV / IPM +
+Mto Exonerado +
+Mto Inafecto +
+ISC +
+BI Grav IVAP +
+IVAP +
+ICBPER +
+Otros Tributos +
+Total CP +
+Moneda +
+Tipo Cambio +
+Fecha Emisión Doc Modificado +
+Tipo CP Modificado +
+Serie CP Modificado +
+Nro CP Modificado +
+ID Proyecto Operadores Atribución +
+Tipo de Nota +
+Est. Comp +
+Valor FOB Embarcado +
+Valor OP Gratuitas +
+Tipo Operación +
+DAM / CP +
+CLU +
+
+
+fecha_emision': datetime.strptime(partes[0],'%Y/%m/%d').date() if partes[0] else False,
+fecha_vencimiento': datetime.strptime(partes[1],'%Y/%m/%d').date() if partes[1] else False,
+tipo_documento_cp': partes[2],
+serie_documento_cp': partes[3], +
+numero_documento_cp': partes[4], +
+nro_final_rango': partes[5], +
+tipo_doc_cliente': partes[6], +
+nro_doc_identidad_cliente': partes[7], +
+razon_social': partes[8], +
+valor_fcturado_exportacion': float(partes[9] or 0.00), +
+base_imponible_grabada': float(partes[10] or 0.00), +
+descuento_base_imponible': float(partes[11] or 0.00), +
+igv': float(partes[12] or 0.00), +
+descuento_igv': float(partes[13] or 0.00), +
+monto_exonerado': float(partes[14] or 0.00), +
+monto_inafecto': float(partes[15] or 0.00), +
+isc': float(partes[16] or 0.00), +
+base_imponible_ivap': float(partes[17] or 0.00), +
+ivap': float(partes[18] or 0.00), +
+icbper': float(partes[19] or 0.00), +
+otros_tributos': float(partes[20] or 0.00), +
+total_cp': float(partes[21] or 0.00), +
+moneda': partes[22], +
+tipo_cambio': partes[23], +
+fecha_emision_doc_modificado': datetime.strptime(partes[24],'%Y/%m/%d').date() if partes[24] else False, +
+tipo_cp_modificado': partes[25], +
+serie_cp_modificado': partes[26], +
+nro_cp_modificado': partes[27], +
+id_proyecto_operadores_atribucion': partes[28], +
+tipo_nota': partes[29], +
+estado_comprobante': partes[30], +
+valor_fob_embarcado': partes[31], +
+valor_op_gratuitas': partes[32], +
+tipo_operacion': partes[33], +
+dam_cp': partes[34], +
+clu': partes[35], +
+car_sunat': (partes[36] or '').rstrip(),

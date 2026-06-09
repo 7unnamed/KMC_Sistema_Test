@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="wizard_gasto_personal_area_form_view" model="ir.ui.view">
+        <field name="name">wizard.gasto.personal.area.form.view</field>
+        <field name="model">wizard.gasto.personal.area</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="ano_id" required="1"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="mes" required="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="generar_reporte" string="Aceptar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

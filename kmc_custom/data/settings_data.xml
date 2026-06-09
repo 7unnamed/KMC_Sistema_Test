@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+
+    <record id="kmc_config_settings" model="res.config.settings">
+        <field name="group_stock_production_lot" eval="1"/>
+    </record>
+
+    <function model="res.config.settings" name="execute">
+        <value eval="[ref('kmc_config_settings')]"/>
+    </function>
+
+    <record id="kmc_config_settings2" model="res.config.settings">
+        <field name="calculo_horas_extra">centesimal</field>
+    </record>
+
+    <function model="res.config.settings" name="execute">
+        <value eval="[ref('kmc_config_settings2')]"/>
+    </function>
+
+    <record id="kmc_config_settings3" model="res.config.settings">
+        <field name="incluir_af" eval="1"/>
+    </record>
+
+    <function model="res.config.settings" name="execute">
+        <value eval="[ref('kmc_config_settings3')]"/>
+    </function>
+
+</odoo>

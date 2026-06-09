@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_renta_quinta_categoria,access.renta.quinta.categoria,model_renta_quinta_categoria,hr.group_hr_manager,1,1,1,1
+access_renta_quinta_categoria_wizard,access.renta.quinta.categoria.wizard,model_renta_quinta_categoria_wizard,hr.group_hr_manager,1,1,1,1
+access_renta_quinta_cuadro,renta.quinta.cuadro,model_renta_quinta_cuadro,hr.group_hr_manager,1,1,1,1

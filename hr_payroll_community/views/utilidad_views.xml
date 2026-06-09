@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="utilidad_tree_view" model="ir.ui.view">
+        <field name="name">utilidad.tree.view</field>
+        <field name="model">utilidad</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="employee_id"/>
+                <field name="ano_id"/>
+                <field name="fecha_utilidad"/>
+                <field name="part_dias"/>
+                <field name="part_rem"/>
+                <field name="part_anual"/>
+                <field name="retjud_monto"/>
+                <field name="part_anual_total"/>
+                <field name="activo"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="utilidad_search_view" model="ir.ui.view">
+        <field name="name">utilidad.search.view</field>
+        <field name="model">utilidad</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <separator/>
+                <filter domain="[('activo', '=', True)]" string="Activos" name="activo"/>
+                <filter domain="[('activo', '=', False)]" string="Cesados" name="cesado"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

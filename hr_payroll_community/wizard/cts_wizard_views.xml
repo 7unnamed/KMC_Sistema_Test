@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="cts_wizard_form_view" model="ir.ui.view">
+        <field name="name">cts.wizard.form.view</field>
+        <field name="model">cts.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="ano_id" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="periodo" required="1"/>
+                        <field name="fch_deposito" required="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_cts" string="Generar CTS" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="account_view_account_payment_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">account.view.account.payment.tree.inherit.kmc.custom</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <field name="currency_id" position="after">
+                <field name="retencion_serie" invisible="context.get('default_payment_type', False) not in ['inbound', 'outbound']"/>
+                <field name="retencion_correlativo" invisible="context.get('default_payment_type', False) not in ['inbound', 'outbound']"/>
+                <field name="retencion_fecha" invisible="context.get('default_payment_type', False) not in ['inbound', 'outbound']"/>
+                <field name="aprobador_pago"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="account_view_account_payment_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">account.view.account.payment.form.inherit.kmc.custom</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group2']" position="inside">
+                <field name="kmc_forma_pago"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_view_account_supplier_payment_tree_inherit_bi_payment_double_approval" model="ir.ui.view">
+        <field name="name">account.view.account.supplier.payment.tree.inherit.bi.payment.double.approval</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_supplier_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="pre_aprobar_masivo" type="object" string="Pre-Aprobar"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

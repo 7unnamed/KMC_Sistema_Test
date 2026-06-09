@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="libro_auxiliar_tree_view" model="ir.ui.view">
+        <field name="name">libro.auxiliar.tree.view</field>
+        <field name="model">libro.auxiliar</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="currency_id"/>
+                <field name="tipo_cuenta"/>
+                <field name="partner_id"/>
+                <field name="partner_vat"/>
+                <field name="account_ids"
+                       attrs="{'invisible': [('tipo_cuenta', '!=', 'S')]}"
+                       widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="libro_auxiliar_form_view" model="ir.ui.view">
+        <field name="name">libro.auxiliar.form.view</field>
+        <field name="model">libro.auxiliar</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="generar" string="Generar" type="object" class="oe_highlight"/>
+                    <button name="descargar_excel" string="Descargar Excel" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" force_save="1" attrs="{'invisible': [('name', '=', '/')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <field name="date_from" required="1"/>
+                            <field name="date_to" required="1"/>
+                            <field name="currency_id" invisible="1"
+                                   options="{'no_open': True, 'no_create': True}"/>
+                            <field name="tipo_cuenta" required="1"/>
+                            <field name="partner_id"/>
+                            <field name="partner_vat"/>
+                            <field name="account_ids"
+                                   options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'invisible': [('tipo_cuenta', '!=', 'S')], 'required': [('tipo_cuenta', '=', 'S')]}"
+                                   widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <separator string="Detalle"/>
+                    <field name="line_ids" readonly="1" force_save="1">
+                        <tree>
+                            <field name="account_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="comprobante"/>
+                            <field name="fecha"/>
+                            <field name="vat"/>
+                            <field name="partner_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="name"/>
+                            <field name="centro_costo_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="debe"/>
+                            <field name="haber"/>
+                            <field name="total"/>
+                            <field name="rate_pe"/>
+                            <field name="sequence" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

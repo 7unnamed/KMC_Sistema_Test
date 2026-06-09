@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="comision_prima_afp_tree_view" model="ir.ui.view">
+        <field name="name">comision.prima.afp.tree.view</field>
+        <field name="model">comision.prima.afp</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="ano"/>
+                <field name="mes"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="comision_prima_afp_form_view" model="ir.ui.view">
+        <field name="name">comision.prima.afp.form.view</field>
+        <field name="model">comision.prima.afp</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="ano" required="1"/>
+                        </group>
+                        <group>
+                            <field name="mes" required="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="afp_id" required="1"/>
+                            <field name="comision_flujo" required="1"/>
+                            <field name="comision_saldo" required="1"/>
+                            <field name="prima_seguro" required="1"/>
+                            <field name="aporte_obligatorio" required="1"/>
+                            <field name="remu_max_asegurable" required="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

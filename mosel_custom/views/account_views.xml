@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="aplicar_pago_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Aplicar pago</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">aplicar.pago.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_comprobante_retencion_open_action" model="ir.actions.act_window">
+        <field name="name">Comprobantes de retención</field>
+        <field name="res_model">wizard.comprobante.retencion</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="aplicar_pago_wizard_menuitem"
+              name="Aplicar pagos"
+              action="aplicar_pago_wizard_open_action"
+              parent="account.menu_finance_payables"
+              sequence="99"/>
+
+    <menuitem id="comprobante_de_retencion_menuitem"
+              name="Comprobantes de retención"
+              parent="account.menu_finance_reports"
+              action="wizard_comprobante_retencion_open_action"
+              sequence="230"/>
+
+</odoo>

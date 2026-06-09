@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_applicant_view_form_inherit_brainconsulting_hr_recruitment" model="ir.ui.view">
+        <field name="name">hr.applicant.view.form.inherit.brainconsulting.hr.recruitment</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email_cc']" position="after">
+                <field name="email_personal"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_mobile']" position="after">
+                <field name="celular"/>
+            </xpath>
+            <xpath expr="//field[@name='type_id']" position="after">
+                <field name="estudios"/>
+                <field name="postgrado"/>
+            </xpath>
+            <xpath expr="//field[@name='source_id']" position="after">
+                <field name="identification_id"/>
+                <field name="estado_civil"/>
+                <label for="direccion"/>
+                <div>
+                    <div>
+                        <field name="tipo" placeholder="Tipo vía" class="oe_inline" style="width: 15% !important"/>
+                        <field name="direccion" placeholder="Nombre vía" class="oe_inline" style="width: 50% !important; margin-left: 2% !important;"/>
+                        <field name="tipo_num" placeholder="Tipo número" class="oe_inline" style="width: 15% !important; margin-left: 2% !important;"/>
+                        <field name="num" placeholder="Número" class="oe_inline" style="width: 14% !important; margin-left: 2% !important;"/>
+                    </div>
+                    <div>
+                        <field name="departamento_id" placeholder="Departamento" class="oe_inline" style="width: 32% !important" domain="[('country_id', '=', country_id)]" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="provincia_id" placeholder="Provincia" class="oe_inline" style="width: 32% !important; margin-left: 2% !important;" domain="[('state_id', '=', departamento_id)]" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="distrito_id" placeholder="Distrito" class="oe_inline" style="width: 32% !important; margin-left: 2% !important;" domain="[('city_id', '=', provincia_id)]" options="{'no_open': True, 'no_create': True}"/>
+                    </div>
+                    <div>
+                        <field name="country_id" invisible="1"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

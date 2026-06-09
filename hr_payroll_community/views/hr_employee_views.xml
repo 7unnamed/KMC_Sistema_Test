@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_view_employee_tree_inherit_hr_payroll_community" model="ir.ui.view">
+        <field name="name">hr.view.employee.tree.inherit.hr.payroll.community</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="identification_id"/>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_location']" position="before">
+                <field name="currency_id" invisible="1"/>
+                <field name="sueldo" optional="hide"/>
+                <field name="resource_calendar_id"/>
+                <field name="gender"/>
+                <field name="marital"/>
+                <field name="tipo_contrato"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="payroll_hr_employee_view_form" model="ir.ui.view">
+        <field name="name">payroll.hr.employee.view.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(act_hr_employee_payslip_list)d"
+                    class="oe_stat_button"
+                    icon="fa-credit-card"
+                    type="action"
+                    groups="hr_payroll_community.group_hr_payroll_community_user">
+                    <field name="payslip_count" widget="statinfo" string="Payslips"/>
+                </button>
+                <button name="periodo_vacacional_button_box_open_action"
+                    class="oe_stat_button"
+                    icon="fa-calendar"
+                    type="object">
+                    <field name="periodo_vacacional_count" widget="statinfo" string="Periodos vacacionales"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Periodos vacacionales">
+                    <field name="periodo_vacacional_ids">
+                        <tree editable="bottom">
+                            <field name="ano_id"/>
+                            <field name="fecha_inicio" readonly="1" force_save="1"/>
+                            <field name="fecha_fin" readonly="1" force_save="1"/>
+                            <field name="name" invisible="1"/>
+                            <field name="ganados" readonly="1" force_save="1"/>
+                            <field name="gozados" readonly="1" force_save="1"/>
+                            <field name="disponibles" readonly="1" force_save="1"/>
+                        </tree>
+                        <form>
+                            <div class="oe_title">
+                                <h1 style="display: flex">
+                                    <span style="padding-right: 10px;">Periodo </span>
+                                    <field name="ano_id" readonly="1" options="{'no_open': True}"/>
+                                </h1>
+                                <h4>
+                                    <field name="name" readonly="1"/>
+                                </h4>
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="ganados" readonly="1"/>
+                                    <field name="gozados" readonly="1"/>
+                                    <field name="disponibles" readonly="1"/>
+                                </group>
+                            </group>
+                            <separator string="Vacaciones tomadas"/>
+                            <field name="leave_ids" readonly="1">
+                                <tree>
+                                    <field name="request_date_from" string="Fecha inicio"/>
+                                    <field name="request_date_to" string="Fecha fin"/>
+                                    <field name="number_of_days"/>
+                                    <field name="name"/>
+                                </tree>
+                            </field>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='coach_id']" position="after">
+                <field name="primer_apellido"/>
+                <field name="segundo_apellido"/>
+                <field name="nombres"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_holidays_view_employee_form_leave_inherit_hr_payroll_community" model="ir.ui.view">
+        <field name="name">hr.holidays.view.employee.form.leave.inherit.hr.payroll.community</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_holidays.view_employee_form_leave_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='%(hr_holidays.act_hr_employee_holiday_request)d']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

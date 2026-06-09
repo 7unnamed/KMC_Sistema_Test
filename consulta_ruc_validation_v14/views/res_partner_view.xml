@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="view_partner_form" model="ir.ui.view">
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <sheet position="before">
+                    <header>
+                        <button string="Actualizar Sunat/Reniec" type="object" name="actualiza_ruc"/>
+                        <field name="state" widget="statusbar" nolabel="1" statusbar_visible="habido,nhabido"
+                               statusbar_colors="{&quot;habido&quot;:&quot;green&quot;,&quot;nhabido&quot;:&quot;red&quot;}"
+                               readonly="0"/>
+                    </header>
+                </sheet>
+      
+            </field>
+        </record>
+    </data>
+</openerp>

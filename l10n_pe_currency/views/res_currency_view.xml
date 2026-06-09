@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="view_currency_rate_form_inherit" model="ir.ui.view">
+            <field name="name">res.currency.rate.form</field>
+            <field name="model">res.currency.rate</field>
+            <field name="inherit_id" ref="base.view_currency_rate_form"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="rate_pe" placeholder="Ex: 3.25"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_currency_rate_tree_inherit" model="ir.ui.view">
+            <field name="name">res.currency.rate.tree</field>
+            <field name="model">res.currency.rate</field>
+            <field name="inherit_id" ref="base.view_currency_rate_tree"/>
+            <field name="arch" type="xml">
+                <field name="name" position="after">
+                    <field name="cambio_compra"/>
+                    <field name="rate_pe" placeholder="Ex: 3.25"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_currency_tree_inherit" model="ir.ui.view">
+            <field name="name">res.currency.tree</field>
+            <field name="model">res.currency</field>
+            <field name="inherit_id" ref="base.view_currency_tree"/>
+            <field name="arch" type="xml">
+                <field name="rate" position="before">
+                    <field name="cambio_compra"/>
+                    <field name="rate_pe"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="view_currency_form_inherit" model="ir.ui.view">
+            <field name="name">res.currency.form</field>
+            <field name="model">res.currency</field>
+            <field name="inherit_id" ref="base.view_currency_form"/>
+            <field name="arch" type="xml">
+                <field name="rate" position="before">
+                    <field name="cambio_compra"/>
+                    <field name="rate_pe"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="centro_costo_account_move_view" model="ir.ui.view">
+            <field name="name">account.move.centro</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+              <xpath expr="//div[@name='journal_div']" position="after">
+                        <field name="rate_pe"/>
+                </xpath>
+               <xpath expr="//field[@name='ref']" position="after">
+                    <field name="analytic_account_id" options="{'no_open':True,'no_create': True}" groups="analytic.group_analytic_accounting"/>
+                    <field name="fecha_compra"  attrs="{'invisible':[('move_type', 'in', ('out_invoice', 'out_refund'))]}"/>
+               </xpath>
+              <xpath expr="//field[@name='rate_pe']" position="after">
+                    <field name="usuario_responsable" />
+                </xpath>
+            </field>
+        </record> 
+
+        <record id="lista_centro_account_move_view" model="ir.ui.view">
+            <field name="name">lista.account.move.centro</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+              <xpath expr="//field[@name='currency_id']" position="after">
+                        <field name="analytic_account_id" optional="hide"/>
+                        <field name="currency_id" optional="hide"/>
+                        <field name="rate_pe" optional="hide"/>
+                        <field name="usuario_responsable"/>
+               </xpath>
+            </field>
+        </record> 
+
+</odoo>

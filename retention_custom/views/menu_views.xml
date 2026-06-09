@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="action_retenciones_report_wizard" model="ir.actions.act_window">
+        <field name="name">Retenciones a Proveedor</field>
+        <field name="res_model">retenciones.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_retenciones_report" name="Retenciones a Proveedor"
+              parent="account.menu_finance_reports"
+              action="action_retenciones_report_wizard"/>
+</odoo>

@@ -1,0 +1,69 @@
+<odoo>
+    <data>
+
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="reporte_libro_banco_action">
+            <field name="name">Reporte de Libro Banco</field>
+            <field name="res_model">reporte.libro.banco</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_estado_libro_banco_tree" model="ir.ui.view">
+            <field name="name">Reporte de Libro Banco</field>
+            <field name="model">reporte.libro.banco</field>
+            <field name="arch" type="xml">
+            <tree string="Reporte Libro Banco" delete="0"  create="false" edit="false">
+                    <field name="correlativo"/>
+                    <field name="fecha"/>
+                    <field name="diario"/>
+                    <field name="proveedor_cliente"/>
+                    <field name="documento"/>
+                    <field name="oc_so"/>
+                    <field name="centro_costo"/>
+                    <field name="cargo"/>
+                    <field name="operacion"/>
+                    <field name="nota"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_libro_banco" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">reporte.libro.banco</field>
+            <field name="arch" type="xml">
+                <search string="Buscar so">
+                    <field name="fecha" />
+                    <field name="diario" />
+                    <field name="proveedor_cliente" />
+                     <filter name="filter_date" date="fecha"/>
+
+                    <separator/>
+                <group expand="0" string="Group By...">
+                    <filter name="fecha" string="Fecha" context="{'group_by':'fecha'}"/>
+                    <filter name="cliente" string="Cliente/Proveedor" context="{'group_by':'proveedor_cliente'}"/>
+                </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- GRAPHICS -->
+
+                <!-- MENU -->
+
+                <menuitem id="menu_reportes_mosel"
+                  name="Reportes Mosel"
+                  parent="account.menu_finance"
+                  sequence="1"/>
+
+                <menuitem id="menu_reporte_libro_banco"
+                  name="Reportes Libro Banco"
+                  action="reporte_libro_banco_action"
+                  parent="menu_reportes_mosel"
+                  sequence="20"/>
+
+    </data>
+</odoo>

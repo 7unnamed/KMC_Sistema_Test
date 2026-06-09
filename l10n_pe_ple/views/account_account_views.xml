@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_account_form_inherit_l10n_pe_ple" model="ir.ui.view">
+        <field name="name">view.account.form.inherit.l10n.pe.ple</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='group_id']" position="after">
+                <field name="catalogo_ple_08_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="balance_comprobacion"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

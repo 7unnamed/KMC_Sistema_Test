@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+        <record id="view_hr_payslip_form" model="ir.ui.view">
+            <field name="name">hr.payslip.form.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll_community.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='overtime_ids']" position="after">
+                        <field name="attendance_days" readonly="1" string="Días Trab."/>
+                        <field name="attendance_hours" readonly="1" string="Hrs. Trab"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

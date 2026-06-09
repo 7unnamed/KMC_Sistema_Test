@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="purchase_order_line_kmc_custom_tree_view" model="ir.ui.view">
+        <field name="name">purchase.order.line.kmc.custom.tree.view</field>
+        <field name="model">purchase.order.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="purchase_create_date" string="Fch. Emisión OC"/>
+                <field name="fch_ingreso_almacen"/>
+                <field name="order_id" string="Número OC"/>
+                <field name="partner_id" string="Proveedor"/>
+                <field name="product_id" string="Descripción"/>
+                <field name="product_uom" string="U. Medida"/>
+                <field name="case"/>
+                <field name="product_qty" string="Ctd. Esperada"/>
+                <field name="qty_received" string="Ctd. Identificada"/>
+                <field name="diferencia" string="Diferencia"/>
+                <field name="efectividad"/>
+                <field name="observacion"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="purchase_purchase_order_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">purchase.purchase.order.form.inherit.kmc.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='effective_date']" position="after">
+                <field name="recepcion" invisible="1"/>
+                <field name="estado" invisible="0"/>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field name="cod_proveedor" optional="show"/>
+                <field name="ean13" optional="show"/>
+            </xpath>
+            <xpath expr="//label[@for='date_planned']" position="attributes">
+                <attribute name="string">Fecha máxima de recepción</attribute>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="tipo_compra_kmc"/>
+                <field name="importacion_id" attrs="{'invisible':[('tipo_compra_kmc', '!=', 'importacion')]}"/>
+                <field name="tipo_carga_kmc" attrs="{'invisible':[('tipo_compra_kmc', '!=', 'importacion')]}"/>
+                <field name="agente_id" attrs="{'invisible':[('tipo_compra_kmc', '!=', 'importacion')]}"/>
+                <field name="incoterm_id" attrs="{'invisible':[('tipo_compra_kmc', '!=', 'importacion')]}"/>
+                <field name="tipo_contenedor_kmc" attrs="{'invisible':[('tipo_compra_kmc', '!=', 'importacion')]}"/>
+                <field name="tipo_pallet" attrs="{'invisible':[('tipo_compra_kmc', '!=', 'importacion')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">[('company_id', 'in', [company_id, False]), ('es_proveedor', '=', True)]</attribute>
+                <attribute name="context">{'default_es_proveedor': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_purchase_order_kpis_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">purchase.purchase.order.kpis.tree.inherit.kmc.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="recepcion" widget="badge"
+                       decoration-danger="recepcion == 'pendiente'"
+                       decoration-warning="recepcion == 'parcial'"
+                       decoration-success="recepcion == 'completo'"/>
+                <field name="estado" widget="badge"
+                       decoration-danger="estado == 'vencido'"
+                       decoration-warning="estado == 'abierto'"
+                       decoration-success="estado == 'cerrado'"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="tipo_compra_kmc"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_purchase_order_view_tree_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">purchase.purchase.order.view.tree.inherit.kmc.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="recepcion" widget="badge"
+                       decoration-danger="recepcion == 'pendiente'"
+                       decoration-warning="recepcion == 'parcial'"
+                       decoration-success="recepcion == 'completo'"/>
+                <field name="estado" widget="badge"
+                       decoration-danger="estado == 'vencido'"
+                       decoration-warning="estado == 'abierto'"
+                       decoration-success="estado == 'cerrado'"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="tipo_compra_kmc"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_analytic_global_purchase_order_form_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">purchase.analytic.global.purchase.order.form.inherit.kmc.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_analytic_global.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_analytic_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tipo_compra']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tipo_gasto']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='oc_cerrada']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='write_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='entrega_en_obra']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='recibido_almacen']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_analytic_global_lista_cotizacion_compras_inherit_kmc_custom" model="ir.ui.view">
+        <field name="name">purchase.analytic.global.lista.cotizacion.compras.inherit.kmc.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_analytic_global.lista_cotizacion_compras"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='oc_cerrada']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='write_date']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='entrega_en_obra']" position="attributes">-->
+<!--                <attribute name="invisible">1</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//field[@name='recibido_almacen']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tipo_compra']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tipo_gasto']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="conagra_action_server" model="ir.actions.server">
+        <field name="name">Formato Conagra</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.conagra_report()</field>
+    </record>
+
+    <record id="voortman_action_server" model="ir.actions.server">
+        <field name="name">Formato Voortman</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.voortman_report()</field>
+    </record>
+
+    <record id="unilever_action_server" model="ir.actions.server">
+        <field name="name">Formato Unilever</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = records.unilever_report()</field>
+    </record>
+
+</odoo>

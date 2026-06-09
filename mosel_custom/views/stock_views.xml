@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="consumo_materiales_open_action" model="ir.actions.act_window">
+        <field name="name">Consumo de materiales</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[
+            ('picking_type_id.code', '=', 'outgoing'),
+            ('state', '=', 'done'),
+        ]</field>
+        <field name="view_id" ref="mosel_custom.consumo_materiales_tree_view"/>
+    </record>
+
+    <record id="wizard_registro_activo_fijo_open_action" model="ir.actions.act_window">
+        <field name="name">Registro de activos fijos</field>
+        <field name="res_model">wizard.registro.activo.fijo</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="wizard_propiedad_planta_equipo_open_action" model="ir.actions.act_window">
+        <field name="name">Propiedad, planta y equipo</field>
+        <field name="res_model">wizard.propiedad.planta.equipo</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="registro_activo_fijo_menuitem"
+              name="Registro de activos fijos"
+              action="wizard_registro_activo_fijo_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="187"/>
+
+    <menuitem id="propiedad_planta_equipo_menuitem"
+              name="Propiedad, planta y equipo"
+              action="wizard_propiedad_planta_equipo_open_action"
+              parent="stock.menu_warehouse_report"
+              sequence="188"/>
+
+    <menuitem id="consumo_materiales_menuitem"
+              action="consumo_materiales_open_action"
+              name="Consumo de materiales"
+              parent="stock.menu_warehouse_report"
+              sequence="210"/>
+
+</odoo>

@@ -1,0 +1,29 @@
+<odoo>
+    <data>
+        <record id="detraccion_invoice_supplier_purchase_form" model="ir.ui.view">
+            <field name="name">detraccion.invoice.account.move</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="////form/sheet/notebook/page[1]/group" position="after">
+                    <div>
+                       <field name="monto_detraccion" invisible="1"/>
+                        <label for="porcentaje_detraccion" string="Detracción (%):"
+                               attrs="{'invisible':[('monto_detraccion','=',0)]}"/>
+                        <field name="porcentaje_detraccion" class="oe_inline" attrs="{'invisible':[('monto_detraccion','=',0)],
+                                                                                         'readonly':[ ('state','in',['posted', 'cancel'])]}"/>
+
+                    </div>
+                </xpath>
+                <xpath expr="//field[@name='usuario_responsable']" position="after">
+                    <field name="tipo_detraccion"/> 
+                </xpath>
+
+                <xpath expr="//field[@name='amount_residual']" position="before">
+                    <field name="monto_detraccion" attrs="{'invisible':[('monto_detraccion', '=', 0)]}"/>
+                    <field name="monto_detraccion_usd" attrs="{'invisible':[('monto_detraccion_usd', '=', 0)]}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

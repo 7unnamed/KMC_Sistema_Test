@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="tipo_adelanto_open_action" model="ir.actions.act_window">
+        <field name="name">Tipo adelanto</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">tipo.adelanto</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="salary_advance_wizard_open_action" model="ir.actions.act_window">
+        <field name="name">Asistente de Adelanto de Salario</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.advance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_salary_advance_wizard"
+              action="salary_advance_wizard_open_action"
+              parent="parent_menu_salary_advance"
+              name="Generar Adelantos de Salario"
+              sequence="22" />
+
+    <menuitem id="tipo_adelanto_menuitem"
+              name="Tipo adelanto"
+              parent="hr_payroll_community.menu_hr_payroll_community_configuration"
+              action="tipo_adelanto_open_action"
+              sequence="280"/>
+
+</odoo>

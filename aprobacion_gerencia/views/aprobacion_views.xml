@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <menuitem id="aprobacion_gerencia"
+              name="Aprobación"
+              sequence="2"
+              groups="aprobacion_gerencia.aprobacion_group"
+              web_icon="aprobacion_gerencia,static/description/icon.png"/>
+
+    <menuitem name="Gerencia" id="aprobacion_gerencia.menu_1" sequence="1" parent="aprobacion_gerencia"/>
+
+    <menuitem name="Operaciones" id="aprobacion_gerencia.menu_operaciones" sequence="2" parent="aprobacion_gerencia.menu_1"/>
+    <menuitem name="Pagos Proveedores" id="aprobacion_gerencia.menu_1_list" sequence="5" parent="aprobacion_gerencia.menu_operaciones"
+              action="aprobacion_gerencia_action"/>
+
+</odoo>

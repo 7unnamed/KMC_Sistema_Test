@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="utilidad_cuadro_tree_view" model="ir.ui.view">
+        <field name="name">utilidad.cuadro.tree.view</field>
+        <field name="model">utilidad.cuadro</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="ano_id" required="1" options="{'no_create': True, 'no_open': True}"/>
+                <field name="base" required="1"/>
+                <field name="tasa" required="1"/>
+                <field name="fch_emision" required="1"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

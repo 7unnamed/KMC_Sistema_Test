@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="config_gasto_servicio_tercero_form_view" model="ir.ui.view">
+        <field name="name">config.gasto.servicio.tercero.form.view</field>
+        <field name="model">config.gasto.servicio.tercero</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <sheet>
+                    <group>
+                        <field name="name" invisible="1"/>
+                        <field name="account_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

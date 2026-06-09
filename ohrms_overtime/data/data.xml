@@ -1,0 +1,87 @@
+<odoo>
+    <data>
+
+        <record id="hr_salary_rule_overtime_1" model="hr.salary.rule">
+            <field name="name">Horas Extras 25%</field>
+            <field name="code">HE25</field>
+            <field name="sequence" eval="100"/>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="plame_id" ref="hr_payroll_community.plame_0105"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip.tasa_25</field>
+        </record>
+
+        <record id="hr_salary_rule_overtime_2" model="hr.salary.rule">
+            <field name="name">Horas Extras 35%</field>
+            <field name="code">HE35</field>
+            <field name="sequence" eval="101"/>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="plame_id" ref="hr_payroll_community.plame_0106"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip.tasa_35</field>
+        </record>
+
+        <record id="hr_salary_rule_overtime_3" model="hr.salary.rule">
+            <field name="name">Horas Extras 100%</field>
+            <field name="code">HE100</field>
+            <field name="sequence" eval="102"/>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="condition_select">none</field>
+            <field name="plame_id" ref="hr_payroll_community.plame_0107"/>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip.tasa_100</field>
+        </record>
+
+        <record id="hr_salary_rule_overtime_4" model="hr.salary.rule">
+            <field name="name">Bonificaciones Extras</field>
+            <field name="code">BONOEXTRA</field>
+            <field name="sequence" eval="103"/>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip.bonificaciones_extras</field>
+        </record>
+
+        <record id="hr_salary_rule_overtime_5" model="hr.salary.rule">
+            <field name="name">Bono por Destaque</field>
+            <field name="code">BONOEXTRA2</field>
+            <field name="sequence" eval="104"/>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python"></field>-->
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip.bono_destaque</field>
+        </record>
+
+        <record id="hr_rule_GRAT00" model="hr.salary.rule">
+            <field name="name">Gratificación</field>
+            <field name="code">GRAT00</field>
+            <field name="sequence" eval="106"/>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0406"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.mes_numero == 7</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = contract.wage</field>
+        </record>
+
+        <record id="hr_rule_HE001" model="hr.salary.rule">
+            <field name="name">Horas extras</field>
+            <field name="code">HE001</field>
+            <field name="sequence" eval="9000"/>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.tasa_25 + payslip.tasa_35</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">result = payslip.tasa_25 + payslip.tasa_35</field>
+        </record>
+
+        <record id="hr_payroll_community.structure_base" model="hr.payroll.structure">
+            <field name="rule_ids" eval="[(4, ref('hr_salary_rule_overtime_1')), (4, ref('hr_salary_rule_overtime_2')), (4, ref('hr_salary_rule_overtime_3')), (4, ref('hr_salary_rule_overtime_4')), (4, ref('hr_salary_rule_overtime_5')), (4, ref('hr_rule_GRAT00'))]"/>
+        </record>
+
+    </data>
+</odoo>

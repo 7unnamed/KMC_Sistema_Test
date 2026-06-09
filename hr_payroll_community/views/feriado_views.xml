@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="feriado_tree_view" model="ir.ui.view">
+        <field name="name">feriado.tree.view</field>
+        <field name="model">feriado</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="descripcion"/>
+                <field name="tipo"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="feriado_form_view" model="ir.ui.view">
+        <field name="name">feriado.form.view</field>
+        <field name="model">feriado</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="fecha"/>
+                            <field name="descripcion"/>
+                            <field name="tipo"/>
+                            <field name="name" invisible="1"/>
+                            <field name="ano_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="feriado_search_view" model="ir.ui.view">
+        <field name="name">feriado.search.view</field>
+        <field name="model">feriado</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="descripcion"/>
+                <field name="name"/>
+                <group string="Group By">
+                    <filter string="Fecha" name="groupby_date" domain="[]" context="{'group_by': 'name:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

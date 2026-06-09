@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_aplicar_pago_wizard,access_aplicar_pago_wizard,model_aplicar_pago_wizard,base.group_user,1,1,1,1
+access_aplicar_pago_line_wizard,access_aplicar_pago_line_wizard,model_aplicar_pago_line_wizard,base.group_user,1,1,1,1
+access_aplicar_pago_line_invoice_wizard,access_aplicar_pago_line_invoice_wizard,model_aplicar_pago_line_invoice_wizard,base.group_user,1,1,1,1
+access_calculo_quinta_detallado,access.calculo.quinta.detallado,model_calculo_quinta_detallado,base.group_user,1,1,1,1
+access_bono_destaque,access.bono.destaque,model_bono_destaque,base.group_user,1,1,1,1
+
+stock.access_stock_quant_manager,stock.quant manager,model_stock_quant,stock.group_stock_manager,1,1,0,0
+stock.access_stock_quant_user,stock.quant user,model_stock_quant,stock.group_stock_user,1,1,0,0
+stock.access_stock_quant_all,stock.quant all users,model_stock_quant,base.group_user,1,1,0,0
+
+access_wizard_propiedad_planta_equipo,access.wizard.propiedad.planta.equipo,model_wizard_propiedad_planta_equipo,base.group_user,1,1,1,1
+access_wizard_registro_activo_fijo,access.wizard.registro.activo.fijo,model_wizard_registro_activo_fijo,base.group_user,1,1,1,1
+
+access_product_template_depreciacion,access.product.template.depreciacion,model_product_template_depreciacion,base.group_user,1,1,1,1
+access_wizard_comprobante_retencion,access.wizard.comprobante.retencion,model_wizard_comprobante_retencion,account.group_account_user,1,1,1,1

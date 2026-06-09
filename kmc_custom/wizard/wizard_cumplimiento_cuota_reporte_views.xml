@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="wizard_cumplimiento_cuota_reporte_tree_view" model="ir.ui.view">
+        <field name="name">wizard.cumplimiento.cuota.reporte.tree.view</field>
+        <field name="model">wizard.cumplimiento.cuota.reporte</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="user_id"/>
+                <field name="team_id" invisible="1"/>
+                <field name="ctd_pedidos"/>
+                <field name="total_pedidos"/>
+                <field name="total_facturado"/>
+                <field name="total_factura_rectificativa"/>
+                <field name="mes"/>
+                <field name="ano_id"/>
+                <field name="nivel1"/>
+                <field name="cumplimiento1"/>
+                <field name="faltante_nivel1"/>
+                <field name="nivel2"/>
+                <field name="cumplimiento2"/>
+                <field name="faltante_nivel2"/>
+                <field name="nivel3"/>
+                <field name="cumplimiento3"/>
+                <field name="faltante_nivel3"/>
+                <field name="trimestre" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="wizard_cumplimiento_cuota_reporte_search_view" model="ir.ui.view">
+		<field name="name">wizard.cumplimiento.cuota.reporte.search.view</field>
+		<field name="model">wizard.cumplimiento.cuota.reporte</field>
+		<field name="arch" type="xml">
+			<search>
+                <field name="user_id"/>
+                <field name="mes"/>
+                <field name="ano_id"/>
+                <field name="team_id"/>
+                <group expand="0" name="group_by" string="Group By">
+                	<filter name="group_by_mes" string="Mes" domain="[]" context="{'group_by': 'mes'}"/>
+                	<filter name="group_by_trimestre" string="Trimestre" domain="[]" context="{'group_by': 'trimestre'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

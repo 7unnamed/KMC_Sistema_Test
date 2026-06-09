@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record model="ir.ui.view" id="renta_quinta_categoria_wizard_form_view_inherit">
+        <field name="name">renta.quinta.categoria.wizard.form</field>
+        <field name="model">renta.quinta.categoria.wizard</field>
+        <field name="inherit_id" ref="renta_quinta_categoria.renta_quinta_categoria_wizard_form_view"/>
+        <field name="arch" type="xml">
+
+
+            <xpath expr="//field[@name='empleado_ids']" position="after">
+                <field name="aplicar_casuistica_rem_variable" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

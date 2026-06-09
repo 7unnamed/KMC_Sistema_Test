@@ -1,0 +1,2985 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Registros de contribución -->
+
+        <record id="contrib_register_employees" model="hr.contribution.register">
+            <field name="name">Employees</field>
+            <field name="partner_id" eval="False"/>
+        </record>
+
+
+        <!-- Categorías de reglas salariales -->
+
+        <record id="BASIC" model="hr.salary.rule.category">
+            <field name="name">Básico</field>
+            <field name="code">BASIC</field>
+        </record>
+
+        <record id="ALW" model="hr.salary.rule.category">
+            <field name="name">Prima</field>
+            <field name="code">ALW</field>
+        </record>
+
+        <record id="GROSS" model="hr.salary.rule.category">
+            <field name="name">Bruto</field>
+            <field name="code">GROSS</field>
+        </record>
+
+        <record id="DED" model="hr.salary.rule.category">
+            <field name="name">Deducción</field>
+            <field name="code">DED</field>
+        </record>
+
+        <record id="NET" model="hr.salary.rule.category">
+            <field name="name">Neto</field>
+            <field name="code">NET</field>
+        </record>
+
+        <record id="COMP" model="hr.salary.rule.category">
+            <field name="name">Contribución compañía</field>
+            <field name="code">COMP</field>
+        </record>
+
+        <record id="HRA" model="hr.salary.rule.category">
+            <field name="name">Subsidio por Alquiler de Casa</field>
+            <field name="code">HRA</field>
+        </record>
+
+         <record id="DA" model="hr.salary.rule.category">
+            <field name="name">Subsidio por Escasez en Canasta Familiar</field>
+            <field name="code">DA</field>
+        </record>
+
+         <record id="Travel" model="hr.salary.rule.category">
+            <field name="name">Gastos de Viaje</field>
+            <field name="code">Travel</field>
+        </record>
+
+         <record id="Meal" model="hr.salary.rule.category">
+            <field name="name">Asignación de Alimentos</field>
+            <field name="code">Meal</field>
+        </record>
+
+        <record id="Medical" model="hr.salary.rule.category">
+            <field name="name">Subsidio Médico</field>
+            <field name="code">Medical</field>
+        </record>
+
+        <record id="Other" model="hr.salary.rule.category">
+            <field name="name">Otro Subsidio</field>
+            <field name="code">Other</field>
+        </record>
+
+        <record id="DESC" model="hr.salary.rule.category">
+            <field name="name">Descuentos</field>
+            <field name="code">DESC</field>
+        </record>
+
+        <record id="TAPO" model="hr.salary.rule.category">
+            <field name="name">Aportes</field>
+            <field name="code">TAPO</field>
+        </record>
+
+        <record id="OTR" model="hr.salary.rule.category">
+            <field name="name">OTROS</field>
+            <field name="code">OTR</field>
+        </record>
+
+        <!-- Reglas salariales -->
+
+        <record id="hr_rule_basic" model="hr.salary.rule">
+            <field name="name">Básico</field>
+            <field name="category_id" ref="hr_payroll_community.BASIC"/>
+            <field name="code">BASIC</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="1"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="True"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0121"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = worked_days.TAR or  worked_days.PPH or  worked_days.PPE or worked_days.VAC or worked_days.FIN or worked_days.WORK100 or inputs.DMED or inputs.SDMED</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--cambio1-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_rule_basic_plame" model="hr.salary.rule">
+            <field name="name">Básico Plame</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BASPLAME</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9048"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0121"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = worked_days.TAR or  worked_days.PPH or  worked_days.PPE or worked_days.VAC or worked_days.FIN or worked_days.WORK100 or inputs.DMED or inputs.SDMED</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--total_basico = BASIC + INASIST + PERMISO + TARDANZ-->
+<!--result = total_basico-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_rule_SMV" model="hr.salary.rule">
+            <field name="name">Salario Minimo Vital</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">SMV</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="4"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0121"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="quantity" eval="1"/>
+            <field name="amount_fix" eval="1025"/>
+        </record>
+
+        <record id="hr_rule_UIT" model="hr.salary.rule">
+            <field name="name">Unidad Impositiva Tributaria</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">UIT</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="5"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0121"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="quantity" eval="1"/>
+            <field name="amount_fix" eval="5150.00"/>
+        </record>
+
+        <record id="hr_salary_rule_overtime_1" model="hr.salary.rule">
+            <field name="name">Horas Extras 25%</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">HE25</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="100"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0105"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.tasa_25 > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.COMPE25:-->
+<!--    result = payslip.tasa_25 - inputs.COMPE25.amount-->
+<!--else:-->
+<!--    result = payslip.tasa_25-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_overtime_2" model="hr.salary.rule">
+            <field name="name">Horas Extras 35%</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">HE35</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="101"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0106"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.tasa_35 > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.COMPE35:-->
+<!--    result = payslip.tasa_35 - inputs.COMPE35.amount-->
+<!--else:-->
+<!--    result = payslip.tasa_35-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_overtime_3" model="hr.salary.rule">
+            <field name="name">Horas Extras 100%</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">HE100</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="102"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0107"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.tasa_100 > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.COMPE100:-->
+<!--    result = payslip.tasa_100 - inputs.COMPE100.amount-->
+<!--else:-->
+<!--    result = payslip.tasa_100-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_overtime_4" model="hr.salary.rule">
+            <field name="name">Bonificaciones Extras</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOEXTRA</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="103"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.bonificaciones_extras > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = payslip.bonificaciones_extras</field>-->
+        </record>
+
+        <record id="hr_salary_rule_overtime_5" model="hr.salary.rule">
+            <field name="name">Bono por Destaque</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOEXTRA2</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+<!--            <field name="tipo">bono</field>-->
+            <field name="sequence" eval="104"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.BONOEXTRA2</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.BONOEXTRA2.amount</field>-->
+        </record>
+
+<!--        <record id="hr_rule_GRAT00" model="hr.salary.rule">-->
+<!--            <field name="name">Gratificación</field>-->
+<!--            <field name="category_id" ref="hr_payroll_community.ALW"/>-->
+<!--            <field name="code">GRAT00</field>-->
+<!--            <field name="active" eval="False"/>-->
+<!--            <field name="renta_quinta_categoria" eval="True"/>-->
+<!--            <field name="historico" eval="False"/>-->
+<!--            <field name="sequence" eval="106"/>-->
+<!--            <field name="appears_on_payslip" eval="True"/>-->
+<!--            <field name="proyecta" eval="False"/>-->
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0406"/>-->
+<!--            <field name="condition_select">python</field>-->
+<!--            <field name="condition_python">result = payslip.mes_numero == 7 or payslip.mes_numero == 12</field>-->
+<!--            <field name="amount_select">code</field>-->
+<!--            <field name="amount_python_compute">result = payslip.sueldo_nominal</field>-->
+<!--        </record>-->
+
+        <record id="hr_payslip_rule_BONOVTA" model="hr.salary.rule">
+            <field name="name">Bono por Ventas</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOVTA</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="106"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOVTA</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOVTA:-->
+<!--    result = inputs.BONOVTA.amount-->
+<!--else:-->
+<!--    result = 0-->
+
+<!--            </field>-->
+        </record>
+
+        <record id="hr_rule_BONOPRD" model="hr.salary.rule">
+            <field name="name">Bono por Productividad</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOPRD</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="107"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0303"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOPRD and inputs.BONOPRD.amount > 0</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOPRD:-->
+<!--    result = inputs.BONOPRD.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_rule_BONOHEXT" model="hr.salary.rule">
+            <field name="name">Bono por HHEE</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOHEXT</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="108"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0303"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.BONOHEXT and inputs.BONOHEXT.amount > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.BONOHEXT.amount</field>-->
+        </record>
+
+        <record id="hr_rule_BONOMOV" model="hr.salary.rule">
+            <field name="name">Bono por Movilidad</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOMOV</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="109"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="True"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_1001"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if employee.bono_movilidad > 0 and BASIC > 0:-->
+<!--    dt1 = (payslip.dias_enteros_trabajados + payslip.paid_leave_days)-->
+
+<!--    if worked_days.VAC:-->
+<!--        dt1 -= worked_days.VAC.number_of_days-->
+
+<!--    if worked_days.VACADI:-->
+<!--        dt1 -= worked_days.VACADI.number_of_days-->
+
+<!--    if worked_days.ANA:-->
+<!--        dt1 -= worked_days.ANA.number_of_days-->
+
+<!--    if worked_days.DME:-->
+<!--        dt1 -= worked_days.DME.number_of_days-->
+
+<!--    if dt1 >= 30:-->
+<!--        dt = 30-->
+<!--    else:-->
+<!--        dt = dt1-->
+
+<!--&lt;!&ndash;    if worked_days.LCG and worked_days.LCG.number_of_days > 0:&ndash;&gt;-->
+<!--&lt;!&ndash;        dt += worked_days.LCG.number_of_days&ndash;&gt;-->
+<!--&lt;!&ndash;    else:&ndash;&gt;-->
+<!--&lt;!&ndash;        dt += 0&ndash;&gt;-->
+
+<!--            </field>-->
+        </record>
+
+        <record id="hr_rule_BONOFER" model="hr.salary.rule">
+            <field name="name">Bono por Feriados</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOFER</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="110"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.BONOFER and inputs.BONOFER.amount > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.BONOFER.amount</field>-->
+        </record>
+
+        <record id="hr_rule_BONOMDI" model="hr.salary.rule">
+            <field name="name">Bono por Mutuo Disenso</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOMDI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="111"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.BONOMDI and inputs.BONOMDI.amount > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.BONOMDI.amount</field>-->
+        </record>
+
+        <record id="hr_rule_UTILIDAD" model="hr.salary.rule">
+            <field name="name">Utilidades</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">UTILIDAD</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="112"/>
+            <field name="appears_on_payslip" eval="True"/>
+<!--            <field name="proyecta" eval="True"/>-->
+            <field name="plame_id" ref="hr_payroll_community.plame_0911"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.UTILIDAD and inputs.UTILIDAD.amount > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.UTILIDAD.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_DME" model="hr.salary.rule">
+            <field name="name">Descanso Medico</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">DME</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="113"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.DME and inputs.DME.amount > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.DME.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_SDME" model="hr.salary.rule">
+            <field name="name">Subsidio DMedico</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">SDME</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="114"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.SDMED</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.SDMED.amount * employee.subsidio_medico</field>-->
+        </record>
+
+        <record id="hr_salary_rule_CTSDCTA" model="hr.salary.rule">
+            <field name="name">CTS DEPOSITO EN CUENTA (I)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">CTSDCTA</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="115"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.CTSDCTA</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.CTSDCTA.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_VACTRUN" model="hr.salary.rule">
+            <field name="name">Vacaciones Truncas (LBS)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">VACTRUN</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="116"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0114"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.VAC_LBS</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.VAC_LBS:-->
+<!--    result = inputs.VAC_LBS.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_GRATBONIF" model="hr.salary.rule">
+            <field name="name">Bono Extraordinario</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">GRATBONIF</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="117"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="True"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0312"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONGRAT</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONGRAT:-->
+<!--    result = inputs.BONGRAT.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_GRATPROP" model="hr.salary.rule">
+            <field name="name">Gratificación</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">GRATPROP</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="118"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0406"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.NBI</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.NBI:-->
+<!--    result = inputs.NBI.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_VALALI_I" model="hr.salary.rule">
+            <field name="name">Vale de Alimentos (I)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">VALALI_I</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="137"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_1001"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = employee.vale_alimentos and (payslip.mes_numero == 7 or payslip.mes_numero == 12)</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if employee.vale_alimentos and (payslip.mes_numero == 7 or payslip.mes_numero == 12):-->
+<!--    result = employee.vale_alimentos-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_BONREG" model="hr.salary.rule">
+            <field name="name">Bono Regular</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONREG</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="143"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="True"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_1011"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = employee.bono_regular</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = employee.bono_regular</field>-->
+        </record>
+
+        <record id="hr_salary_rule_VALALI_D" model="hr.salary.rule">
+            <field name="name">Vale de Alimentos (D)</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">VALALI_D</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="243"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_1001"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">
+result = employee.vale_alimentos and (payslip.mes_numero == 7 or payslip.mes_numero == 12)
+            </field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--result = employee.vale_alimentos-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_TARDANZ" model="hr.salary.rule">
+            <field name="name">Tardanzas (Soles)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">TARDANZ</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="119"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0704"/>
+            <field name="condition_select">none</field>
+<!--			<field name="condition_python">result = worked_days.TAR</field>-->
+			<field name="amount_select">code</field>
+<!--			<field name="amount_python_compute">-->
+<!--resta = 0-->
+
+<!--if worked_days.TAR and worked_days.TAR.number_of_hours:-->
+<!--    resta += worked_days.TAR.number_of_hours-->
+
+<!--if resta:-->
+<!--    part = resta * 10 ** 2-->
+<!--    delta = part - int(part)-->
+<!--    if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--        part = int(part) + 1-->
+<!--    else:-->
+<!--        part = int(part)-->
+<!--    resta = part / (10 ** 2)-->
+
+<!--valor =  payslip.sueldo_nominal / 240 * resta-->
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--result = valor1-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_PERMISO" model="hr.salary.rule">
+            <field name="name">Permiso (Soles)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">PERMISO</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="120"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0705"/>-->
+            <field name="condition_select">none</field>
+<!--			<field name="condition_python">result = worked_days.PPH</field>-->
+			<field name="amount_select">code</field>
+<!--			<field name="amount_python_compute">-->
+<!--resta = 0-->
+
+<!--if worked_days.PPH and worked_days.PPH.number_of_hours:-->
+<!-- 	resta += worked_days.PPH.number_of_hours-->
+
+<!--sueldo = payslip.sueldo_nominal/240-->
+<!--part = sueldo * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--sueldo = part / (10 ** 2)-->
+
+<!--valor =  sueldo * resta-->
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--result = valor1-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_DFT" model="hr.salary.rule">
+            <field name="name">Descansos y feriados trabajados</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">DFT</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+<!--            <field name="tipo">bono</field>-->
+            <field name="sequence" eval="121"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+ <!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.DFT and inputs.DFT.amount > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.DFT.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_LICGOCES" model="hr.salary.rule">
+            <field name="name">LICENCIA CON GOCE (SOLES)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">LICGOCES</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="122"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+ <!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = worked_days.LCG</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--resta = 0-->
+<!--if worked_days.LCG and worked_days.LCG.number_of_days:-->
+<!-- 	resta += worked_days.LCG.number_of_days-->
+<!-- 	valor =  (payslip.sueldo_nominal/30) * resta-->
+<!-- 	part = valor * 10 ** 2-->
+<!-- 	delta = part - int(part)-->
+<!-- 	if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!-- 		part = int(part) + 1-->
+<!-- 	else:-->
+<!-- 		part = int(part)-->
+<!-- 	valor1 = part / (10 ** 2)-->
+<!-- 	result = valor1-->
+<!--else:-->
+<!-- 	result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_SUBSMATER" model="hr.salary.rule">
+            <field name="name">SUBSIDIO (MATERNIDAD)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">SUBSMATER</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="123"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+ <!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.SUBSMATER</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if worked_days.ANA:-->
+<!--    result = employee.subsidio_medico / 30 * worked_days.ANA.number_of_days-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_REINT" model="hr.salary.rule">
+            <field name="name">REINTEGRO</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">REINT</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="124"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.REINT</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.REINT.amount</field>-->
+        </record>
+
+        <record id="hr_rule_VAC" model="hr.salary.rule">
+            <field name="name">Remuneración Vacacional</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">VAC</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="125"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0118"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.VAC</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.VAC:-->
+<!--    result = inputs.VAC.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_rule_ING09" model="hr.salary.rule">
+            <field name="name">Préstamo (I)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">ING09</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="126"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0118"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.prestamo</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.prestamo.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_BONOPROSP" model="hr.salary.rule">
+            <field name="name">Bono por Prospeccion</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOPROSP</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="127"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOPROSP</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOPROSP:-->
+<!--    result = inputs.BONOPROSP.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_BONOVTAD" model="hr.salary.rule">
+            <field name="name">Bono por Venta Directa</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOVTAD</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="128"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOVTAD</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOVTAD:-->
+<!--    result = inputs.BONOVTAD.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONPEN" model="hr.salary.rule">
+            <field name="name">Bono por Penetración</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONPEN</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="129"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONPEN</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONPEN:-->
+<!--    result = inputs.BONPEN.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONCIE" model="hr.salary.rule">
+            <field name="name">Bono por Cierre de Ventas</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONCIE</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="130"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONCIE</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONCIE:-->
+<!--    result = inputs.BONCIE.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONCON" model="hr.salary.rule">
+            <field name="name">Bono por Descarga Contenedor</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONCON</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="131"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="True"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONCON</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONCON:-->
+<!--    result = inputs.BONCON.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ESCVAR" model="hr.salary.rule">
+            <field name="name">Escala Variable</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">ESCVAR</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+<!--            <field name="tipo">bono</field>-->
+            <field name="sequence" eval="132"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = employee.escala_variable.monto > 0</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = employee.escala_variable.monto</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONOVAR" model="hr.salary.rule">
+            <field name="name">Bono Variable</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOVAR</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="133"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOVAR</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOVAR:-->
+<!--    result = inputs.BONOVAR.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONOTRI" model="hr.salary.rule">
+            <field name="name">Bono Trimestral</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOTRI</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="134"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOTRI</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOTRI:-->
+<!--    result = inputs.BONOTRI.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONOCUM" model="hr.salary.rule">
+            <field name="name">Bono por Cumplimiento de Equipo</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOCUM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="135"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOCUM</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOCUM:-->
+<!--    result = inputs.BONOCUM.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_CANNAV_I" model="hr.salary.rule">
+            <field name="name">Canasta Navideña (I)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">CANNAV_I</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="136"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_1001"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = employee.canasta_navidena and (payslip.mes_numero == 7 or payslip.mes_numero == 12)</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if employee.canasta_navidena and (payslip.mes_numero == 7 or payslip.mes_numero == 12):-->
+<!--    result = employee.canasta_navidena-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_CTSLBS" model="hr.salary.rule">
+            <field name="name">CTS (LBS)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">CTSLBS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="138"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_1010"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.CTS_LBS</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.CTS_LBS.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_GRATRUN" model="hr.salary.rule">
+            <field name="name">Gratificación Trunca (LBS)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">GRATRUN</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="139"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0406"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.GRAT_LBS</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.GRAT_LBS:-->
+<!--    result = inputs.GRAT_LBS.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BEXTLBS" model="hr.salary.rule">
+            <field name="name">Bono Extraordinario (LBS)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BEXTLBS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="140"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0312"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.GRAT_LBS</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = (inputs.GRAT_LBS.amount) * 0.09</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BONOANUAL" model="hr.salary.rule">
+            <field name="name">Bono Anual</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BONOANUAL</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">bono</field>
+            <field name="sequence" eval="141"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.BONOANUAL</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.BONOANUAL:-->
+<!--    result = inputs.BONOANUAL.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_LICSGOCES" model="hr.salary.rule">
+            <field name="name">LICENCIA SIN GOCE (SOLES)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">LICSGOCES</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="144"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0907"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--##resta = 0-->
+<!--##if worked_days.LSG and worked_days.LSG.number_of_days:-->
+<!--## 	resta += worked_days.LSG.number_of_days-->
+<!--## 	valor =  (payslip.sueldo_nominal/30) * resta-->
+<!--## 	part = valor * 10 ** 2-->
+<!--## 	delta = part - int(part)-->
+<!--## 	if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--## 		part = int(part) + 1-->
+<!--## 	else:-->
+<!--## 		part = int(part)-->
+<!--## 	valor1 = part / (10 ** 2)-->
+<!--## 	result = valor1-->
+<!--##else:-->
+<!--## 	result = 0-->
+
+<!--result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_CANNAV_D" model="hr.salary.rule">
+            <field name="name">Canasta Navideña (D)</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">CANNAV_D</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="242"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_1001"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = employee.canasta_navidena and (payslip.mes_numero == 7 or payslip.mes_numero == 12)</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = employee.canasta_navidena</field>-->
+        </record>
+
+        <record id="hr_rule_taxable" model="hr.salary.rule">
+            <field name="name">Total Ingresos</field>
+            <field name="category_id" ref="hr_payroll_community.GROSS"/>
+            <field name="code">GROSS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="199"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0118"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = categories.BASIC + categories.ALW</field>-->
+        </record>
+
+        <record id="hr_rule_ADQUI" model="hr.salary.rule">
+            <field name="name">Adelanto de 1ra Quincena</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ADQUI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="229"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.ADQUI</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if inputs.ADQUI:-->
+<!--    result = inputs.ADQUI.amount-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ADGRA" model="hr.salary.rule">
+            <field name="name">Adelanto de Gratificación</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ADGRA</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="230"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.ADGRA</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.ADGRA.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ADSUE" model="hr.salary.rule">
+            <field name="name">Adelanto de Sueldo</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ADSUE</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="231"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.ADSUE</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.ADSUE.amount</field>-->
+        </record>
+
+        <record id="hr_rule_adev" model="hr.salary.rule">
+            <field name="name">Adelanto por Vacaciones</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ADVAC</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="232"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.ADVAC</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.ADVAC.amount</field>-->
+            <field name="register_id" ref="contrib_register_employees"/>
+        </record>
+
+        <record id="hr_salary_rule_INASIST" model="hr.salary.rule">
+            <field name="name">Inasistencias (Soles)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">INASIST</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="233"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0705"/>-->
+            <field name="condition_select">none</field>
+<!--			<field name="condition_python">-->
+<!--result = worked_days.FIN or worked_days.FJU or worked_days.PPE or worked_days.LSG or worked_days.STA-->
+<!--            </field>-->
+			<field name="amount_select">code</field>
+<!--			<field name="amount_python_compute">-->
+<!--suma = 0-->
+
+<!--if worked_days.FIN and worked_days.FIN.number_of_days:-->
+<!-- 	suma += worked_days.FIN.number_of_days-->
+
+<!--if worked_days.FJU and worked_days.FJU.number_of_days:-->
+<!-- 	suma += worked_days.FJU.number_of_days-->
+
+<!--if worked_days.STA and worked_days.STA.number_of_days:-->
+<!-- 	suma += worked_days.STA.number_of_days-->
+
+<!--if worked_days.PPE and worked_days.PPE.number_of_days:-->
+<!-- 	suma += worked_days.PPE.number_of_days-->
+
+<!--if worked_days.LSG and worked_days.LSG.number_of_days:-->
+<!-- 	suma += worked_days.LSG.number_of_days-->
+
+<!--#result = (payslip.sueldo_nominal/30) * suma-->
+
+<!--valor =  (payslip.sueldo_nominal/30) * suma-->
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--result = valor1-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_MERCAD" model="hr.salary.rule">
+            <field name="name">Boleta de Mercadería</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">MERCAD</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="234"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.MERCAD</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.MERCAD.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_ADEUTI" model="hr.salary.rule">
+            <field name="name">Adelanto de Utilidades</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ADEUTI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="235"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0911"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.UTILIDAD</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.UTILIDAD.amount</field>-->
+        </record>
+
+        <record id="hr_rule_loan" model="hr.salary.rule">
+            <field name="name">Préstamo</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">LO</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="236"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0706"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.LO</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.LO.amount</field>-->
+        </record>
+
+        <record id="hr_rule_CTSDCTAD" model="hr.salary.rule">
+            <field name="name">CTS DEPOSITO EN CUENTA (D)</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">CTSDCTAD</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="237"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_1010"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.CTSDCTAD</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.CTSDCTAD.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_RIMAC" model="hr.salary.rule">
+            <field name="name">Dscto Rimac</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">RIMAC</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="238"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0911"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.RIMAC</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.RIMAC.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_RETJUDP" model="hr.salary.rule">
+            <field name="name">Retención Judicial (%)</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">RETJUDP</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="239"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="account_id" ref="l10n_pe.1_chart4699"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if employee.retjudp:-->
+<!--    valor =  (categories.BASIC + categories.ALW) * employee.retjudp_monto / 100-->
+<!--    part = valor * 10 ** 2-->
+<!--    delta = part - int(part)-->
+<!--    if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	    part = int(part) + 1-->
+<!--    else:-->
+<!--	    part = int(part)-->
+<!--    valor1 = part / (10 ** 2)-->
+<!--    result = valor1-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_RETJUDM" model="hr.salary.rule">
+            <field name="name">Retención Judicial (Monto)</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">RETJUDM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="240"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="account_id" ref="l10n_pe.1_chart4699"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = employee.retjudm</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = employee.retjudm_monto</field>-->
+        </record>
+
+        <record id="hr_salary_rule_COMPHE" model="hr.salary.rule">
+            <field name="name">Compensacion HE</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">COMPHE</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="241"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.COMPHE</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.COMPHE.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ADBEXT" model="hr.salary.rule">
+            <field name="name">Adelanto de Bono Extraordinario</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ADBEXT</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="244"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.BONGRAT</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.BONGRAT.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ADGRA" model="hr.salary.rule">
+            <field name="name">Adelanto de Gratificación</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ADGRA</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="230"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.NBI</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.NBI.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ODSCTOS" model="hr.salary.rule">
+            <field name="name">Otros Descuentos</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+            <field name="code">ODSCTOS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="246"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0706"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.ODSCTOS</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.ODSCTOS.amount</field>-->
+        </record>
+
+        <record id="hr_rule_net" model="hr.salary.rule">
+            <field name="name">Neto a Pagar</field>
+            <field name="category_id" ref="hr_payroll_community.NET"/>
+            <field name="code">NET</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="500"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0911"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = categories.BASIC + categories.ALW - categories.DED</field>-->
+<!--            <field name="register_id" ref="contrib_register_employees"/>-->
+        </record>
+
+        <record id="hr_rule_HE001" model="hr.salary.rule">
+            <field name="name">Horas extras</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HE001</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="True"/>
+            <field name="tipo">hora</field>
+            <field name="sequence" eval="9000"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0911"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = payslip.tasa_25 + payslip.tasa_35 + payslip.tasa_100</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--dato25 = 0-->
+<!--dato35 = 0-->
+<!--dato100 = 0-->
+
+<!--if inputs.COMPE100:-->
+<!--    dato100 = payslip.tasa_100 - inputs.COMPE100.amount-->
+<!--else:-->
+<!--    dato100 = payslip.tasa_100-->
+
+<!--if inputs.COMPE35:-->
+<!--    dato35 = payslip.tasa_35 - inputs.COMPE35.amount-->
+<!--else:-->
+<!--    dato35 = payslip.tasa_35-->
+
+<!--if inputs.COMPE25:-->
+<!--    dato25 = payslip.tasa_25 - inputs.COMPE25.amount-->
+<!--else:-->
+<!--    dato25 = payslip.tasa_25-->
+
+<!--result = dato25 + dato35 + dato100-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_HHEEPROM" model="hr.salary.rule">
+            <field name="name">HHEE PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HHEEPROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9001"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.HE001</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.HE001.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BEXTPROM" model="hr.salary.rule">
+            <field name="name">B.EXTRA PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BEXTPROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9002"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOEXTRA</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOEXTRA.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BEXT2PROM" model="hr.salary.rule">
+            <field name="name">B.DESTAQUE PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BEXT2PROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9003"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOEXTRA2</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOEXTRA2.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BFERPROM" model="hr.salary.rule">
+            <field name="name">B.FERIADOS PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BFERPROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9004"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.DFT</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.DFT.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BHEXTRAPROM" model="hr.salary.rule">
+            <field name="name">B.HHEE PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BHEXTRAPROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9005"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOHEXT</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOHEXT.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BMOVPROM" model="hr.salary.rule">
+            <field name="name">B.MOVILIDAD PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BMOVPROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9006"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOMOV</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOMOV.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BMDISPROM" model="hr.salary.rule">
+            <field name="name">B.MDISENSO PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BMDISPROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9007"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOMDI</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOMDI.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BPRDPROM" model="hr.salary.rule">
+            <field name="name">B.PRODUCTIVIDAD PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BPRDPROM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9008"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOPRD</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOPRD.promedio</field>-->
+        </record>
+
+        <record id="hr_salary_rule_SNOMINAL" model="hr.salary.rule">
+            <field name="name">SUELDO NOMINAL</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">SNOMINAL</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9009"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = payslip.sueldo_nominal</field>-->
+        </record>
+
+        <record id="hr_salary_rule_HE25HRSS" model="hr.salary.rule">
+            <field name="name">HE 25 HORASS</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HE25HRSS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9010"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="quantity">1</field>
+            <field name="amount_fix">0</field>
+        </record>
+
+        <record id="hr_salary_rule_HE35HRSS" model="hr.salary.rule">
+            <field name="name">HE 35 HORASS</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HE35HRSS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9011"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="quantity">1</field>
+            <field name="amount_fix">0</field>
+        </record>
+
+        <record id="hr_salary_rule_HE100HRSS" model="hr.salary.rule">
+            <field name="name">HE 100 HORASS</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HE100HRSS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9012"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">fix</field>
+            <field name="quantity">1</field>
+            <field name="amount_fix">0</field>
+        </record>
+
+        <record id="hr_salary_rule_HE25HRSC" model="hr.salary.rule">
+            <field name="name">HE 25 HORASC</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HE25HRSC</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9013"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.hora_25</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = payslip.hora_25</field>-->
+        </record>
+
+        <record id="hr_salary_rule_HE35HRSC" model="hr.salary.rule">
+            <field name="name">HE 35 HORASC</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HE35HRSC</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9014"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.hora_35</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = payslip.hora_35</field>-->
+        </record>
+
+        <record id="hr_salary_rule_HE100HRSC" model="hr.salary.rule">
+            <field name="name">HE 100 HORASC</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">HE100HRSC</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9015"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = payslip.hora_100</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = payslip.hora_100</field>-->
+        </record>
+
+        <record id="hr_salary_rule_DMED" model="hr.salary.rule">
+            <field name="name">DESCANSO MEDICO (DIAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">DMED</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9016"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.DMED</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.DMED.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_SDMED" model="hr.salary.rule">
+            <field name="name">SUBSIDIO DMEDICO (DIAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">SDMED</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9017"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.SDMED</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.SDMED.amount</field>-->
+        </record>
+
+        <record id="hr_salary_rule_INASISTD" model="hr.salary.rule">
+            <field name="name">INASISTENCIAS (DIAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">INASISTD</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9018"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.FIN or worked_days.FJU or worked_days.PPE or worked_days.LSG or worked_days.STA</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--suma = 0-->
+
+<!--if worked_days.FIN and worked_days.FIN.number_of_days:-->
+<!-- 	suma += worked_days.FIN.number_of_days-->
+
+<!--if worked_days.FJU and worked_days.FJU.number_of_days:-->
+<!-- 	suma += worked_days.FJU.number_of_days-->
+
+<!--if worked_days.STA and worked_days.STA.number_of_days:-->
+<!-- 	suma += worked_days.STA.number_of_days-->
+
+<!--if worked_days.PPE and worked_days.PPE.number_of_days:-->
+<!-- 	suma += worked_days.PPE.number_of_days-->
+
+<!--if worked_days.LSG and worked_days.LSG.number_of_days:-->
+<!-- 	suma += worked_days.LSG.number_of_days-->
+
+<!--result = suma-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_PERMISOH" model="hr.salary.rule">
+            <field name="name">PERMISO (HORAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">PERMISOH</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9019"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.PPH</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--resta = 0-->
+
+<!--if worked_days.PPH and worked_days.PPH.number_of_hours:-->
+<!-- 	resta += worked_days.PPH.number_of_hours-->
+
+<!--result = resta-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_TARDANZH" model="hr.salary.rule">
+            <field name="name">TARDANZAS (HORAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">TARDANZH</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9020"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.TAR</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = worked_days.TAR.number_of_hours</field>-->
+        </record>
+
+        <record id="hr_salary_rule_JORHRS" model="hr.salary.rule">
+            <field name="name">HORAS JORNADA</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">JORHRS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9021"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = worked_days.FIN or worked_days.FJU or worked_days.PPE or worked_days.LSG or worked_days.PPH or worked_days.TAR or worked_days.STA or worked_days.SIN or worked_days.DME</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--sumad = 0-->
+<!--sumah = 0-->
+
+<!--if worked_days.FIN and worked_days.FIN.number_of_days:-->
+<!-- 	sumad += worked_days.FIN.number_of_days-->
+
+<!--if worked_days.FJU and worked_days.FJU.number_of_days:-->
+<!-- 	sumad += worked_days.FJU.number_of_days-->
+
+<!--if worked_days.PPE and worked_days.PPE.number_of_days:-->
+<!-- 	sumad += worked_days.PPE.number_of_days-->
+
+<!--if worked_days.PPH and worked_days.PPH.number_of_hours:-->
+<!-- 	sumah += worked_days.PPH.number_of_hours-->
+
+<!--if worked_days.TAR and worked_days.TAR.number_of_hours:-->
+<!-- 	sumah += worked_days.TAR.number_of_hours-->
+
+<!--dato = employee.resource_calendar_id.name-->
+<!--parte_entera = int(sumah)-->
+<!--fraccion = sumah - parte_entera-->
+
+<!--if dato == '48 HRS LABORALES II' or dato == '48 HRS LABORALES I':-->
+<!--   horas = int(((30 - 10 - sumad) * 9.5) - parte_entera)-->
+
+<!--if dato == '48 HRS LABORALES III':-->
+<!--   horas = int(((30 - 5 - sumad) * 8) - parte_entera)-->
+
+<!--result = horas-->
+
+<!--if fraccion > 0:-->
+<!--   result = horas -1-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_JORMIN" model="hr.salary.rule">
+            <field name="name">MINUTOS JORNADA</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">JORMIN</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9022"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = worked_days.PPH or worked_days.TAR</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--suma = 0-->
+
+<!--if worked_days.PPH and worked_days.PPH.number_of_hours:-->
+<!-- 	suma += worked_days.PPH.number_of_hours-->
+
+<!--if worked_days.TAR and worked_days.TAR.number_of_hours:-->
+<!-- 	suma += worked_days.TAR.number_of_hours-->
+
+<!--parte_entera = int(suma)-->
+<!--fraccion = suma - parte_entera-->
+
+<!--calculo = 0-->
+
+<!--if fraccion > 0:-->
+<!--   calculo = 60 - (fraccion * 60)-->
+
+<!--result = calculo-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_JORHRSE" model="hr.salary.rule">
+            <field name="name">HORAS EXTRAS JORNADA</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">JORHRSE</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9023"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+			<field name="condition_python">result = payslip.hora_25 + payslip.hora_35 + payslip.hora_100</field>
+			<field name="amount_select">code</field>
+<!--			<field name="amount_python_compute">result = int(payslip.hora_25 + payslip.hora_35 + payslip.hora_100)</field>-->
+        </record>
+
+        <record id="hr_salary_rule_JORMINE" model="hr.salary.rule">
+            <field name="name">MINUTOS EXTRAS JORNADA</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">JORMINE</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9024"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+<!--			<field name="condition_python">result = payslip.hora_25 + payslip.hora_35 + payslip.hora_100</field>-->
+			<field name="amount_select">code</field>
+<!--			<field name="amount_python_compute">-->
+<!--sumah = payslip.hora_25 + payslip.hora_35 + payslip.hora_100-->
+<!--fraccion = sumah - int(sumah)-->
+<!--valor = fraccion * 60-->
+
+<!--delta = valor - int(valor)-->
+<!--if delta >= 0.5:-->
+<!--    valor = int(valor) + 1-->
+<!--else:-->
+<!--    valor = int(valor)-->
+
+<!--result = valor-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_VACD" model="hr.salary.rule">
+            <field name="name">VACACIONES (DIAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">VACD</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9025"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+			<field name="condition_python">result = worked_days.VAC</field>
+			<field name="amount_select">code</field>
+<!--			<field name="amount_python_compute">-->
+<!--suma = 0-->
+
+<!--if worked_days.VAC and worked_days.VAC.number_of_days:-->
+<!-- 	suma += worked_days.VAC.number_of_days-->
+
+<!--if worked_days.VACADI and worked_days.VACADI.number_of_days:-->
+<!-- 	suma += worked_days.VACADI.number_of_days-->
+
+<!--result = suma-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_TARDANZM" model="hr.salary.rule">
+            <field name="name">TARDANZAS (MINUTOS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">TARDANZM</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9026"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.TAR</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--#result = worked_days.TAR.number_of_hours * 60-->
+
+<!--valor =  worked_days.TAR.number_of_hours * 60-->
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--result = valor1-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_salary_rule_LICGOCED" model="hr.salary.rule">
+            <field name="name">LICENCIA CON GOCE (DIAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">LICGOCED</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9027"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.LCG</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = worked_days.LCG.number_of_days</field>-->
+        </record>
+
+        <record id="hr_salary_rule_SUBSMATERD" model="hr.salary.rule">
+            <field name="name">SUBSIDIO (MATERNIDAD) DIAS</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">SUBSMATERD</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9028"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if worked_days.ANA:-->
+<!--    dpn = worked_days.ANA.number_of_days-->
+<!--else:-->
+<!--    dpn = 0-->
+
+<!--result = dpn-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BESCVARPROM" model="hr.salary.rule">
+            <field name="name">B.ESCALA VAR PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BESCVARPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9029"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.ESCVAR</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.ESCVAR.promedio</field>-->
+        </record>
+
+        <record id="hr_salary_rule_JORDIAS" model="hr.salary.rule">
+            <field name="name">DIAS JORNADA</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">JORDIAS</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9030"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0916"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.FIN or worked_days.FJU or worked_days.PPE or worked_days.LSG or worked_days.PPH or worked_days.TAR</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--sumad = 0-->
+<!--sumah = 0-->
+
+<!--if worked_days.FIN and worked_days.FIN.number_of_days:-->
+<!-- 	sumad += worked_days.FIN.number_of_days-->
+
+<!--if worked_days.FJU and worked_days.FJU.number_of_days:-->
+<!-- 	sumad += worked_days.FJU.number_of_days-->
+
+<!--if worked_days.PPE and worked_days.PPE.number_of_days:-->
+<!-- 	sumad += worked_days.PPE.number_of_days-->
+
+<!--if worked_days.LSG and worked_days.LSG.number_of_days:-->
+<!-- 	sumad += worked_days.LSG.number_of_days-->
+
+<!--if worked_days.PPH and worked_days.PPH.number_of_hours:-->
+<!-- 	sumah += worked_days.PPH.number_of_hours-->
+
+<!--if worked_days.TAR and worked_days.TAR.number_of_hours:-->
+<!-- 	sumah += worked_days.TAR.number_of_hours-->
+
+<!--#result = (240 - ((sumad * 8) + sumah)) / 8-->
+
+<!--if payslip.planilla_cese:-->
+<!--    dtc = payslip.dias_trabajados * 8-->
+<!--    valor =  (dtc - ((sumad * 8) + sumah)) / 8-->
+<!--else:-->
+<!--    valor =  (240 - ((sumad * 8) + sumah)) / 8-->
+
+<!--part = valor * 10 ** 2-->
+<!--delta = part - int(part)-->
+<!--if delta >= 0.5 or -0.5 &lt; delta &lt; 0:-->
+<!--	part = int(part) + 1-->
+<!--else:-->
+<!--	part = int(part)-->
+<!--valor1 = part / (10 ** 2)-->
+<!--result = valor1-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BVTAPROM" model="hr.salary.rule">
+            <field name="name">B.VENTA PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BVTAPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9031"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOVTA</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOVTA.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BPENPROM" model="hr.salary.rule">
+            <field name="name">B.PENETRACION PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BPENPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9032"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONPEN</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONPEN.promedio</field>-->
+        </record>
+
+        <record id="hr_salary_rule_BPROSPPROM" model="hr.salary.rule">
+            <field name="name">B.PROSPECCION PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BPROSPPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9033"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOPROSP</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOPROSP.promedio</field>-->
+        </record>
+
+        <record id="hr_salary_rule_BVTADPROM" model="hr.salary.rule">
+            <field name="name">B.VTA DIRECTA PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BVTADPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9034"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOVTAD</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOVTAD.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BCIEPROM" model="hr.salary.rule">
+            <field name="name">B.CIERRE PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BCIEPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9035"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOCIE</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOCIE.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BCONPROM" model="hr.salary.rule">
+            <field name="name">B.DESCARGA CONT PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BCONPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9036"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONCON</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONCON.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BVARPROM" model="hr.salary.rule">
+            <field name="name">B.VARIABLE PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BVARPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9037"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOVAR</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOVAR.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BTRIPROM" model="hr.salary.rule">
+            <field name="name">B.TRIMESTRAL PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BTRIPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9038"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOTRI</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOTRI.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BCUMPROM" model="hr.salary.rule">
+            <field name="name">B.CUMPLIMIENTO PROM</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">BCUMPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9039"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOCUM</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOCUM.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_DT_UTI" model="hr.salary.rule">
+            <field name="name">Días Trabajados (Utilidad)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">DT_UTI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9043"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--dias_ferdes = 0-->
+<!--dias_menos = 0-->
+
+<!--if worked_days.VAC:-->
+<!--    dias_menos += worked_days.VAC.number_of_days-->
+
+<!--if worked_days.DME:-->
+<!--    dias_menos += worked_days.DME.number_of_days-->
+
+<!--if inputs.DIAS_FER:-->
+<!--    dias_ferdes += inputs.DIAS_FER.amount-->
+
+<!--if inputs.DIAS_DES:-->
+<!--    dias_ferdes += inputs.DIAS_DES.amount-->
+
+<!--dt = 30 - dias_ferdes - dias_menos-->
+
+<!--result = dt-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_REM_UTI" model="hr.salary.rule">
+            <field name="name">Remuneración (Utilidad)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">REM_UTI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9044"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--dato = BASIC + ASIG + VAC + VACTRUN + GRATPROP + GRATRUN + HE001 + BONOMOV + SUBSMATER + LICGOCES + BONOPRD + VALALI_I + CANNAV_I-->
+<!--result = dato-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_BANUALPROM" model="hr.salary.rule">
+            <field name="name">B.ANUAL PROM</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">BANUALPROM</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9047"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0306"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = historicos.BONOANUAL</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = historicos.BONOANUAL.promedio</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_AUSPLAME" model="hr.salary.rule">
+            <field name="name">Ausencias PLAME</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">AUSPLAME</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9049"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0705"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = historicos.BONOANUAL</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--total_ausencias = INASIST + PERMISO-->
+<!--result = total_ausencias-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_advance" model="hr.salary.rule">
+            <field name="name">Adelanto de Quincena</field>
+            <field name="sequence" eval="230"/>
+            <field name="active" eval="False"/>
+            <field name="code">ADQUI</field>
+            <field name="category_id" ref="hr_payroll_community.DED"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.ADQUI</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.ADQUI.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ONODEDUC" model="hr.salary.rule">
+            <field name="name">Otros No Deducibles</field>
+            <field name="sequence" eval="197"/>
+            <field name="active" eval="False"/>
+            <field name="code">ONODEDUC</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = inputs.ONODEDUC</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = inputs.ONODEDUC.amount</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_REMCOMP" model="hr.salary.rule">
+            <field name="name">Rem. Computable</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">REMCOMP</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9042"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--if payslip.planilla_cese:-->
+<!--    total_aporte = categories.BASIC + categories.ALW - BONOMOV - CTSLBS - GRATRUN - BEXTLBS-->
+<!--else:-->
+<!--    total_aporte = categories.BASIC + categories.ALW - BONOMOV-->
+
+<!--result = total_aporte-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_ONODED" model="hr.salary.rule">
+            <field name="name">OTROS NO DEDUCIBLES</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">ONODED</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9045"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0706"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--#result = inputs.BONOVTA.amount + inputs.BONOPROSP.amount + inputs.BONCIE.amount + inputs.BONPEN.amount + inputs.BONOCUM.amount-->
+
+<!--if LO or MERCAD > 0:-->
+<!--    result = LO + MERCAD-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_TOTADELA" model="hr.salary.rule">
+            <field name="name">TOTAL ADELANTOS</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">TOTADELA</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9046"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0701"/>
+            <field name="condition_select">none</field>
+<!--            <field name="condition_python">result = inputs.ADVAC or inputs.ADQUI or inputs.UTILIDAD</field>-->
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--dato = 0-->
+
+<!--if  inputs.ADQUI:-->
+<!--    dato +=  inputs.ADQUI.amount-->
+<!--else:-->
+<!--    dato += 0-->
+
+<!--if  inputs.ADVAC:-->
+<!--    dato +=  inputs.ADVAC.amount-->
+<!--else:-->
+<!--    dato += 0-->
+
+<!--if  ADEUTI > 0:-->
+<!--    dato +=  ADEUTI-->
+<!--else:-->
+<!--    dato += 0-->
+
+<!--result = dato-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_DF_UTI" model="hr.salary.rule">
+            <field name="name">Días Feriados (Utilidad)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">DF_UTI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9064"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--df = 0-->
+
+<!--if inputs.DIAS_FER:-->
+<!--    df += inputs.DIAS_FER.amount-->
+
+<!--result = df-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_DD_UTI" model="hr.salary.rule">
+            <field name="name">Días Descanso (Domingo)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">DD_UTI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9065"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--dd = 0-->
+
+<!--if inputs.DIAS_DESD:-->
+<!--    dd += inputs.DIAS_DESD.amount-->
+
+<!--result = dd-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_DS_UTI" model="hr.salary.rule">
+            <field name="name">Días Descanso (Sabado)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">DS_UTI</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9066"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--ds = 0-->
+
+<!--if inputs.DIAS_DESS:-->
+<!--    ds += inputs.DIAS_DESS.amount-->
+
+<!--result = ds-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_LICSGOCED" model="hr.salary.rule">
+            <field name="name">LICENCIA SIN GOCE (DIAS)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">LICSGOCED</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9067"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result = worked_days.LSG</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">result = worked_days.LSG.number_of_days</field>-->
+        </record>
+
+        <record id="hr_payslip_rule_VACADIC" model="hr.salary.rule">
+            <field name="name">Remuneración Vacacional (Adicional)</field>
+            <field name="category_id" ref="hr_payroll_community.ALW"/>
+            <field name="code">VACADIC</field>
+            <field name="active" eval="True"/>
+            <field name="renta_quinta_categoria" eval="True"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="142"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+            <field name="plame_id" ref="hr_payroll_community.plame_0118"/>
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--dadic = 0-->
+<!--valord = 0-->
+
+<!--if worked_days.VACADI and worked_days.VAC:-->
+<!--    dadic = worked_days.VACADI.number_of_days-->
+<!--    valord = inputs.VAC.amount / worked_days.VAC.number_of_days-->
+<!--    result = valord * dadic-->
+<!--else:-->
+<!--    result = 0-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_TOTRET" model="hr.salary.rule">
+            <field name="name">TOTAL RETENCIONES</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">TOTRET</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9050"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0118"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--rt = RETJUDP-->
+<!--sp = ONP-->
+<!--rta = RTA5TA-->
+
+<!--aporte = HABAOBL1 + HABAOBL + INTAOBL + INTAOBL1 + PRIAOBL + PRIAOBL1 + PROAOBL + PROAOBL1-->
+
+<!--comis = HABCVAR + HABCVAR1 + INTCVAR1 + INTCVAR + PRICVAR + PRICVAR1 + PROCVAR + PROCVAR1-->
+
+<!--prima = HABPSEG1 + HABPSEG + INTPSEG + INTPSEG1 + PRIPSEG + PRIPSEG1 + PROPSEG + PROPSEG1-->
+
+<!--dato = rt + sp + rta + aporte + comis + prima-->
+
+<!--result = dato-->
+<!--            </field>-->
+        </record>
+
+        <record id="hr_payslip_rule_JORHRSB" model="hr.salary.rule">
+            <field name="name">HORAS JORNADA (B)</field>
+            <field name="category_id" ref="hr_payroll_community.OTR"/>
+            <field name="code">JORHRSB</field>
+            <field name="active" eval="False"/>
+            <field name="renta_quinta_categoria" eval="False"/>
+            <field name="historico" eval="False"/>
+            <field name="sequence" eval="9051"/>
+            <field name="appears_on_payslip" eval="True"/>
+            <field name="proyecta" eval="False"/>
+<!--            <field name="plame_id" ref="hr_payroll_community.plame_0118"/>-->
+            <field name="condition_select">none</field>
+            <field name="amount_select">code</field>
+<!--            <field name="amount_python_compute">-->
+<!--dato1 = 0-->
+<!--dato2 = 0-->
+<!--dato3 = 0-->
+<!--dato4 = 0-->
+
+<!--dato1 = JORHRS-->
+
+<!--dato2 = JORMIN / 60-->
+
+<!--dato = employee.resource_calendar_id.name-->
+
+<!--if VACD > 0 or worked_days.LSG or worked_days.TAR or worked_days.PPH:-->
+
+<!--    if dato == '48 HRS LABORALES-O' or dato == '48 HRS LABORALES-A':-->
+<!--        if VACD > 0:-->
+<!--            dato3 = (VACD - 2) * 9.5-->
+<!--        else:-->
+<!--            dato3 = 0-->
+
+<!--        if worked_days.LSG:-->
+<!--            dato4 = (worked_days.LSG.number_of_days - 2) * 9.5-->
+<!--        else:-->
+<!--            dato4 = 0-->
+
+<!--    if dato == '48 HRS LABORALES-P' or dato == '48 HRS LABORALES-S':-->
+<!--        if VACD > 0:-->
+<!--            dato3 = (VACD - 1) * 8-->
+<!--        else:-->
+<!--           dato3 = 0-->
+
+<!--        if worked_days.LSG:-->
+<!--            dato4 = (worked_days.LSG.number_of_days - 1) * 8-->
+<!--        else:-->
+<!--            dato4 = 0-->
+
+<!--    valor = dato1 + dato2 - (dato3 + dato4)-->
+
+<!--    if valor &lt; 0:-->
+<!--        result = 0-->
+<!--    else:-->
+<!--        result = valor-->
+
+<!--else:-->
+
+<!--    result = dato1-->
+<!--            </field>-->
+        </record>
+
+
+        <!-- Salary Structure -->
+
+        <record id="structure_base" model="hr.payroll.structure">
+            <field name="code">BASE</field>
+            <field name="name">TOTALES</field>
+            <field name="rule_ids" eval="[(6, 0, [
+                ref('hr_rule_taxable'), ref('hr_rule_net'), ref('hr_rule_BONOPRD'),
+                ref('hr_rule_BONOHEXT'), ref('hr_rule_BONOMOV'), ref('hr_rule_BONOFER'), ref('hr_rule_BONOMDI'),
+                ref('hr_rule_UTILIDAD'), ref('hr_rule_ING09'), ref('hr_rule_VAC'), ref('hr_salary_rule_overtime_1'),
+                ref('hr_salary_rule_overtime_2'), ref('hr_salary_rule_overtime_3'), ref('hr_salary_rule_overtime_4'),
+                ref('hr_salary_rule_overtime_5'), ref('hr_payslip_rule_advance'),
+                ref('hr_rule_adev'), ref('hr_salary_rule_DMED'),
+                ref('hr_salary_rule_SDME'), ref('hr_salary_rule_SDMED'),
+            ])]"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <!-- Decimal Precision -->
+
+        <record forcecreate="True" id="decimal_payroll" model="decimal.precision">
+            <field name="name">Payroll</field>
+            <field name="digits">2</field>
+        </record>
+
+        <record forcecreate="True" id="decimal_payroll_rate" model="decimal.precision">
+            <field name="name">Payroll Rate</field>
+            <field name="digits">4</field>
+        </record>
+
+        <!-- ADELANTO -->
+
+        <record id="tipo_adelanto_vac" model="tipo.adelanto">
+            <field name="code">ADVAC</field>
+            <field name="name">Adelanto por Vacaciones</field>
+            <field name="incluir_bono" eval="False"/>
+            <field name="incluir_prestamo" eval="True"/>
+        </record>
+
+        <record id="tipo_adelanto_sue" model="tipo.adelanto">
+            <field name="code">ADSUE</field>
+            <field name="name">Adelanto de Sueldo</field>
+            <field name="incluir_bono" eval="False"/>
+        </record>
+
+        <record id="tipo_adelanto_gra" model="tipo.adelanto">
+            <field name="code">ADGRA</field>
+            <field name="name">Adelanto de Gratificación</field>
+            <field name="incluir_bono" eval="False"/>
+        </record>
+
+        <record id="tipo_adelanto_qui" model="tipo.adelanto">
+            <field name="code">ADQUI</field>
+            <field name="name">Adelanto por Quincena</field>
+            <field name="incluir_bono" eval="False"/>
+        </record>
+
+        <!-- Otras entradas -->
+
+        <record id="BONOEXTRA_rule_input" model="hr.rule.input">
+            <field name="code">BONOEXTRA</field>
+            <field name="name">Bonificaciones Extras</field>
+            <field name="input_id" ref="hr_salary_rule_overtime_4"/>
+        </record>
+
+        <record id="BONOPRD_rule_input" model="hr.rule.input">
+            <field name="code">BONOPRD</field>
+            <field name="name">Bono de Productividad</field>
+            <field name="input_id" ref="hr_rule_BONOPRD"/>
+        </record>
+
+        <record id="BONOHEXT_rule_input" model="hr.rule.input">
+            <field name="code">BONOHEXT</field>
+            <field name="name">Bono por HHEE</field>
+            <field name="input_id" ref="hr_rule_BONOHEXT"/>
+        </record>
+
+        <record id="BONOMOV_rule_input" model="hr.rule.input">
+            <field name="code">BONOMOV</field>
+            <field name="name">Bono por Movilidad</field>
+            <field name="input_id" ref="hr_rule_BONOMOV"/>
+        </record>
+
+        <record id="BONOFER_rule_input" model="hr.rule.input">
+            <field name="code">BONOFER</field>
+            <field name="name">Bono por Feriados</field>
+            <field name="input_id" ref="hr_rule_BONOFER"/>
+        </record>
+
+        <record id="BONOMDI_rule_input" model="hr.rule.input">
+            <field name="code">BONOMDI</field>
+            <field name="name">Bono por Mutuo Disenso</field>
+            <field name="input_id" ref="hr_rule_BONOMDI"/>
+        </record>
+
+        <record id="LO_rule_input" model="hr.rule.input">
+            <field name="code">LO</field>
+            <field name="name">Préstamo</field>
+            <field name="input_id" ref="hr_rule_loan"/>
+        </record>
+
+        <record id="ING09_rule_input" model="hr.rule.input">
+            <field name="code">ING09</field>
+            <field name="name">Adelanto por Préstamo</field>
+            <field name="input_id" ref="hr_rule_ING09"/>
+        </record>
+
+        <record id="ADE_rule_input" model="hr.rule.input">
+            <field name="code">ADE</field>
+            <field name="name">Adelanto de Sueldo</field>
+            <field name="input_id" ref="hr_payslip_rule_advance"/>
+        </record>
+
+        <record id="ADEV_rule_input" model="hr.rule.input">
+<!--            <field name="code">ADEV</field>-->
+            <field name="code">ADVAC</field>
+            <field name="name">Adelanto de Vacaciones</field>
+            <field name="input_id" ref="hr_rule_adev"/>
+        </record>
+
+        <record id="rule_input_BONOVAR" model="hr.rule.input">
+            <field name="code">BONOVAR</field>
+            <field name="name">Bono Variable</field>
+            <field name="input_id" ref="hr_payslip_rule_BONOVAR"/>
+        </record>
+
+        <record id="rule_input_BONOCUM" model="hr.rule.input">
+            <field name="code">BONOCUM</field>
+            <field name="name">Bono por Cumplimiento de Equipo</field>
+            <field name="input_id" ref="hr_payslip_rule_BONOCUM"/>
+        </record>
+
+        <record id="rule_input_BONCON" model="hr.rule.input">
+            <field name="code">BONCON</field>
+            <field name="name">Bono por Descarga Contenedor</field>
+            <field name="input_id" ref="hr_payslip_rule_BONCON"/>
+        </record>
+
+        <record id="rule_input_BONCIE" model="hr.rule.input">
+            <field name="code">BONCIE</field>
+            <field name="name">Bono por Cierre</field>
+            <field name="input_id" ref="hr_payslip_rule_BONCIE"/>
+        </record>
+
+        <record id="rule_input_BONPEN" model="hr.rule.input">
+            <field name="code">BONPEN</field>
+            <field name="name">Bono por Penetración</field>
+            <field name="input_id" ref="hr_payslip_rule_BONPEN"/>
+        </record>
+
+        <record id="rule_input_MERCAD" model="hr.rule.input">
+            <field name="code">MERCAD</field>
+            <field name="name">Dscto. Mercadería</field>
+            <field name="input_id" ref="hr_salary_rule_MERCAD"/>
+        </record>
+
+        <record id="rule_input_MERCAD" model="hr.rule.input">
+            <field name="code">MERCAD</field>
+            <field name="name">Dscto. Mercadería</field>
+            <field name="input_id" ref="hr_salary_rule_MERCAD"/>
+        </record>
+
+        <record id="rule_input_VAC" model="hr.rule.input">
+            <field name="code">VAC</field>
+            <field name="name">Remuneración Vacacional</field>
+            <field name="input_id" ref="hr_rule_VAC"/>
+        </record>
+
+        <!-- AFP -->
+        <record id="HABITAT_afp" model="afp">
+            <field name="name">HABITAT</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="INTEGRA_afp" model="afp">
+            <field name="name">INTEGRA</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="PRIMA_afp" model="afp">
+            <field name="name">PRIMA</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="PROFUTURO_afp" model="afp">
+            <field name="name">PROFUTURO</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <function name="crear_data_comision" model="comision.prima.afp">
+            <value eval="{}"/>
+        </function>
+
+    </data>
+</odoo>

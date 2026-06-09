@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="kmc_factura_historica_tree_view" model="ir.ui.view">
+        <field name="name">kmc.factura.historica.tree.view</field>
+        <field name="model">kmc.factura.historica</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="partner_id" readonly="1" force_save="1"/>
+                <field name="comprobante" readonly="1" force_save="1"/>
+                <field name="fecha" readonly="1" force_save="1"/>
+                <field name="fecha_vencimiento"/>
+                <field name="saldo" sum="Total"/>
+            </tree>
+        </field>
+    </record>
+
+</odoo>

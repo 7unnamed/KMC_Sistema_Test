@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="ano_open_action" model="ir.actions.act_window">
+        <field name="name">Año</field>
+        <field name="res_model">ano</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="ano_menuitem"
+              name="Año"
+              parent="stock.menu_stock_config_settings"
+              groups="stock.group_stock_manager"
+              action="ano_open_action"
+              sequence="100"/>
+
+</odoo>

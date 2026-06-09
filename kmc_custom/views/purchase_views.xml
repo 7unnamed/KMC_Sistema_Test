@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="purchase_line_open_action" model="ir.actions.act_window">
+        <field name="name">Detalles de compras</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="cargar_orden_compra_open_action" model="ir.actions.act_window">
+        <field name="name">Cargar orden (excel)</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">wizard.cargar.orden.compra</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="orden_importacion_open_action" model="ir.actions.act_window">
+        <field name="name">Ordenes de importación</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">orden.importacion</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids"
+               eval="[(5, 0, 0),
+                      (0, 0, {'view_mode': 'tree', 'view_id': ref('orden_importacion_tree_view')}),
+                      (0, 0, {'view_mode': 'form', 'view_id': ref('orden_importacion_form_view')})]"/>
+    </record>
+
+    <record id="costeo_line_open_action" model="ir.actions.act_window">
+        <field name="name">Costeo de importación</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">costeo.line</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="costeo_unitario_importaciones_download_action" model="ir.actions.server">
+        <field name="name">Costeo unitario importaciones</field>
+        <field name="model_id" ref="kmc_custom.model_orden_importacion"/>
+        <field name="binding_model_id" ref="kmc_custom.model_orden_importacion"/>
+<!--        <field name="binding_view_types">form,list</field>-->
+        <field name="state">code</field>
+        <field name="code">action = model.costeo_unitario_download_action()</field>
+    </record>
+
+    <menuitem id="cargar_orden_compra_menuitem"
+              name="Cargar orden (excel)"
+              action="cargar_orden_compra_open_action"
+              parent="purchase.menu_procurement_management"
+              sequence="7"/>
+
+    <menuitem id="orden_importacion_menuitem"
+              name="Ordenes de importación"
+              action="orden_importacion_open_action"
+              parent="purchase.menu_procurement_management"
+              sequence="8"/>
+
+    <menuitem id="reporte_menuitem"
+              name="Reportes"
+              parent="purchase.menu_purchase_root"
+              sequence="99"/>
+
+    <menuitem id="costo_unitario_importaciones_menuitem"
+              name="Costo Unitario Importaciones"
+              parent="reporte_menuitem"
+              action="costeo_unitario_importaciones_download_action"
+              sequence="1"/>
+
+    <menuitem id="detalle_compra_menuitem"
+              name="Detalles de compras"
+              action="purchase_line_open_action"
+              parent="reporte_menuitem"
+              sequence="2"/>
+
+    <menuitem id="costeo_importacion_menuitem"
+              name="Costeo de importación"
+              action="costeo_line_open_action"
+              parent="reporte_menuitem"
+              sequence="3"/>
+
+</odoo>

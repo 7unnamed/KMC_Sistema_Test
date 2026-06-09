@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="otra_entrada_tree_view" model="ir.ui.view">
+        <field name="name">otra.entrada.tree.view</field>
+        <field name="model">otra.entrada</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="employee_id"/>
+                <field name="name" invisible="1"/>
+                <field name="code"/>
+                <field name="concepto" string="Concepto"/>
+                <field name="fch_inicio"/>
+                <field name="fch_fin"/>
+                <field name="amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="otra_entrada_form_view" model="ir.ui.view">
+        <field name="name">otra.entrada.form.view</field>
+        <field name="model">otra.entrada</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="concepto" string="Concepto"/>
+                            <field name="fch_inicio"/>
+                            <field name="amount"/>
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name" invisible="1"/>
+                             <field name="fch_fin"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

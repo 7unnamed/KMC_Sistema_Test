@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="boleta_pago_report" model="ir.actions.report">
+        <field name="name">Boleta de pago</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="report_name">reporte_boleta.boleta_pago_template</field>
+        <field name="report_file">reporte_boleta.boleta_pago_template</field>
+        <field name="print_report_name">('Boleta de pago - %s' % (object.employee_id.name))</field>
+    </record>
+
+    <template id="boleta_pago_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 13px;">
+                        <div class="text-center">
+                            <strong style="font-size:23px;">BOLETA DE PAGO</strong>
+                        </div>
+                        <div style="border: 1px black solid; margin: 0; border-radius: 15px;">
+                            <div class="row" style="padding: 10px 0 0 20px">
+                                <div class="col-7">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <strong>Período:</strong>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-esc="o.get_mes()"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Fecha de pago:</strong>
+                                        </div>
+                                        <div class="col-6">
+                                            <span t-esc="o.get_fecha_pago()"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="padding: 0 0 0 20px">
+                                <div class="col-7">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <strong>Apellidos y Nombres:</strong>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.employee_id.name"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Fecha de Ingreso:</strong>
+                                        </div>
+                                        <div class="col-6">
+                                            <span t-field="o.employee_id.first_contract_date"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="padding: 0 0 0 20px">
+                                <div class="col-7">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <strong>
+                                                <t t-if="o.employee_id.identification_type_id.name">
+                                                    <span t-field="o.employee_id.identification_type_id.name"/>:
+                                                </t>
+                                                <t t-else="">
+                                                    DNI:
+                                                </t>
+                                            </strong>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.employee_id.identification_id"/>
+                                        </div>
+                                    </div>
+                                </div>
+<!--                                <div class="col-5">-->
+<!--                                    <div class="row">-->
+<!--                                        <div class="col-6">-->
+<!--                                            <strong>Autogenerado:</strong>-->
+<!--                                        </div>-->
+<!--                                        <div class="col-6">-->
+<!--                                            <span t-field="o.employee_id.carnet_essalud"/>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+                                <t t-if="o.employee_id.categoria_kmc != 'practicante'">
+                                    <div class="col-5">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <strong>Autogenerado:</strong>
+                                            </div>
+                                            <div class="col-6">
+                                                <span t-field="o.employee_id.carnet_essalud"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="row" style="padding: 0 0 0 20px" id="cargo">
+                                <div class="col-7">
+                                    <div class="row">
+                                        <div class="col-4">
+                                            <strong>Cargo:</strong>
+                                        </div>
+                                        <div class="col-8">
+                                            <span t-field="o.employee_id.job_id.name"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <t t-if="o.employee_id.categoria_kmc != 'practicante'">
+                                    <div class="col-5">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <strong>Régimen pensionado:</strong>
+                                            </div>
+                                            <div class="col-6">
+                                                <span t-if="o.employee_id.sistema_pension == 'onp'" t-field="o.employee_id.sistema_pension"/>
+                                                <span t-if="o.employee_id.sistema_pension == 'afp'">
+                                                    SPP-<span t-field="o.employee_id.afp_id"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                            </div>
+                            <div class="row" style="padding: 0 0 0 20px">
+                                <t t-if="o.employee_id.categoria_kmc != 'practicante'">
+                                    <div class="col-7">
+                                        <div class="row">
+                                            <div class="col-4">
+                                                <strong>Calificación:</strong>
+                                            </div>
+                                            <div class="col-8">
+                                                <span t-field="o.employee_id.cargo_confianza"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                                <t t-if="o.employee_id.categoria_kmc != 'practicante'">
+                                    <div class="col-5">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <strong>CUSPP AFP:</strong>
+                                            </div>
+                                            <div class="col-6">
+                                                <span t-if="o.employee_id.carnet_afp == ''">ONP</span>
+                                                <span t-if="o.employee_id.carnet_afp != ''" t-field="o.employee_id.carnet_afp"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                            </div>
+                            <div class="row" style="padding: 0 0 0 20px">
+                                <div class="col-7">
+                                    <div class="row">
+
+                                    </div>
+                                </div>
+                                <div class="col-5">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>
+                                                <t t-if="o.employee_id.categoria_kmc == 'practicante'">Subvención económica:</t>
+                                                <t t-else="">Sueldo mensual:</t>
+                                            </strong>
+                                        </div>
+                                        <div class="col-6">
+                                            <t t-esc="'{:,.2f}'.format(o.sueldo_nominal)"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <t t-if="o.employee_id.categoria_kmc != 'practicante'">
+                                <t t-set="periodo_vacacional" t-value="o.get_periodo_vacacional()"/>
+                                <div class="row" style="padding: 0 0 0 20px">
+                                    <div class="col-2">
+                                        <strong>Vacaciones:</strong>
+                                    </div>
+                                    <div class="col-10">
+                                        <div class="row" style="margin-left: 10px;">
+    <!--                                        <div t-foreach="periodo_vacacional" t-as="periodo" class="col-auto col-3">-->
+    <!--                                            <span t-esc="periodo['name']"/>-->
+    <!--                                        </div>-->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding: 0 0 0 20px">
+                                    <div class="col-2">
+                                        <strong>Fecha inicio:</strong>
+                                    </div>
+                                    <div class="col-10">
+                                        <div class="row" style="margin-left: 10px;">
+                                            <div t-foreach="periodo_vacacional" t-as="periodo" class="col-auto col-3">
+                                                <span t-esc="periodo['inicio']"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" style="padding: 0 0 0 20px">
+                                    <div class="col-2">
+                                        <strong>Fecha término:</strong>
+                                    </div>
+                                    <div class="col-10">
+                                        <div class="row" style="margin-left: 10px;">
+                                            <div t-foreach="periodo_vacacional" t-as="periodo" class="col-auto col-3">
+                                                <span t-esc="periodo['fin']"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <div class="row" style="padding: 0 0 10px 20px">
+                                <div class="col-7"/>
+                                <div class="col-5">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Fecha de cese:</strong>
+                                        </div>
+                                        <div class="col-6">
+                                            <span t-field="o.employee_id.departure_date"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding-top: 20px; font-size: 13px">
+                            <div class="row" style="margin: 0;">
+                                <div class="col-6 p-0" style="border: 1px black solid; border-radius: 15px 15px 0 0; padding: 10px !important;">
+                                    <div style="padding-bottom: 10px;">
+                                        <span>INGRESOS</span>
+                                    </div>
+                                    <div>
+                                        <t t-set="basico" t-value="0"/>
+                                        <span t-foreach="o.line_ids.sorted(key=lambda l: l.salary_rule_id.sequence)" t-as="line" t-if="line.category_id.code in ['BASIC', 'ALW'] and line.total > 0">
+                                            <span style="float: left;" t-esc="line.name"/>
+                                            <t t-if="line.code == 'BASIC'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_trabajados())"/>
+                                                <span style="float: left;">d.) </span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_hr_jor())"/>
+                                                <span style="float: left;"> hrs</span>
+                                                <t t-set="basico" t-value="'{:,.2f}'.format(o.sueldo_nominal)"/>
+                                            </t>
+<!--                                            <t t-if="line.code == 'SUBECO'">-->
+<!--&lt;!&ndash;                                                <span style="float: left; margin-left: 5px;"> (</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_trabajados())"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span style="float: left;">d.) </span>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_hr_jor())"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                                                <span style="float: left;"> hrs</span>&ndash;&gt;-->
+<!--                                                <t t-set="basico" t-value="'{:,.2f}'.format(o.sueldo_nominal)"/>-->
+<!--                                            </t>-->
+                                            <t t-if="line.code == 'VAC'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_vacaciones())"/>
+                                                <span style="float: left;">d.) </span>
+                                            </t>
+                                            <t t-if="line.code == 'SUBSMATER'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_maternidad())"/>
+                                                <span style="float: left;">d.) </span>
+                                            </t>
+                                            <t t-if="line.code == 'DME'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_descanso_medico())"/>
+                                                <span style="float: left;">d.) </span>
+                                            </t>
+                                            <t t-if="line.code == 'LICGOCES'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_licencia_con_goce())"/>
+                                                <span style="float: left;">d.) </span>
+                                            </t>
+                                            <t t-if="line.code == 'HE25'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.hora_25)"/>
+                                                <span style="float: left;">)</span>
+                                            </t>
+                                            <t t-if="line.code == 'HE35'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.hora_35)"/>
+                                                <span style="float: left;">)</span>
+                                            </t>
+                                            <t t-if="line.code == 'HE100'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.hora_100)"/>
+                                                <span style="float: left;">)</span>
+                                            </t>
+                                            <t t-if="line.code in ['LICFALLD','LICFALLS']">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_lic_fall())"/>
+                                                <span style="float: left;">d.) </span>
+                                            </t>
+
+                                            <t t-if="line.code in ['SDME','SDMED']">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_dias_sdmed())"/>
+                                                <span style="float: left;">d.) </span>
+                                            </t>
+
+                                            <t t-if="line.code == 'DFT'">
+                                                <span style="float: left; margin-left: 5px;"> (</span>
+                                                <span style="float: left;" t-esc="'{:.2f}'.format(o.get_horas_feriado_trabajado_regla())"/>
+                                                <span style="float: left;">)</span>
+                                            </t>
+                                            <span style="float: right;" t-field="line.total" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                            <br/>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-6 p-0" style="border: 1px black solid; border-radius: 15px 15px 0 0; padding: 10px !important;">
+                                    <div style="padding-bottom: 10px;">
+                                        <span>DESCUENTOS</span>
+                                    </div>
+                                    <div>
+                                        <span t-foreach="o.line_ids.sorted(key=lambda l: l.salary_rule_id.sequence)" t-as="line" t-if="line.category_id.code == 'DED' and line.total > 0">
+                                            <span style="float: left;" t-esc="line.name"/>
+                                            <span style="float: right;" t-field="line.total" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                            <br/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin: 0;">
+                                <div class="col-6 p-0" style="border: 1px black solid; border-radius: 0 0 15px 15px; padding: 10px !important;">
+                                    <div>
+                                        <span t-foreach="o.line_ids.sorted(key=lambda l: l.salary_rule_id.sequence)" t-as="line" t-if=" line.code == 'GROSS'">
+                                            <span style="float: left;" t-esc="line.name"/>
+                                            <span style="float: right;" t-field="line.total" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                            <br/>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-6 p-0" style="border: 1px black solid; padding: 10px !important;">
+                                    <div>
+                                        <span t-foreach="o.line_ids.sorted(key=lambda l: l.salary_rule_id.sequence)" t-as="line" t-if=" line.code == 'TOTD'">
+                                            <span style="float: left;" t-esc="line.name"/>
+                                            <span style="float: right;" t-field="line.total" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                            <br/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin: 0;">
+                                <div class="col-6 p-0"/>
+                                <div class="col-6 p-0" style="border: 1px black solid; border-radius: 0 0 15px 15px; padding: 10px !important;">
+                                    <div>
+                                        <span t-foreach="o.line_ids.sorted(key=lambda l: l.salary_rule_id.sequence)" t-as="line" t-if=" line.code == 'NET'">
+                                            <span style="float: left;" t-esc="line.name"/>
+                                            <span style="float: right;" t-field="line.total" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                            <br/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <t t-set="total_prestamos" t-value="o.get_prestamos()"/>
+                        <div style="margin-top: 20px; border: 1px black solid; border-radius: 15px 15px 15px 15px; font-size: 13px">
+                            <div class="text-center" style="margin: 0; padding: 3px 10px 3px 10px !important; border-bottom: 1px solid black;">
+                                <span>PRESTAMOS</span>
+                            </div>
+                            <div class="row" style="margin: 0; padding: 3px 10px 3px 10px !important;">
+                                <div class="col-3 text-center">
+                                    <span>Cód. Préstamo</span>
+                                </div>
+                                <div class="col-3 text-center">
+                                    <span>Importe</span>
+                                </div>
+                                <div class="col-3 text-center">
+                                    <span>Pagado</span>
+                                </div>
+                                <div class="col-3 text-center">
+                                    <span>Saldo</span>
+                                </div>
+                            </div>
+                            <div t-foreach="total_prestamos" t-as="line" class="row" style="margin: 0; padding: 0px 10px 0px 10px !important;">
+                                <div class="col-3 text-center">
+                                    <span t-esc="line['name']"/>
+                                </div>
+                                <div class="col-3 text-center">
+                                    <span t-esc="line['importe']" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                </div>
+                                <div class="col-3 text-center">
+                                    <span t-esc="line['pagado']" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                </div>
+                                <div class="col-3 text-center">
+                                    <span t-esc="line['balance']" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <t t-if="o.employee_id.categoria_kmc != 'practicante'">
+                            <div style="margin-top: 20px; border: 1px black solid; border-radius: 15px 15px 15px 15px; font-size: 13px">
+                                <div class="text-center" style="margin: 0; padding: 3px 10px 3px 10px !important; border-bottom: 1px solid black;">
+                                    <span>APORTACIONES</span>
+                                </div>
+                                <div style="padding: 0 50px 0 40px;">
+                                    <span t-foreach="o.line_ids" t-as="line" t-if="line.category_id.code == 'COMP' and line.total > 0">
+                                        <span style="float: left;" t-esc="line.name"/>
+                                        <span style="float: right;" t-field="line.total" t-field-options='{"widget": "monetary", "display_currency": doc.currency_id}' t-options='{"widget": "float", "precision": 2}'/>
+                                        <br/>
+                                    </span>
+                                </div>
+                            </div>
+                        </t>
+
+
+                        <div style="margin-top: 50px;">
+                            <div class="row">
+                                <div class="col-5 text-center" style="margin-top: 150px;">
+                                    <div style="background-color: black; height: 1px;"/>
+                                    <div style="line-height: 1; margin-top: 5px;">
+                                        <span style="line-height: 1;" t-field="o.employee_id"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="line-height: 1;" t-field="o.employee_id.identification_type_id"/>:
+                                        <span style="line-height: 1;" t-field="o.employee_id.identification_id"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span t-field="o.employee_id.job_title"/>
+                                    </div>
+                                </div>
+                                <div class="col-2"/>
+                                <div class="col-5 text-center">
+                                    <div>
+                                        <div t-if="not o.company_id.image_1920" style="height: 150px;"/>
+                                        <img t-if="o.company_id.image_1920" t-attf-src="data:image/png;base64,{{o.contract_id.company_id.image_1920}}" style="max-height:150px;"/>
+                                    </div>
+                                    <div style="background-color: black; height: 1px;"/>
+                                    <div style="line-height: 1; margin-top: 5px;">
+                                        <span style="line-height: 1;" t-field="o.company_id.representante_id"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="line-height: 1;" t-field="o.company_id.representante_id.l10n_latam_identification_type_id"/>:
+                                        <span style="line-height: 1;" t-field="o.company_id.representante_id.vat"/>
+                                    </div>
+                                    <div style="line-height: 1;">
+                                        <span style="line-height: 1;">GERENTE GENERAL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="l10n_latam_invoice_document.external_layout_boxed" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>

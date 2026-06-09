@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_payroll_community_hr_view_employee_tree_inherit_hr_payroll_community_inherit_informacion_parientes" model="ir.ui.view">
+        <field name="name">hr.payroll.community.hr.view.employee.tree.inherit.hr.payroll.community.inherit.informacion.parientes</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_payroll_community.hr_view_employee_tree_inherit_hr_payroll_community"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tipo_contrato']" position="after">
+                <field name="renta_sunat"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="hr_employee_inherit_form_view">
+        <field name="name">hr.employee.form.view</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='parent_id']" position="replace">
+                <field name="parent_id" string="Jefe Directo"/>
+            </xpath>
+            <xpath expr="//field[@name='coach_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='public']" position="after">
+                <page name="public" string="Información Familiar">
+                    <group>
+                        <field name="cohabitante_ids" widget="many2many_tags"
+                               attrs="{'invisible': [('family_ids', '=', [])]}"
+                               domain="[('id', 'in', family_ids)]" options="{'no_create': True}"/>
+                    </group>
+                    <field name="family_ids">
+                        <tree editable="bottom">
+                            <field name="identification_id" required="1"/>
+                            <field name="name" required="1"/>
+                            <field name="relation_id" required="1"/>
+                            <field name="gender"/>
+                            <field name="street" optional="show"/>
+                            <field name="mobile" optional="show"/>
+                            <field name="birthday" optional="show"/>
+                            <field name="edad" optional="show"/>
+                            <field name="ocupacion" optional="show"/>
+                            <field name="trabajo" optional="show"/>
+                            <field name="estudios" optional="show"/>
+                            <field name="essalud" optional="show"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Evaluación de desempeño">
+                    <field name="evaluacion_desempeno_ids">
+                        <tree editable="bottom">
+                            <field name="fecha" required="1"/>
+                            <field name="productivo"/>
+                            <field name="responsabilidad"/>
+                            <field name="atencion_costos"/>
+                            <field name="atencion_cliente"/>
+                            <field name="presentacion_personal"/>
+                            <field name="cooperacion"/>
+                            <field name="integridad_confianza"/>
+                            <field name="relaciones_interpersonales"/>
+                            <field name="creatividad_innovacion"/>
+                            <field name="interes_desarrollo"/>
+                            <field name="total" readonly="1" force_save="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='spouse_complete_name']" position="before">
+                <field name="spouse_identification_id" attrs="{'invisible': [('marital', 'not in', ['married', 'cohabitant'])]}" groups="hr.group_hr_user"/>
+            </xpath>
+            <xpath expr="//field[@name='certificate']" position="replace">
+                <field name="nivel_estudio"/>
+            </xpath>
+
+            <xpath expr="//field[@name='work_email']" position="after">
+                <label for="direccion" groups="hr.group_hr_user"/>
+                <div groups="hr.group_hr_user">
+                    <div>
+                        <field name="tipo" placeholder="Tipo vía" class="oe_inline" style="width: 15% !important"/>
+                        <field name="direccion" placeholder="Nombre vía" class="oe_inline" style="width: 50% !important; margin-left: 2% !important;"/>
+                        <field name="tipo_num" placeholder="Tipo número" class="oe_inline" style="width: 15% !important; margin-left: 2% !important;"/>
+                        <field name="num" placeholder="Número" class="oe_inline" style="width: 14% !important; margin-left: 2% !important;"/>
+                    </div>
+                    <div>
+                        <field name="departamento_id" placeholder="Departamento" class="oe_inline" style="width: 32% !important" domain="[('country_id', '=', country_id)]" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="provincia_id" placeholder="Provincia" class="oe_inline" style="width: 32% !important; margin-left: 2% !important;" domain="[('state_id', '=', departamento_id)]" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="distrito_id" placeholder="Distrito" class="oe_inline" style="width: 32% !important; margin-left: 2% !important;" domain="[('city_id', '=', provincia_id)]" options="{'no_open': True, 'no_create': True}"/>
+                    </div>
+                    <div>
+                        <field name="country_id" invisible="1"/>
+                    </div>
+                </div>
+                <field name="celular" groups="hr.group_hr_user"/>
+                <field name="email_personal" groups="hr.group_hr_user"/>
+                <field name="identification_type_id" options="{'no_open': True, 'no_create': True}"/>
+                <field name="identification_id"/>
+<!--                <field name='fecha_emision_dni'/>-->
+<!--                <field name='fecha_vencimiento_dni'/>-->
+<!--                <field name='estado_civil'/>-->
+                <field name='estudios'/>
+                <field name='postgrado'/>
+                <field name='estado_familia'/>
+                <field name='regimen_laboral'/>
+<!--                <field name='fecha_acogimiento'/>-->
+<!--                <field name='fecha_ingreso_spp'/>-->
+                <field name="tipo_vivienda"/>
+            </xpath>
+            <xpath expr="//field[@name='work_location']" position="before">
+                <group name="aportes_descuentos" string="Aportes y Deducciones" class="hide-group-if-empty">
+                    <field name="cargo_confianza" groups="hr.group_hr_user"/>
+                    <field name="renta_sunat" widget="radio" options="{'horizontal': true}"  groups="hr.group_hr_user"/>
+                    <field name="ruc" attrs="{'invisible': [('renta_sunat', '=', 'RENTA_5TA')], 'required': [('renta_sunat', '=', 'RENTA_4TA')]}"/>
+                    <field name="asignacion_familiar" groups="hr.group_hr_user"/>
+                    <field name="sistema_pension" groups="hr.group_hr_user"/>
+                    <field name="afp_asociado" invisible="1"/>
+                    <field name="afp_id" attrs="{'invisible': [('sistema_pension', '!=', 'afp')], 'required': [('sistema_pension', '=', 'afp')]}" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="mixta" attrs="{'invisible': [('sistema_pension', '!=', 'afp')]}"/>
+                    <field name="carnet_afp" attrs="{'invisible': [('sistema_pension', '=', 'onp')]}"/>
+                    <field name="seguro_vida_ley"   groups="hr.group_hr_user"/>
+                    <field name="vida_ley" attrs="{'invisible': [('seguro_vida_ley', '=', False)]}"/>
+                    <field name="seguro_vida_ley_dsp" attrs="{'invisible': [('seguro_vida_ley', '=', False)]}"/>
+                    <field name="essalud"  groups="hr.group_hr_user"/>
+                    <field name="carnet_essalud"  groups="hr.group_hr_user"/>
+                    <field name="eps"  groups="hr.group_hr_user"/>
+                    <field name="eps_dsp" attrs="{'invisible': [('eps', '=', False)]}"/>
+                    <field name="eps_monto" attrs="{'invisible': [('eps', '=', False)]}"/>
+                    <field name="sctr"  groups="hr.group_hr_user"/>
+                    <field name="sctr_dsps" attrs="{'invisible': [('sctr', '=', False)]}"/>
+                    <field name="sctr_pension" attrs="{'invisible': [('sctr', '=', False)]}"/>
+                    <field name="sctr_salud" attrs="{'invisible': [('sctr', '=', False)]}"/>
+                    <field name="bono_destaque" invisible="1"/>
+                    <field name="ade1qp"/>
+                    <field name="ade1qp_monto" attrs="{'invisible': [('ade1qp', '=', False)]}"/>
+                    <field name="ade1qm"/>
+                    <field name="ade1qm_monto" attrs="{'invisible': [('ade1qm', '=', False)]}"/>
+                    <field name="subsidio_medico"/>
+                </group>
+                <group name="work_manager_tools" string="ELEMENTOS PROTEC. PERSONAL (EPP)" class="hide-group-if-empty">
+                    <group>
+                        <field name="polo_mc"  groups="hr.group_hr_user"/>
+                        <field name="polo_mc_date" attrs="{'invisible': [('polo_mc', '=', False)]}"/>
+                        <field name="polo_ml"  groups="hr.group_hr_user"/>
+                        <field name="polo_ml_date" attrs="{'invisible': [('polo_ml', '=', False)]}"/>
+                        <field name="pantalom"  groups="hr.group_hr_user"/>
+                        <field name="pantalom_date" attrs="{'invisible': [('pantalom', '=', False)]}"/>
+                        <field name="zapatos"  groups="hr.group_hr_user"/>
+                        <field name="zapatos_date" attrs="{'invisible': [('zapatos', '=', False)]}"/>
+                        <field name="chaleco"  groups="hr.group_hr_user"/>
+                        <field name="chaleco_date" attrs="{'invisible': [('chaleco', '=', False)]}"/>
+                        <field name="casaca"  groups="hr.group_hr_user"/>
+                        <field name="casaca_date" attrs="{'invisible': [('casaca', '=', False)]}"/>
+                    </group>
+                    <group>
+                        <field name="epp"  groups="hr.group_hr_user"/>
+                        <field name="epp_date" attrs="{'invisible': [('epp', '=', False)]}"/>
+                        <field name="botas"  groups="hr.group_hr_user"/>
+                        <field name="botas_date" attrs="{'invisible': [('botas', '=', False)]}"/>
+                        <field name="polo"  groups="hr.group_hr_user"/>
+                        <field name="polo_date" attrs="{'invisible': [('polo', '=', False)]}"/>
+                        <field name="casco"  groups="hr.group_hr_user"/>
+                        <field name="casco_date" attrs="{'invisible': [('casco', '=', False)]}"/>
+                        <field name="guantes"  groups="hr.group_hr_user"/>
+                        <field name="guantes_date" attrs="{'invisible': [('guantes', '=', False)]}"/>
+                        <field name="lentes"  groups="hr.group_hr_user"/>
+                        <field name="lentes_date" attrs="{'invisible': [('lentes', '=', False)]}"/>
+                        <field name="tapones_de_oido"  groups="hr.group_hr_user"/>
+                        <field name="tapones_de_oido_date" attrs="{'invisible': [('tapones_de_oido', '=', False)]}"/>
+                    </group>
+
+                </group>
+            </xpath>
+
+            <xpath expr="//field[@name='address_home_id']/.." position="replace">
+                        <group string="Datos Bancarios" name="banks" >
+                            <field name="bank_account_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="bank_id"/>
+                                    <field name="hr_tipo_cuenta" />
+                                    <field name="hr_tipo_mov" />
+                                    <field name="currency_id"/>
+                                    <field name="acc_number" />
+                                    <field name="acc_cii"/>
+                                </tree>
+                            </field>
+                       </group> 
+            </xpath>
+
+            <xpath expr="//field[@name='emergency_phone']" position="after">
+                <field name="emergency_contact2"/>
+                <field name="emergency_phone2"/>
+            </xpath>
+
+        </field>
+    </record>
+
+        <record id="renta_categoria_filter" model="ir.ui.view">
+            <field name="name">hr.employee.renta_categoria</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="renta_sunat" />
+                    <separator/>
+                    <filter name="renta_quinta" string="Renta 5ta Cat." domain="[('renta_sunat', '=', 'RENTA_5TA')]"/>
+                    <filter name="renta_cuarta" string="Renta 4ta Cat." domain="[('renta_sunat', '=', 'RENTA_4TA')]"/>
+                </xpath>
+            </field>
+        </record>
+
+
+</odoo>

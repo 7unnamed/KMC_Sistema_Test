@@ -1,0 +1,86 @@
+<odoo>
+    <data>
+
+<!-- Reporte de Partidas -->
+        <!-- ACCION -->
+
+        <record model="ir.actions.act_window" id="reporte_partidas_action">
+            <field name="name">Reporte de Partidas</field>
+            <field name="res_model">reporte.partidas</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,pivot,graph</field>
+        </record>
+
+        <!-- LISTA -->
+        <record id="view_registro_ventas_tree" model="ir.ui.view">
+            <field name="name">Reporte de Partidas</field>
+            <field name="model">reporte.partidas</field>
+            <field name="arch" type="xml">
+            <tree string="Reporte de Partidas" delete="0"  create="false" edit="false" default_order="fecha desc">
+                    <field name='nro_oc' optional='show'/>
+                    <field name='tipo_compra' optional='show'/>
+                    <field name='tipo_costo' optional='show'/>
+                    <field name='fecha' optional='show'/>
+                    <field name='solicitado' optional='show'/>
+                    <field name='socio' optional='show'/>
+                    <field name='partida' optional='show'/>
+                    <field name='servicio' optional='show'/>
+                    <field name='subpartida' optional='show'/>
+                    <field name='um' optional='show'/>
+                    <field name='cant' optional='show'/>
+                    <field name='pu_soles' optional='show'/>
+                    <field name='pu_dolares' optional='show'/>
+                    <field name='subtotal_soles' sum="subtotal_soles" optional='show'/>
+                    <field name='subtotal_dolares' sum="subtotal_dolares" optional='show'/>
+                    <field name='total_soles' sum='total_soles' optional='show'/>
+                    <field name='total_dolares' sum='total_dolares' optional='show'/>
+
+                </tree>
+            </field>
+        </record>
+
+        <!-- BUSQUEDA -->
+        <record id="view_busqueda_reporte_partidas" model="ir.ui.view">
+            <field name="name">busqueda.view</field>
+            <field name="model">reporte.partidas</field>
+            <field name="arch" type="xml">
+                <search string="Buscar Registro">
+                    <field name='nro_oc'/>
+                    <field name='tipo_compra'/>
+                    <field name='tipo_costo'/>
+                    <field name="fecha"/>
+                    <field name='socio'/>
+                    <field name="solicitado"/>
+                    <field name="partida"/>
+                    <field name="servicio"/>
+                    <field name="subpartida"/>
+                    <separator/>
+                    <filter name="filter_date" date="fecha"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                      <filter name=" filter_socio" string="Socio" context="{'group_by':'socio'}"/>
+                      <filter name="filter_fecha_emision" string="Fecha" context="{'group_by':'fecha:week'}"/>
+                      <filter name=" filter_partida" string="Partida" context="{'group_by':'partida'}"/>
+                      <filter name=" filter_costo" string="Tipo Costo" context="{'group_by':'tipo_compra'}"/>
+                      <filter name=" filter_compra" string="Tipo Compra" context="{'group_by':'tipo_costo'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+                <!-- MENU -->
+
+                <menuitem id="menu_reportes_mosel"
+                  name="Reportes Mosel"
+                  parent="purchase.menu_purchase_root"
+                  sequence="1"/>
+
+                <menuitem id="menu_reporte_partida"
+                  name="Reportes Partidas"
+                  action="reporte_partidas_action"
+                  parent="menu_reportes_mosel"
+                  sequence="1"/>
+
+    </data>
+</odoo>

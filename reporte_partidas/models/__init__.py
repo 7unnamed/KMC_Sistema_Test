@@ -1,0 +1,1 @@
+from . import registro_compras_view

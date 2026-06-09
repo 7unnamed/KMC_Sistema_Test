@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="hr_payslip_inherited_view_renta" model="ir.ui.view">
+        <field name="name">renta.Inherited.View</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll_community.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_payslip_done']" position="after">
+                <button string="Enviar correo" name="enviar_correo_boleta" type="object"/>
+            </xpath>
+            <xpath expr="//field[@name='planilla_cese']" position="after">
+                <field name="actualizar_partner_id" invisible="1"/>
+                <field name="partner_id" invisible="1"/>
+                <field name="mail_empleado" invisible="1"/>
+                <field name="mail_fecha" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

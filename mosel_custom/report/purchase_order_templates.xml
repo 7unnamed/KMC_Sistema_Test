@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <template id="report_purchaseorder_document_inherit_mosel_custom" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//t[@t-esc=&quot;o.company_id.country_id.vat_label or 'Tax ID'&quot;]" position="replace">
+            <t t-esc="o.company_id.country_id.vat_label or 'RUC'"/>:
+        </xpath>
+        <xpath expr="//div[@t-if='o.user_id']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//div[@t-if='o.partner_ref']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//div[@t-if='o.user_id']" position="before">
+            <div t-if="o.partner_ref" class="col-3 bm-2">
+                <strong>Representante del Proveedor:</strong>
+                <p t-field="o.partner_ref" class="m-0"/>
+            </div>
+            <div t-if="o.solicitante_oc" class="col-3 bm-2">
+                <strong>Su referencia de pedido:</strong>
+                <p t-field="o.solicitante_oc" class="m-0"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@t-if='o.date_order']" position="after">
+            <div t-if="o.payment_term_id" class="col-3 bm-2">
+                <strong>Forma de Pago:</strong>
+                <p t-field="o.payment_term_id" class="m-0"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='informations']" position="after">
+            <div id="consideraciones" class="row" style="padding: 15px 0 15px 0;">
+                <div t-if="o.account_analytic_id" class="col-3 bm-2">
+                    <strong style="color: #acafad;">Centro de Costo:</strong>
+                    <p t-field="o.account_analytic_id.name" class="m-0"/>
+                </div>
+                <div t-if="o.currency_id" class="col-3 bm-2">
+                    <strong style="color: #acafad;">Moneda:</strong>
+                    <p t-field="o.currency_id.name" class="m-0"/>
+                </div>
+                <div t-if="o.tipo_compra" class="col-3 bm-2">
+                    <strong style="color: #acafad;">Tipo OC:</strong>
+                    <p t-field="o.tipo_compra" class="m-0"/>
+                </div>
+                <div t-if="o.tipo_compra" class="col-3 bm-2">
+                    <strong style="color: #acafad;">Tipo Compra:</strong>
+                    <p t-field="o.tipo_gasto" class="m-0"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//th[@name='th_taxes']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//th[@name='th_date_req']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//th[@name='th_quantity']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//th[@name='th_price_unit']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//th[@name='th_amount']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//th[@name='th_description']" position="after">
+            <th><strong>PARTIDA</strong></th>
+            <th class="text-center"><strong>CANTIDAD</strong></th>
+            <th class="text-right"><strong>U/M</strong></th>
+            <th class="text-right"><strong>P/U</strong></th>
+            <th class="text-right"><strong>TOTAL</strong></th>
+        </xpath>
+        <xpath expr="//td[@name='td_taxes']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//td[@name='td_taxes']" position="after">
+            <td>
+                <span t-field="line.sub_partida.code"/>
+            </td>
+        </xpath>
+        <xpath expr="//span[@t-field='line.date_planned']/.." position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom.name']" position="attributes">
+            <attribute name="style">display: none;</attribute>
+        </xpath>
+        <xpath expr="//span[@t-field='line.product_uom.name']/.." position="after">
+            <td class="text-right">
+                <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+            </td>
+        </xpath>
+        <xpath expr="//p[@t-field='o.notes']" position="after">
+            <div style="padding-top: 20px">
+                <li>Entrega de mercaderia: Calle San Felipe 430, Urb Villa Marina - Chorrillos / Horario: de L-V de 09 am - 12 pm y 02 pm a 05 pm Sabados: 09 am - 12 pm. La OC debera estar acompañada de la guia y factura.</li>
+                <li>El monto de este documento NO esta sujeta a modificaciones. Cualquier adicional se cotizara y emitira una nueva OC.</li>
+                <li>Generar la factura a nombre de Mosel SAC con RUC: 20251861685 de acuerdo a los montos del presente documento y enviar (digital) a:<a href="mailto:compras@mosel.pe" target="_blank">compras@mosel.pe</a> (fisica) a Calle San Felipe 430, Urb Villa Marina - Chorrillos</li>
+                <li>Si el material no se entrega en la fecha estipulada de la OC se genera una penalidad, se cancela la OC y se solicita devolucionpor el total de la OC.</li>
+            </div>
+            <div style="padding-top: 100px">
+                <table style="border: none;border-collapse: collapse;width:660pt; background-color:white">
+                    <tbody>
+                        <tr>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;height:15.75pt;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;width:60pt;"></td>
+                            <td style="color:black;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                            <td style="color:black; background-color:white;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                            <td style="color:black; background-color:white;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;border-top:none;border-right:none;border-bottom:1.0pt solid windowtext;border-left:none;width:60pt;"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="color:black;background-color:white11;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:center;vertical-align:bottom;border:none;height:15.0pt;">Compras</td>
+                            <td style="color:black;font-size:15px1;background-color:white;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;"></td>
+                            <td colspan="3" style="color:black;font-size:15px1;background-color:white;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:center;vertical-align:bottom;border:none;">Solicitante o jefe de area</td>
+                            <td style="color:black;font-size:15px;background-color:white;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:general;vertical-align:bottom;border:none;"></td>
+                            <td colspan="3" style="color:black;background-color:white;font-size:15px;font-weight:400;font-style:normal;text-decoration:none;font-family:Calibri, sans-serif;text-align:center;vertical-align:bottom;border:none;">Gte Arq Francisco Salas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="padding-top: 50px">
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th name="th_tipo_cta"><strong>Tipo de Cuenta</strong></th>
+                            <th name="th_moneda"><strong>Moneda</strong></th>
+                            <th name="th_numero_cta" class="text-center"><strong>N° Cta</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="o.partner_id.bank_ids" t-as="cta">
+
+                            <tr>
+                                    <td name="td_tipo_cuenta">
+                                        <span t-field="cta.tipo_cuenta"/>
+                                    </td>
+                                    <td name="td_moneda_bancaria">
+                                       <span t-field="cta.moneda_bancaria"/>
+                                    </td>
+                                    <td name="td_acc_number">
+                                        <span t-field="cta.acc_number"/>
+                                    </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

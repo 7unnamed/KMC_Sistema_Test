@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <record id="sunat_ple_configuration_tree_view" model="ir.ui.view">
+        <field name="name">sunat.ple.configuration.tree.view</field>
+        <field name="model">ple.configuration</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree string="SUNAT PLE Configuration">
+                <field name="company_id"/>
+                <field name="report_type" string="Libro PLE"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="sunat_ple_configuration_form_view" model="ir.ui.view">
+        <field name="name">sunat.ple.configuration.form.view</field>
+        <field name="model">ple.configuration</field>
+        <field name="mode">primary</field>
+        <field eval="1" name="priority"/>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="SUNAT PLE Configuration">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" required="1" invisible="1"/>
+                            <field name="report_type" required="1"/>
+                        </group>
+                    </group>
+                    <separator name="Cuentas contables" attrs="{'invisible': [('report_type', 'not in', ['1.1', '1.2', '5.1', 'balance'])]}"/>
+                    <field name="accounts_ids" attrs="{'invisible': [('report_type', 'not in', ['1.1', '1.2', '5.1', 'balance'])]}">
+                        <tree editable="bottom">
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="user_type_id" widget="account_hierarchy_selection"/>
+                            <field name="group_id" optional="hide"/>
+                            <field name="internal_type" invisible="1"/>
+                            <field name="internal_group" invisible="1"/>
+                            <field name="reconcile" widget="boolean_toggle" attrs="{'invisible': ['|', ('internal_type','=','liquidity'), ('internal_group', '=', 'off_balance')]}"/>
+                            <field name="tax_ids" optional="hide" widget="many2many_tags"/>
+                            <field name="tag_ids" optional="hide" widget="many2many_tags"/>
+                            <field name="allowed_journal_ids" optional="hide" widget="many2many_tags"/>
+                            <field name="catalogo_ple_08_id" optional="show" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="balance_comprobacion" optional="show"/>
+                            <field name="currency_id" options="{'no_create': True}" groups="base.group_multi_currency"/>
+                            <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                            <button name="action_read_account" type="object" string="Configurar" class="float-right btn-secondary"/>
+                        </tree>
+                    </field>
+                    <separator name="Diarios contables" attrs="{'invisible': [('report_type', 'not in', ['8.1','8.2', '14.1'])]}"/>
+                    <field name="journal_ids" attrs="{'invisible': [('report_type', 'not in', ['8.1','8.2', '14.1'])]}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

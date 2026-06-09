@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="account_payment_form" model="ir.ui.view">
+        <field name="name">account.payment.form</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form//sheet" position="before">
+                <field name="alert_warning_vat" invisible="1"/>
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('alert_warning_vat', '=', False)]}">
+                    <span><strong>"Advertencia: ¡Tipo Moneda debe ser la misma que cuenta a cargo!".</strong></span>
+                </div>
+            </xpath>
+             <xpath expr="//field[@name='payment_type']" position="replace">
+                <field name="payment_type" invisible="1"/>
+            </xpath>
+             <xpath expr="//field[@name='partner_type']" position="replace">
+                <field name="partner_type" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='date']" position="replace">
+                <field name="date" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="replace">
+                <field name="partner_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='ref']" position="replace">
+                <field name="ref" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='destination_account_id']" position="replace">
+                <field name="destination_account_id" invisible="0"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_bank_id']" position="before">
+                <field name="tipo_cuenta_abono" />
+            </xpath>
+            <xpath expr="//field[@name='payment_type']" position="after">
+                <field name="tipo_pago" widget='radio' options="{'horizontal': true}"/>
+                <field name="subtipo_pago"/>
+                <field name="estado_pago" invisible="1"/>
+                <field name ="oc_name" invisible="1"/>
+                <field name="date" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                <field name="partner_id"/>
+                <field name="account_analytic_id"  groups="analytic.group_analytic_accounting" />
+                <field name="nro_orden_compra" domain="[('partner_id', '=', partner_id),('state','in', ('purchase','done'))]"/>
+                <field name="nro_liquidacion" string="Liquidación"
+                       domain="[('partner_id', '=', partner_id), ('state', '=', 'posted'), ('invoice_origin', '=', oc_name), ('name', '=like', 'LIQ%'), ('payment_state', 'in', ['not_paid', 'partial'])]" />
+                <field name="ref"/>
+                <field name="monto_porcentaje" invisible="1" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                <field name="detraccion" />
+                <field name="retencion" />
+                <field name="deuda_oc" />
+                <field name="tipo_oc"/>
+            </xpath>
+
+            <xpath expr="//field[@name='payment_method_id']" position="replace">
+                <field name="payment_method_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='is_internal_transfer']" position="replace">
+                <field name="is_internal_transfer" invisible="0"/>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_bank_id']" position="after">
+              <!--Scotiabank-->
+                        <field name="forma_pago" attrs="{'invisible': [('journal_id', '!=', 8)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="codigo_interno" readonly="1" attrs="{'invisible': [('journal_id', '!=', 8)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="single_play" readonly="1" attrs="{'invisible': [('journal_id', '!=', 8)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="factoring" readonly="1" attrs="{'invisible': [('journal_id', '!=', 8)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="fecha_vencimiento_factoring" readonly="1" attrs="{'invisible': [('journal_id', '!=', 8)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="pago_al_exterior" readonly="1" attrs="{'invisible': [('journal_id', '!=', 8)], 'readonly': [('state', '!=', 'draft')]}"/>
+              <!--Bcp-->
+                        <field name="tipo_de_registro" readonly="1" attrs="{'invisible': [('journal_id', '!=', 10)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="tipo_cuenta_abono" widget="radio" options="{'horizontal': true}" attrs="{'invisible': [('journal_id', '!=', 10)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="moneda_cuenta_abono" readonly="1" />                        
+                        <field name="tipo" readonly="1" attrs="{'invisible': [('journal_id', '!=', 10)], 'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name="validacion_idc" readonly="1" attrs="{'invisible': [('journal_id', '!=', 10)], 'readonly': [('state', '!=', 'draft')]}"/>
+              <!--Banco Nación-->
+                        <field name="bs_ss"/>
+                        
+                <!--Observación-->
+                        <field name="observacion" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        <field name ="aprobador_pago" domain="[('aprobador_gerencia', '=', True)]" attrs="{'readonly': [('state', '!=', 'draft')]}" options="{'no_create': True,'no_edit': True}"/>
+                        <field name="nota" attrs="{'readonly': [('state', '!=', 'draft')]}"/>         
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_search_inherit_payment_analytic" model="ir.ui.view">
+        <field name="name">view.account.payment.search.inherit.payment.analytic</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='company']" position="after">
+                <filter string="Estado pago" name="groupby_estado_pago" domain="[]" context="{'group_by': 'estado_pago'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_tree_inherit_payment_analytic" model="ir.ui.view">
+        <field name="name">view.account.payment.tree.inherit.payment.analytic</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="multi_edit">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='journal_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_method_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='amount']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='currency_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date']" position="before">
+                <field name="journal_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="ref"/>
+                <field name="oc_name"/>
+                <field name="tipo_pago"/>
+                <field name="account_analytic_id" groups="analytic.group_analytic_accounting" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="estado_pago" widget="badge" decoration-info="state == 'borrador'" decoration-success="state == 'concilado'" readonly="1"/>
+                <field name="currency_id"/>
+                <field name="nro_operacion"/>
+                <field name="nro_constancia_detraccion"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>
